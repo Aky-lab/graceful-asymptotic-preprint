@@ -22,7 +22,7 @@
 Akram Younso\\
 {\small Project director and contact person\\
 \href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}\\[4pt]
-Preprint $\cdot$ 13 December 2026}
+Preprint $\cdot$ 14 December 2026}
 \end{center}
 \begin{abstract}
 We prove that every sufficiently large tree is graceful.
@@ -47,6 +47,7 @@ There is an integer $n_0$ such that every tree on $n\ge n_0$ vertices
 has a graceful labeling.
 \end{maintheorem}
 
+The appendices are part of this PDF, starting on page~\pageref{app:general-asymptotic}. For the matching step, read Lemma~\ref{joint} on page~\pageref{joint} together with the two-sided rounding lemma, Lemma~\ref{roundboth} on page~\pageref{roundboth}. Its proof uses no instance of Lemma~\ref{joint}.
 Sections 1--5 and Appendices A--\ref{positive-density} give the argument. Each appendix
 subsection has its own local equation and section numbers.
 Appendix~\ref{app:general-asymptotic} gives the construction with
@@ -96,10 +97,10 @@ Then every sufficiently large tree is graceful.
 \begin{proof}
 In a sequence of failures take subsequences. The first input forces
 $m\to\infty$. The skeleton has at least $(m+3)/2$ leaves by summing
-degrees, so the second forces $A\to\infty$. Make the number of vertices
+degrees, so a subsequence with $A\le C$ would have at least $(n-1)/(2C)\ge n/(4C)$ leaves. Case 2 rules this out for every fixed $C$, giving $A\to\infty$. Make the number of vertices
 of each fixed degree divided by $m$ converge to $p_i$. If
 $\sum i p_i=2$, apply item 3. Otherwise choose cutoffs $B_m\to\infty$
-slowly enough that the degree sum through $B_m$ divided by $m$ converges
+by the following diagonal rule. After taking a nested subsequence for each fixed degree and then its diagonal, choose increasing sequence indices $j_b$ beyond which the normalized degree sum through $b$ differs from $\sum_{i\le b}ip_i$ by less than $1/b$. Use cutoff $b$ from $j_b$ until $j_{b+1}-1$. Passing to strictly increasing skeleton sizes makes this a choice indexed by $m$. Thus the degree sum through $B_m$ divided by $m$ converges
 to $\sum i p_i$. Above $B_m$ there are at most $2m/B_m$ vertices.
 Their complement has limiting tail beyond $B$ equal to
 $\sum_{i>B} i p_i$, as required in item 4.
@@ -187,7 +188,7 @@ necessary congruence, sufficient by the tip identity, is therefore
  (-2k-1)(-1-e-R-b)+(2k-1)(R+b-e)-2e
    \equiv 1-E+e-2k^2\pmod D .
 \]
-Since $4R=D-1$ this says $E-e+k+2k^2+4kb\equiv0$.
+The left side expands to $2k+1+4k(R+b)$, since the two ordinary $e$ terms cancel the correction $-2e$. Since $4R=D-1$ this says $E-e+k+2k^2+4kb\equiv0$.
 Let $y$ be the least integer strictly above $-18-16k$ congruent
 to $-E-k-2k^2$ modulo $D$ and to two modulo four. Take
 $t=\lceil(y+18)/(16k)\rceil$, $b=4t$ and $e=16kt-y$.
@@ -329,7 +330,7 @@ Appendix~\ref{app:stationary-chain}. The isolated short positions
 in both cases use the same return in Appendix~\ref{app:isolated}.
 
 \begingroup\small\tableofcontents\endgroup
-\input{appendices/index}
+\label{fixedstartpage}\input{appendices/index}
 \clearpage
 \paragraph{Contributions and research support.}
 Akram Younso directed the project and serves as contact. AI agents
@@ -338,6 +339,8 @@ checks. No human verification or end-to-end formal proof is claimed.
 We welcome research support from AI laboratories through model
 access and computing time for testing, proof development and
 formal verification.
+
+\paragraph{Source and verification.} The \href{https://github.com/Aky-lab/graceful-asymptotic-preprint/releases/tag/v1.6}{versioned release} contains the TeX source, PDF and local checks with reproduction instructions. These checks cover only the stated parts of the argument.
 
 \begin{thebibliography}{9}
 \bibitem{rosa} A.~Rosa, \emph{On certain valuations of the vertices of a graph},
