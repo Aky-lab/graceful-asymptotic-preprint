@@ -1,0 +1,24 @@
+\subsection{Group counts and connections}\label{app:long-region-absorption}
+\subsubsection*{$2.$ Short interiors and rounding}
+Split each remaining interior shorter than $2KD$ by
+Appendix~\ref{app:automatic-midpoint-ports}, local Section 1.
+A maximal positive pair costs more than $W/32$ vertices, and the
+last remainder needs at most 50 packets. With the prescribed
+singleton endpoints this fits $2000Km$ short positions, including
+the extra singletons between groups. Section~\ref{compensate} gives
+the counts and their parity simultaneously.
+\subsubsection*{$4.$ Connections before the demands}
+For any finite vertex set use the graph of $24$ permutations with at least $s$ edges leaving each set of size $s$ at most half the order. Such permutations exist by the union bound over subsets and their exceptional images, since the failure probability is at most the sum of $(24$ $\mathrm{exp}(2)(s/v){^{22}}){^{s}}$ for $v$ vertices. Retain the $48$ incidences per vertex with multiplicity. On such a graph any integral balances summing to zero and bounded by $b$ in absolute value can be carried with capacity $b.$ Indeed use the cut of the smaller side and integral flow. Loops can be ignored in routing.
+For the union bound expose the images of a fixed $s$-set under
+independent uniform permutations. If fewer than $s$ leave, specify
+$s$ exceptional domain incidences in at most $(24e)^s$ ways.
+All $23s$ others map inside with probability at most $(s/v)^{23s}$
+by sampling without replacement. Multiply by $(ev/s)^s$ choices
+of set. The resulting sum is below one even when doubled.
+A loop uses its two incidences but needs no transport. For a
+connection certified by $B$ disjoint consecutive label pairs on
+one side of the midpoint, each pair spans two steps in the folded
+order. A boundary is spanned at most twice by disjointness.
+Thus a cut crossed by $a$ connections has at least $aB/2$
+crossing ordinary adjacencies, provided the intervening positions
+are ordinary, as ensured by the marking trials.

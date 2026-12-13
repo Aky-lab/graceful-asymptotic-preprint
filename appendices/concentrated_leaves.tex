@@ -1,0 +1,92 @@
+\subsection{Local estimates for concentrated leaves}\label{app:concentrated-leaves}
+\textbf{1. Coordinates.} Use the coordinates of Appendix~\ref{app:general-asymptotic},
+$M=H-1$, deficit $M-d$ and dyadic scales from $U$ with $\gamma=.04$.
+\subsubsection*{2. Fixed sites}
+Process the supplying sites first. After each insertion close under
+vertices having two assigned neighbors. Before an insertion an
+unassigned vertex has at most one assigned neighbor. A cascade grows
+from the insertion, so by acyclicity each forced vertex has at most
+one earlier new neighbor and at most one old one. Contract the
+connected start. If $j$ insertions force $q$ more vertices then
+$2q\le j+q$ by the forest edge count. Thus the closure adds at most
+$j$ vertices. Place forced nonsites in the middle two tenths. A
+low site must avoid used labels, adjacent folded positions, used
+differences from each of at most two neighbors and at most one
+midpoint. Taking the first legal multiple of $B_0$ excludes only
+$O(j+N+U+1)$ choices at step $j$. For fixed parameters the sorted
+supplying labels thus satisfy $a_j\le Cj$ for $j\ge2$.
+The first site is handled separately as in the main construction.
+ Multiples near spikes may be skipped. This also follows if some parents were already inserted by closure. Differences to any outer vertex are at most $M-U$ by the large minimum for new low labels and the middle restriction for other labels. The only possible newly used lengths near $M$ are between a low site and an outer high vertex or spike. Their number with $0\le h<2S$ is $O(S/B{_{0}})$ for $S\ge U,\allowbreak $ since each such site has at most one edge to the connected start, and a site contributing there has $a{_{j}}\le 2S+N.$ The first site creates no such edge.
+
+
+\subsubsection*{3. Switching sites}
+Process successive high labels $y$ in decreasing order, with
+nondecreasing assigned site $a_j$. The requested lengths $y-a_j$
+strictly decrease. Each switch skips exactly $a_{j+1}-a_j$
+deficits in an uninterrupted run of candidates. Through site $j$
+the loss is therefore only $a_j-a_1$. Globally this is $o(H)$
+since the number of sites is $o(H)$. On $[S,2S)$ the first switch
+requires a diverging number of candidates and subsequent switches
+have diverging minimum spacing. Hence wherever switches occur the
+loss through this interval is $o(S)$ uniformly, using $a_j\le Cj$.
+For the portion at a negative $a{_{1}}$ the candidate depths are $h-a{_{1}},\allowbreak $ just beyond the spikes. An exceptional spike and its flanks may block $O(1)$ such candidates, an arbitrarily small proportion as $S\ge U.$ Ordinary spikes and adjacent low sites other than this exception cannot block the first candidates there, since $B{_{0}}>100(N+U).$ More precisely, once $h$ approaches $B{_{0}}$ their possible losses are $O(S/B{_{0}}).$ At later sites, or throughout when $a{_{1}}=2,\allowbreak $ candidate depths are bounded by $2S,\allowbreak $ and the spikes cost at most $U+1$ only when $2S\ge R{_{1}}U.$ The low site at $2$ has no effect for large $U.$ The other fixed low sites cost $O(S/B{_{0}})$ by spacing. The same bound holds for fixed lengths by \S{}2. These bounds prove the estimate, with constants controlled by $B{_{0}},\allowbreak R{_{1}},\allowbreak U.$ Here the assertion about adjacent low sites for the negative first site concerns depths near the spike block. For all $h$ the number of such sites through depth $2S+N$ is at most $(2S+N+2)/B{_{0}},\allowbreak $ zero if $2S+N+2<B{_{0}}.$
+
+
+\subsubsection*{4. Three-vertex paths}
+Split $h\ge U$ into dyadic intervals $[S,\allowbreak 2S),\allowbreak $ $S=2{^{j}}$ $U.$ Set
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $\gamma {_{h}}$ $=$ $\gamma $ $\cdot $ $\#\{i$ : $h<T{_{i}}\}/l.$\par\smallskip}
+Only intervals meeting $[U,\allowbreak T{_{l}})$ are needed. For each $h$ use
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $w{_{hx}}=\gamma {_{h}}$ $/$ $|[.6h,\allowbreak .8h]\cap \mathbb Z |$ $\mathrm{for}$ $\mathrm{integral}$ $.6h\le x\le .8h$\par\smallskip}
+and zero elsewhere. For each $x$ set $B{_{x}}=\sum {_{h}}$ $w{_{hx}}$ \textbf{in that interval}. Give a path with high center $M-x$ and low tips $h-x,\allowbreak k-x$ weight
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $w{_{hx}}$ $w{_{kx}}$ $/$ $(2$ $B{_{x}})$\par\smallskip}
+for every ordered $h,\allowbreak k$ in the interval when $B{_{x}}>0.$ Counting multiplicities before exclusions, its family pays demand $\gamma {_{h}}$ at each deficit, uses high label $M-x$ with load $B{_{x}}/2,\allowbreak $ and uses each low position $y$ with load $\sum {_{h}}$ $w{_{h,\allowbreak h-y}}.$ The two label bounds summed over intervals are at most $.75\gamma $ and $3.6\gamma $ respectively. In fact at level $i$ both vanish at depths $\ge T{_{i}},\allowbreak $ and otherwise the respective upper bounds in level units follow from
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $(5/2)$ $\mathrm{log}(4/3)<.72,\allowbreak $ $5$ $\mathrm{log}$ $2<3.47$\par\smallskip}
+by harmonic summation with $O(1/U)$ errors. For application of a level bound split the high and low marginals according to $w,\allowbreak $ even when the two tips of an individual row have different level contributions.
+
+Discard $B{_{x}}$ smaller than a sufficiently small fixed $\tau >0,\allowbreak $ at cost $O(\tau $ $S)$ per interval. Every remaining row weight is $O{_{\tau }}(S{^{-2}}).$ Before requiring $h\ne k$ the five numerical slots have linear parts $x,\allowbreak $ $h-x,\allowbreak $ $k-x,\allowbreak $ $h,\allowbreak $ $k$ up to signs, pairwise nonproportional in the three free coordinates. Hence any pair has weight $O{_{\tau }}(1/S).$ Remove $h=k$ at cost $O{_{\tau }}(1).$ Remove rows using any fixed assignment in labels or lengths. This costs an arbitrarily small multiple of $S$ for the early scales by \S{}2 and the spike count, since $x$ and the tips all lie below $2S$ and a single resource has bounded load. For $2S\ge T{_{1}}/2$ the cost is $o(H).$
+
+
+\subsubsection*{5. Rounding on an early interval}
+At scale $S$ there are $O(S)$ slots. Each trial is used by boundedly
+many slots and each row has bounded size. Deleting rows with two
+slots testing a common trial costs $O(S)O(1/S)=O(1)$ in weight by
+the pair bound above. For the other rows multiply by the indicators
+of availability divided by their probabilities. At one slot omit
+its indicator, keeping the divisor. A trial then changes the load
+by $O(1/S)$ because only a bounded number of other slots can
+change. The expectation is the uncolored load divided by availability.
+A fixed shrinkage inside the available margin and bounded differences
+give failure probability $O(S\exp(-cS))$ over all slots. A bounded
+score changes by $O(1)$ per trial, with the same exponential tail
+at fixed linear tolerance. Apply Section~\ref{round} to the resulting
+deterministic weights. Summing over doubling $S$ costs arbitrarily
+little as $U$ grows. Use the actual constant floors for the first
+scales in Appendix~\ref{app:general-asymptotic}, local Section 7.
+
+\subsubsection*{6. Repair lists}
+For $d=M-h$ use $x,M-(h-x)$ with $.4h\le x\le .6h$.
+For the long lengths in question these pairs have distinct low and
+high entries and are disjoint as $x$ varies. Each requires two repair
+marks. The expectation is at least $(.2h-O(1))p^2$ before exclusions
+with the local marking probability $p$. Bounded participation gives
+exponential tails. Use the fixed-site bounds above to retain
+$.05p^2 h$ choices, with $p_1$ on the first scales. The debit for
+earlier uses is computed in Section~\ref{interfaces}.
+
+\subsubsection*{7--8. Final joins}
+The group routing in local Section 9 of
+Appendix~\ref{app:general-asymptotic} uses actual groups. To fill a
+vacancy between one or two distinct assigned neighbors, try each
+unused middle rank of the required parity. Exclude the neighbors
+and their midpoint. Each length test has a positive probability
+floor on the stated support and the differences are distinct.
+For fixed neighbors, a given length rules out at most two candidates
+per neighbor. Bounded differences and a union over the polynomially
+many neighbor lists give linear supply simultaneously. The same
+count applies to the free positions on either side of an edge
+already paid inside a cancelled hole. The total debit and final
+parity test are those of Section~\ref{interfaces}.

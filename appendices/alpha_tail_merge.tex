@@ -1,0 +1,74 @@
+\clearpage
+\subsection{Merging two alpha labelings with temporary paths}\label{app:alpha-tail-merge}
+
+\paragraph{Endpoint orders used throughout.}
+For prescribed labels on paths and their alpha labelings see
+Cattell \cite{cattell}. We give the endpoint construction here.
+In alternating classes of sizes $b+\delta,b$ with $\delta\in\{0,1\}$,
+index both from zero. We need consecutive edge sums $0,\ldots,2b+\delta-2$
+in some order, starting at index $e$ in the first class and ending at
+$b-1+\delta-e$ in the last class. We take $0\le e<b+\delta$, excluding
+$2e=b$ for positive $b$ when $\delta=1$. The actual ranks may be taken
+as $b+i$ and $b-1-j$, so a sum gives a difference one larger.
+
+Here is an induction on the order. For $e=0$ list $\lfloor i/2\rfloor$
+for $0\le i<2b+\delta$. Reflect both classes if necessary to reduce to
+$2e\le b-1+\delta$ (reflection also reverses the range of sums).
+In the even case $b=2e+1$, concatenate the two lists
+\[
+ e-\lfloor(i+1)/2\rfloor,\qquad 2e-\lfloor i/2\rfloor
+ \quad(0\le i\le2e\text{ in each list}).
+\]
+The first uses first-class indices $0,\ldots,e$ and second-class
+indices $0,\ldots,e-1$ and the second uses their complements.
+The sums descend from $2e-1$ to zero and from $4e$ to $2e+1$,
+with joining sum $2e$.
+
+Otherwise take $p=e+1$, increased by one if $\delta=1$ and $b=3e+1$.
+Use the even construction of width $p$ starting at $e$, then the
+construction of widths $b-p+\delta,b-p$ starting at local index $e$,
+adding $p$ to its indices. Both orders are smaller. Indeed $b-p\ge e$
+in the even case and $b-p\ge e$ in the odd case as well, including
+$2e-1\ge e$ in the exceptional choice. The latter choice avoids
+$2e=b-p$. The join has sum $(p-1-e)+(p+e)=2p-1$, precisely between
+the two ranges. The last index is as required.
+
+\subsubsection*{Statement}
+An alpha labeling of a tree of order $n$ uses $0,\allowbreak ...,\allowbreak n-1$ with each length $1,\allowbreak ...,\allowbreak n-1$ exactly once, and all edges cross a cut. With cut a the low ranks are below a and the high ranks are at least $a.$ A seed for $(G,\allowbreak r)$ consists of such a labeling after appending a positive number of path vertices at $r.$ The path is called its tail, with its tip at the free end. Its order includes the tail.
+
+Take seeds $F$ and $B$ on disjoint cores $G$ and $H.$ Fix any vertex $u$ of $G$ and any vertex $w$ of $H.$ Join the \textbf{cores} by the single edge uw. The joined tree has a seed at the original base of the $F$ tail, of order at most
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $2048$ $(|F|+|B|).$\par\smallskip}
+The base of the $B$ tail is arbitrary. No part of it remains attached to $H.$ Both tails and all auxiliary vertices form one path on the $F$ side.
+
+\subsubsection*{Operations}
+Complementing all ranks exchanges the sides. Reversing the ranks within both sides (inversion) replaces each length $d$ by $n-d.$ For an inner tree of order $n$ with low port $x,\allowbreak $ and an outer tree with cut $c$ and high port $c+x,\allowbreak $ translate the inner by $c,\allowbreak $ raise the outer high ranks by $n,\allowbreak $ and link the ports. The lengths are the inner interval, $n$ on the link and the outer interval raised by $n.$ The cut is $c$ plus the inner cut.
+
+For a low tip at $y$ one can append an even path of $2v$ vertices if $v>y,\allowbreak $ or an odd path of $2v+1$ vertices if $v>2y.$ Indeed use an outer alpha path with cut $v,\allowbreak $ first rank $v+y$ and last rank $y$ in the even case or $2v-y$ in the odd case. The even operation leaves the tip low at $y$ and adds $v$ to all old low ranks, preserving the offsets of old high ranks from their cut. The odd operation changes the tip's side. An even operation between two inversions increases the tip's low rank by $v,\allowbreak $ leaves all old low ranks unchanged, and increases all old high offsets from the cut by $v.$ For this variant take $v$ at least the current order so it works at the inverted tip.
+
+\subsubsection*{The exchange}
+Prepare $F$ so that $u$ and its tip are low and $B$ so that $w$ is high and its tip is low. If the relation of sides needs changing, orient the tip low, append an odd path with $v$ twice the current order, and complement as needed. This costs a factor at most six. For now denote the orders by $f,\allowbreak b$ and the low ranks of $u$ and the $F$ tip by $x{_{0}},\allowbreak y{_{0}}.$
+
+On $B$ perform the inverted even operation with $v=b+2f.$ The high offset $x$ of $w$ is now at least $2f.$ Write b' for the new $B$ order. Append $2(x-x{_{0}})$ path vertices at the $F$ tip by the ordinary operation, possible since $x-x{_{0}}>y{_{0}}.$ Write f' for this intermediate order. Perform the inverted even operation on $F$ with $v=f{}^{\prime}+3b{}^{\prime}.$ The rank of $u$ is $x$ and the tip rank $y$ is at least $3b{}^{\prime}.$ Write f'' for this order.
+
+In $B$ let $l,\allowbreak h$ be its low and high class sizes, $t$ the low rank of its tip and $d$ the length of the \textbf{first} edge of its tail from the base. Put
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $p=d+t-h+y.$\par\smallskip}
+Then $p>2t$ since $y\ge 3b{}^{\prime}.$ Use an outer odd path on $2p+1$ vertices with cut $p,\allowbreak $ first rank $p+t$ and last rank $2p-t.$ Insert $B$ into this path at its tip by the block join. The new cut is $p+l$ and $w$ is high at offset $x.$ Now insert $F$ by linking $u$ to $w.$ This gives an alpha tree, with all the edges of the intended two cores.
+
+Delete the first edge of the $B$ tail and join the $F$ tip to the last endpoint of the outer path. The deleted length is $d+f{}^{\prime}{}^{\prime}$ since $B$ edges were translated intact before the $F$ insertion. The new endpoints have ranks $p+l+y$ and $2p-t+b{}^{\prime}+f{}^{\prime}{}^{\prime}.$ Thus the new length is
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $p-t+h-y+f{}^{\prime}{}^{\prime}$ $=$ $d+f{}^{\prime}{}^{\prime}.$\par\smallskip}
+It crosses the cut. The $F$ tail now continues backwards through the outer path and backwards through the detached $B$ tail to its first new vertex. The graph is exactly the claimed core plus one tail. This also covers a $B$ tail of one vertex before preparation.
+
+For the order estimate let $M$ be the sum of the two orders before preparation. We have $f+b\le 6M,\allowbreak $ $b{}^{\prime}=3b+4f\le 24M,\allowbreak $ $f{}^{\prime}\le f+2b{}^{\prime}\le 54M,\allowbreak $ $f{}^{\prime}{}^{\prime}=3f{}^{\prime}+6b{}^{\prime}\le 306M$ and $p\le 2b{}^{\prime}+f{}^{\prime}{}^{\prime}\le 354M.$ Thus even $f{}^{\prime}{}^{\prime}+b{}^{\prime}+2p+1$ is below $2048M.$
+
+\subsubsection*{Consequences}
+If a rooted tree is partitioned into $c$ connected path or star pieces, of total order $n,\allowbreak $ there is a seed of order at most
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $6$ $n$ $\cdot $ $2048{^{c-1}}.$\par\smallskip}
+Indeed a path or star is alpha, and from any marked vertex it takes at most twice its order in new vertices to start a positive tail by the even operation. A singleton uses one edge directly. Join the pieces from the root out, always retaining the root tail. More generally one may use any tree of binary mergers across single edges of depth $d$ in place of $c-1,\allowbreak $ always retaining the tail on the side containing the required root. The same proof works with arbitrary alpha pieces.
+
+If a tree has $k$ distinct leaf parents and at least two internal vertices, suppress the unmarked degree-two vertices of its internal tree, marking all $k$ parents. The internal leaves are marked. There are at most $k-2$ additional branch vertices and hence at most $2k-2$ retained vertices. Take each retained vertex with its pendant leaves as a star and the intervening open chains as paths. There are at most $4k$ pieces, even with arbitrarily many leaves at one vertex. For a star just take one piece. This gives a linear bound in the order at fixed $k.$ If desired every sufficiently long exact tail length also works, by extending the resulting tip by an even or odd path of any length at least six times the seed order.
+
+The temporary tail is removed only when another operation explicitly absorbs it. This lemma by itself gives no alpha labeling of either unextended core.

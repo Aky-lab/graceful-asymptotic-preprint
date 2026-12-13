@@ -1,0 +1,79 @@
+\subsection{Residues and compression}
+Divide the selected sites into four portions of mass at least $cN/8$ each. In a portion, sorting by weight and batching consecutive $d$ sites for fixed $d$ gives a linear sum of minima. Indeed every group after the first is bounded above by $d$ times the preceding minimum. We may first split into any fixed finite number of linear portions since no site has linear weight. Use negative multiples of $4H$ for the first portion, retaining at least $\theta N$ demand for fixed $\theta>0$. Use mirror triples for the second. Reserve the third and fourth for the patterns below.
+
+Choose $B=2^{b_0}-1>2000$ so large that the fraction occupied by zero and the orbit of $1$ under doubling and negation modulo $B$, denoted by $Z$, is below $\min(\theta,\eta)/100$. Choose $d$ large and coprime to $b_0$, then $e\to\infty$ sufficiently slowly and coprime to $b_0d$. Put
+\[
+ K_0=2^d-1,\quad L=BK_0,\quad K=K_0(2^e-1),\quad H=BK.
+\]
+Thus $H$ is small and $(B,K)=1$. A fiber over $K$ consists of the $B$ residues modulo $H$ above one residue modulo $K$, and similarly for $4K,4H$ and $K_0,L$.
+
+Sample nonzero residues modulo $L$ independently with probability $K_0^{-1/40}$. For a given list of forms as in Section~\ref{tiny}, at most twenty trials hit zero. Greedily retain $(L-20)/400$ trials, rounding down, with pairwise disjoint output sets since each slope is invertible. Each succeeds with probability at least $K_0^{-1/2}$. A union bound over polynomially many lists gives all requirements with probability tending to one. The probability of any fiber having sixty sampled entries is at most $K_0\binom B{60}K_0^{-60/40}$. Take a sample of at most twice its expected size, close under negation and add zero to form $\mathcal D$. Each fiber contains fewer than $B/10$ entries. Exclude from section selection the \emph{entire} doubling and sign orbits modulo $K_0$ of the projection of $\mathcal D$. This excludes a fraction at most $2d|\mathcal D|/K_0=o_d(1)$ independently of $e$. Make it below $\min(\theta,\eta)/100$. Excluding just the projection need not preserve doubling.
+
+For each $r\in\mathcal D$ choose a pair $\pm s_r$ outside $\mathcal D$ with $s_r=r\bmod K_0$. All pairs can be disjoint since even two opposite fibers request fewer than $B/5$ pairs. The self-opposite fiber has fewer than $B/10$ requests. Put $\alpha_r=s_r-r$ modulo $L$. This is a nonzero multiple of $K_0$, hence attained by a multiple of $4K$ since $(B,K)=1$. There are at most $B-1$ types.
+
+Take even small $w\to\infty$ with $kw=o(N)$, and choose $G=o(N)$ dominating $1+kw+N/w+wH+N/e$ by a diverging factor. Let $M$ be the largest odd multiple of $H$ with $wM\le N-30G$. Then $M=o(G)$ and $wM=N-30G+O(wH)$. On the chains of Section~\ref{shared} use sections of length $2w+19$ with the same margins, protecting the tag edge. With $h$ internal vertices and capacity $r_0$ we have $2wr_0=h+o(N)$ by the $O(kw+N/w+k+1)$ loss.
+
+Group the nonexcluded residues modulo $K$ in doubling and sign orbits. Take all positions outside $Z$ modulo $B$ in each chosen orbit and lift to $M$. Count one representative per opposite pair. The available fraction exceeds $1-\eta/2$, so stop just before exceeding capacity. Since $2^{de}=1\bmod K$, the chosen count $r$ satisfies
+\[
+ 0\le r_0-r\le deM/K,\qquad w(r_0-r)=o(G).
+\]
+Replacing each section by an edge from the root to its distal end leaves $S=O(1+kw+N/w+w(r_0-r))=o(G)$ vertices. Selection in Section~\ref{tiny} applies now because the lower bound on the selected mass was independent of this tree.
+
+\subsection{Restoring the core}
+Write $t$ for the positive tag or zero if absent. Take $P$ the largest multiple of $4H$ at most $N-2t-4H$. Thus $N-P$ is small. Represent negative signed values by adding $P$. For an ordinary magnitude $d$ suppose the vacant member $x$ of $\{d,P-d\}$ must supply $P-x$. Use the reserved triple with the following rows:
+\[
+\begin{array}{c|c|c}
+\text{parent}&\text{label}&\text{length}\\ \hline
+P-A&x&P-A-x\\
+P-A-A'&P-A-x&x-A'\\
+P-A'&x-A'&P-x
+\end{array}
+\]
+All ranks are positive since $d$ exceeds both offsets. The two extra positions use only reserved classes.
+
+For a section from $p$ to $c'$ use the signed triples of Section~\ref{shared} with even $4G<E<5G$, $9G<Q<10G$. Their magnitudes are $E,|(p\pm E)/2|$ and $Q,|(-Q\pm c')/2|$. Require the signed forms in $\mathcal D$ and reserve shifts as above. The endpoints are nonzero and even. There are $\Omega(G)$ trials at each step against $O(S+r)$ exclusions. The connection supplies $P-Q$ both as rank and length. For representative $0<z<M/2$ use $j=1$ for odd $z$, $4$ otherwise. The indexed order between
+\[
+ U=(w+2j)M+2z,\qquad V=(w+j)M+z
+\]
+uses after $U$ the classes $\pm z$ below $wM$ and $V$, with lengths $\pm2z$ below $wM$ and $V$. Both endpoints are even. The four cap bands in Section~\ref{shared} are disjoint. The inventories match over the chosen orbits.
+
+Join $P-E$ to $U$ and $V$ to $P-Q$ by the six-edge connections. For endpoints $I>J'$ and $F=(I-J')/2$ use
+\[
+ Y,\ I-Y,\ I-2Y,\ F-Y,\ J'+F-Y
+\]
+in $\mathcal D$ with $F/3<Y<2F/3$. The gaps exceed $G$. No two forms agree identically and the same exclusion count suffices. They supply their appended ranks as lengths. All small positions lie over zero modulo $K_0$, ordinary ones over excluded fibers, and the indexed classes and caps avoid both.
+
+Undo the anchor and tag reduction of Section~\ref{ports}, leaving an unused tag complement free if both inventories already agree. At a spill $P+d$, $0<d<t$, from $P+t$, place a leaf of rank $P+d$ at $v$ supplying length $d$. No spill collides with $P+t$. Correct every mismatched small class by a leaf at $P$ in its vacant member. There are only small numbers of these corrections and $b=N^{1-o(1)}$. Pay the ordinary classes by the table. At $v$ and each mirror site with odd remaining demand use the midpoint of its label. These distinct multiples of $H$ near $P/2$ avoid signed positions and section lists. Exclude the possible midpoints in advance from the steering choices. All residual demands off $u$ are now even.
+
+\subsection{Optional cycles}
+Clear all nonlarge demands and special demands off $u$, including the remainder at $v$, of total $o(N)$. For a low pair at $p$ use the four ranks $x,x+p,H'-x,H'-x-p$ with a high helper $H'$ from the first portion, as in Section~\ref{degree}. For a high pair at $H''$ use $x,H''-x$. Take $N/6<x<N/5$ requiring both initial forms $x,x+p$ or $x,H''-x$ in $\mathcal D$. The affine property gives $\Omega(N)$ trials and only $o(N)$ positions in those classes are blocked. The whole cost lies in $\mathcal D$ since $H'$ is divisible by $4H$.
+
+For each type $\alpha_r$ prescribe triples in the third portion at signed labels $A,-(A+C),-C$ with $A,C>0$, $A\equiv\alpha_r\bmod L$, $4K\mid A$, $4H\mid C$. Put $H_1=P-A-C$, $H_2=P-C$. For every $x$ of residue $r$ in $[1,P-1]$ set
+\[
+ y=H_1-x,\qquad z=x+A.
+\]
+If $x$ is free, the labels $x,y,z$ at $H_1,H_2,A$ supply $y,z,x$. If occupied, $y,z$ at $H_2$ supply $z,y$. Thus label and length vacancies stay coupled.
+
+Assign consecutive runs in each residue to triples, with total uses per triple at most a quarter of its minimum weight rounded down. Each type has linear budget independent of $d$ since the number of types depends only on $B$. Taking $d$ large makes $|\mathcal D|N/L+O(L)$ fit even one such budget. The partner residues $-s_r,s_r$ are disjoint across $r$. On each run the maps differ from reflection about $P/2$ and translation by zero by small shifts. Trim both ends by the largest shift plus one period. Images stay within their respective original or reflected runs, missing only a small number of positions per break. Omit entries meeting earlier occupancies, which on partner residues come only from the small construction. Drop one further active entry per triple if needed for parity. The number of runs, breaks and losses is small. Set the unfilled positions of these classes aside for zero.
+
+\subsection{The upper surplus and the final count}
+Use coordinates $0<x<P/2$ for the two ranks $x,P-x$. A residue modulo $4H$ is regular if it avoids $\mathcal D$, the partner residues and the selected section residues. This set is symmetric. Both copies are free except for small losses. Selected residues are occupied on the lower side but may be free above $wM$. Partition $0<x<P-wM$ at the four cap band endpoints, setting isolated boundary points aside. Within each interval availability depends only on the residue modulo $4H$. Indeed testing $U$ uses the parity and residue of the representative after division by two, and testing $V$ needs no division.
+
+In each fiber over $4K$ with surplus list the available upper coordinates between two distinct regular residues,
+\[
+ r_0,s_1,\ldots,s_j,r_1,\qquad 1\le j\le B-2 .
+\]
+The two regular residues exist by the reserved set $Z$ and exclusion of every fiber meeting irregular or partner positions. For the successive increments prescribe positive small multiples $p_1,\ldots,p_{j+1}$ of $4K$ in their required classes modulo $4H$, and a further site $p_*=\sum p_i$. These prescriptions use the fourth portion. There are only boundedly many types depending on $B$ and at least two summands. With $H'$ from the first portion use the cycle
+\[
+ x\longrightarrow H'-x\longrightarrow H'-x-p_1\longrightarrow\cdots
+ \longrightarrow H'-x-p_*\longrightarrow x+p_*\longrightarrow x .
+\]
+An arrow sends a leaf label to its length. The parents in order are $H'$, the $p_i$, $H'$ and $p_*$. The upper coordinates advance by the specified increments because $4H\mid P-H'$. This uses both copies of the endpoint residues and exactly the surplus copies between them.
+
+Only $o(N)$ cycles are needed. Allocate consecutive runs within the minimum weights and consecutive high-helper budgets. Trim at each change as before, now by the maximum shift plus $4H$, and discard cycles hitting previous occupancies. Drop at most one more cycle per run for even use of each positive site. The number of fibers, intervals and changes is small. Thus outside small losses all remaining regular progressions occur in matching pairs of coordinate intervals. Fill such pairs in incomplete fibers by $x,H'-x$ with the same trimming. Their density is at most the excluded fraction plus $|Z|/B$, below $\min(\theta,\eta)/20$. Hence this costs less than $\theta N/4$ leaves and linear high demand remains.
+
+Let $\mathcal F$ consist of fibers over $4K$ entirely regular, of density $f$. They are symmetric and have positive density since the selected fraction tends to $1-\lambda$. Only a small number of their ranks are used. Outside them only a small number are free, including the middle and ranks beyond $P$. With $D'$ remaining demands off zero, exactly $a+D'$ ranks are free. The discrepancy between $fP$ and the number of ranks of $\mathcal F$ through $N$ is at most $4K+N-P$. Hence
+\[
+ fP-D'\ge a-N^{o(1)}.
+\]
+All remaining sites are multiples of $4K$ with small offsets from zero or $P$. The low to high pair ratio is bounded. Section~\ref{degree}'s ordered packing with modulus $4K$ requires only small slack, whereas $a=N^{1-o(1)}$. Fill the remaining $a$ ranks by leaves at zero. This contradicts failure and proves Theorem~\ref{density}.\hfill$\square$

@@ -1,0 +1,29 @@
+\section{Long sections of the internal tree}\label{shared}
+The alternating index order used below is proved in Appendix~\ref{app:alpha-tail-merge}.
+\paragraph{Indexed path.}
+Fix an odd modulus $M$, $0<a<M/2$, and $1\le j<w$. By Appendix~\ref{app:alpha-tail-merge}, use alternating indices with adjacent sums $0,\ldots,2w-2$, starting at $j$ and ending at $w-1-j$. Map index $i$ in the first class to $iM+a$ and in the second to $(w-i)M-a$. From the already supplied rank
+\[
+ A=(w+2j)M+2a
+\]
+append that path and then $B=(w+j)M+a$. The first length is $B$ and the last is $(w-1)M+2a$. Internal lengths are $|iM-2a|$, $2-w\le i\le w$. Thus the $2w+1$ new ranks and lengths contain $B$ and, below $wM$, respectively the residues $\pm a$ and $\pm2a$. Equality holds over a doubling orbit with common $w$, even with different $j$.
+
+\paragraph{Six connecting edges.}
+For even $U>V>0$, set $S=(U-V)/2$. For $S/3<Y<2S/3$ append
+\[
+ Y,\ U-Y,\ U-2Y,\ S-Y,\ V+S-Y,\ V.
+\]
+These two triples supply exactly their ranks. The five interior terms have nonzero slopes and no two coincide identically. Modulo any odd modulus each is a permutation of $Y$. To steer all endpoint pairs, independently sample allowed residues with probability $\lambda$. If at least $T$ choices of $Y$ have all five terms allowed for each endpoint pair, at least $T/25$ choices use mutually disjoint sets of terms by greedy deletion. For modulus $m_0$ the failure probability is at most $m_0^2\exp(-T\lambda^5/25)$. When this is below $1/2$, Markov's inequality gives a successful sample of size at most $2\lambda m_0$. Close it under doubling and negation. We specify the parameters below.
+
+\paragraph{Anchor preparation.}
+As in Section~\ref{ports} incorporate one or two leaves at positive sites off the two anchors so the remaining counts there are even. Use its reduction to a common root, keeping every specified port and the artificial root-to-tag edge if present. The bare elementary case is finished directly. Suppress unmarked degree-two vertices, retaining all original leaf parents, junctions, the root and special ports. There are at most $20k$ chains totaling at most $h+2k$ edges, by the internal-tree count of Section~\ref{ports} and at most $2k$ extra vertices and five ports.
+
+\paragraph{Replacing a section.}
+On any number of chains reserve sections separated by at least one ordinary edge, with three ordinary edges left at each chain end. Replace each section from proximal $p$ to distal $c$ by a root edge to $c$, deleting the interior. Each detached component has one incoming edge, so this is a tree, also for nested cuts. Apply Lemma~\ref{signed} and multiply by $4L$, choosing the sign of the tag positive. Temporarily denote signed ranks by their vertex names. Deleting the temporary edge frees $|c|$. With anchors at $0,P$ represent a negative value $z$ by $P+z$. At each section use the signed triple
+\[
+ y,\ p-y,\ -e,\qquad y=(p+e)/2,\quad W/2<e<W.
+\]
+Between $P-e$ and $P-q$, $5W<q<6W$, insert the indexed paths and connections. The last connection supplies both rank and length $P-q$. End with the signed triple from $-q$ through $z,-q-z,c$ for $z=(-q-c)/2$. This supplies $|c|$ and the two fresh magnitudes. Take $e,q$ multiples of $4L$. With auxiliary order $s$ and $r$ sections there are at most $20(s+6r+1)$ forbidden choices per step by comparing the absolute values of $e,(p\pm e)/2$ and $q,(-q\pm c)/2$ against earlier and simultaneous values. The endpoints $p,c$ are nonzero and the auxiliary magnitudes below $W/100$. The intervals give at least $W/(8L)-1$ trials.
+
+
+\paragraph{Cap ranks.}
+Use even $w$ and take $j=1$ for odd $a$, $j=4$ otherwise, so $A,B$ are even. In units of $M$ above $wM$, the $B$ bands are $(1,1.5),(4,4.5)$ and the $A$ bands $(2,3),(8,9)$. They are disjoint, with injective assignments inside each. The two connections take six edges each, so the section has $2w+19$ edges. Only one endpoint of each connection needs to be a multiple of the working modulus.

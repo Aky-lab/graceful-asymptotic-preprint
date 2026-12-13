@@ -1,0 +1,50 @@
+\section{Rounding with many weighted objectives}\label{manyobj}\label{dense}
+\begin{lemma}[Two-sided weighted rounding]\label{roundboth}
+Consider $O(n)$ tokens, each available with probability bounded
+below by a positive constant. Its availability is a function of
+boundedly many independent blocks, each influencing boundedly many
+tokens. Tokens in one edge use disjoint block sets. This includes
+deterministic availability. Let edges be nonempty with size bounded
+by a fixed $r$, total weight at a token at most its availability
+probability, and maximum pair weight $o(1)$. Allow polynomially many nonnegative objectives $c(e)$ on edges of nonnegative weight $w(e)$, each with
+\[
+ c(e)\le B\le n^{1-a},\qquad \sum_e w(e)c(e)=O(n)
+\]
+for fixed $a>0$. For every fixed $\varepsilon>0$ a matching of available edges simultaneously approximates every original weighted total within absolute error $\varepsilon n$ with probability tending to one.
+\end{lemma}
+\begin{proof}
+A martingale with increments bounded by $O(B)$ and total conditional variance $O(nB)$ has tails $2\exp(-\Omega(n/B))$ at any fixed positive multiple of $n$. Apply $e^x\le1+x+x^2$ to the scaled centered increments with parameter $\pm c_0/B$, for small fixed $c_0$, and iterate. This works also after stopping. For independent bits of probabilities $p_i$ with change bounds $d_i=O(B)$ and $\sum p_i d_i=O(n)$, the variance sum is at most $\sum p_i d_i^2$. The same estimate applies to nonnegative adaptive charges bounded by $O(B)$ with predictable total $O(n)$. We may take simultaneous errors $o(n)$ by decreasing fixed error tolerances slowly.
+
+Restrict to available edges and divide by their availability probabilities. In subsequent rounds pad to unit loads with dummy singletons of objective zero. Give each edge an independent Poisson count of mean $tw(e)$ for small fixed $t$. A positive count activates an edge. Keep isolated active real edges of count one and delete all touched vertices. Multiply surviving real weights by $\exp(t(|e|-1))$ before trimming. Discard dummy edges. Expected untrimmed objective equals the original at availability and is at least $e^{-t}$ times the preceding objective in a round. Pair weights stay $o(1)$ over any fixed number of rounds.
+
+For a trial let $S$ be the bounded set of tokens it can affect.
+Charge a color block probability one, and an activation indicator its
+success probability, so that each token sees total charge $O(1)$. Conditional on survival at $v$ the untrimmed load $L_v$ has expectation at most $1+o(1)$. For availability, omit the token's own blocks entirely from
+the conditional calculation, since no other token in an incident
+edge uses them. All remaining blocks are still independent and
+the expectation is its original load divided by availability.
+In a round the weight incident to $j$ vertices lies between $j-\binom j2\max_{x\ne y} w(x,y)$ and $j$, with $w(x,y)$ the pair weight. Conditional load changes from a remaining trial are bounded by a constant times $\sum_{x\in S}w(v,x)$, with maximum $o(1)$ and probability-weighted sum $O(1)$. Hence the conditional variance is $o(1)$. Put $L_v=0$ on dead tokens. Conditional on survival, Cauchy--Schwarz bounds expected excess by the positive excess of the mean plus the standard deviation. Thus $\mathbf E(L_v-1)_+=o(1)$ uniformly.
+
+Set $h_v=\sum_{e\ni v}w(e)c(e)$. Then $\max h_v=O(B)$ and $\sum h_v=O(n)$. Untrimmed totals concentrate by change bounds $O(\sum_{x\in S} h_x)$. Scale each surviving positive weight by $\prod_{v\in e}\min(1,1/L_v)$. The loss is at most a constant times $\sum_v h_v(L_v-1)_+$, of expectation $o(n)$. Its change bounds are constant multiples of
+\[
+ \sum_{x\in S}\left(h_x+\sum_{v\ne x} w(v,x)h_v\right).
+\]
+These have maximum $O(B)$ and probability-weighted sum $O(n)$ by $\sum_{v\ne x} w(v,x)\le r$. Thus even the weighted trimming losses are simultaneously $o(n)$.
+
+For the initial blocks the same concentration argument uses
+the full squared change bound per block. Write $U_e$ for the mass meeting $e$ including dummies. The selection probability and expected untrimmed surviving weight are exactly
+\[
+ tw(e)e^{-tU_e},\qquad w(e)e^{t(|e|-1-U_e)}.
+\]
+Indeed the former requires one count on $e$ and zero elsewhere among its neighbors, the latter zero throughout. Since $1\le U_e\le |e|$ and $U_e\ge |e|-o(1)$, these factors relative to $w(e)$ lie in $[te^{-rt},te^{-t}]$ and $[e^{-t},e^{-t+o(1)}]$ respectively.
+
+For gain concentration expose counts truncated at two in order. The conditional variance is bounded by the squared range times the probability of a nonzero count, at most $tw(e)$ times the squared range (compare to the zero outcome). Let $b_e$ be the sum of objectives of earlier active edges still isolated among those exposed and meeting $e$. These form a matching. The conditional expectation change between any two outcomes is at most
+$c(e)+b_e+t\sum_{x\in e}h_x=O(B)$,
+including the possible loss of future isolated edges. Stop after the running sum of objectives of active edges first exceeds a large constant times $n$, an event of negligible probability by the independent-bit estimate. Up to this stop $\sum_e w(e)b_e=O(n)$ pathwise since each earlier active edge meets total weight at most $r$. Thus the conditional variance sum is $O(nB)$, giving simultaneous concentration. For fixed $R$, iterate the survival bounds and sum gains. Up to additive $o(n)$ each total lies between its original value times
+\[
+ te^{-rt}\frac{1-e^{-Rt}}{1-e^{-t}}
+ \quad\text{and its original value times}\quad
+ \frac{t}{e^t-1}\le1.
+\]
+Choose $t$ small then $R$ large. This also applies conditionally to objectives frozen before the independent counts are drawn.
+\end{proof}

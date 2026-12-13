@@ -1,0 +1,37 @@
+\subsection{Forward and backward starting paths}\label{app:bounded-degree-arbitrary-chains}
+Use the notation of Appendix~\ref{app:unrestricted-quotient-start}.
+Here $\Delta$ bounds only the local degrees used to define the first
+star. The parameter $r$ in this construction counts required branches,
+independently of the length of the special paths in Appendix A.
+\subsubsection*{$2.$ A start along a path with prescribed contacts}
+Use the forward path below from Appendix~\ref{app:unrestricted-quotient-start}.
+Put $k=2r+4$. The whole path has length $O(D)$ and both end lengths exceed $C_kD$.
+
+At the first vertex $x$ spend exactly one actual edge on each incidence except the first path edge. The resulting small star, possibly a singleton, has all these new vertices marked as contacts. Append a tail along the first path edge. The old coefficient at $x$ in \hyperref[app:prescribed-deficits]{the tip identity}~(\ref{app:prescribed-deficits}) is $\mathrm{deg}(x)-2,\allowbreak $ a unit modulo $D$ since the skeleton degree is one or at least three. Choose an even total order $2(N{_{0}}D+E-e)$ with $N{_{0}}$ a sufficiently large fixed integer. Choose the sides consistently with the star and this tail length. Prescribe every contact and the tail tip to have deficits
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $a{_{U}}=-1-e-R,\allowbreak $ $a{_{V}}=R-e$ $\mathrm{modulo}$ $D,\allowbreak $\par\smallskip}
+on their respective sides, \textbf{adding $2e$ to the tip deficit only} for \hyperref[app:cut-tip-splice]{the exceptional link}~(\ref{app:cut-tip-splice}). Use the free $x$ coefficient to pay for the tip. This works by \hyperref[app:prescribed-deficits]{simultaneous prescription}~(\ref{app:prescribed-deficits}) with both indices and deficits at least $(T{_{k}}+20)D,\allowbreak $ where $T{_{k}}$ is from its \S{}4. Write $l,\allowbreak b$ for the band sizes, $t$ for the tip deficit. Both $t$ and the order are at most $(2N{_{0}}+2)D.$ Take $C{_{k}}>10{^{4}}(N{_{0}}+K+10),\allowbreak $ where $K$ is the fixed ordinary group parameter in the applicable case. We allow this additional dependence on $K$ throughout.
+
+Continue with an even number $2p$ of vertices, $p$ a multiple of $D,\allowbreak $ stopping within $D$ of the middle of the last edge. Take the upper extension of entry $t.$ At every further branch prescribe the new local index to be
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $e+R$ $\mathrm{in}$ $U,\allowbreak $ $e-1-R$ $\mathrm{in}$ $V$ $\mathrm{modulo}$ $D.$\par\smallskip}
+The \hyperref[app:prescribed-deficits]{cluster interpolation}~(\ref{app:prescribed-deficits}) applies with entry $t$ and width $p$ as the end margins exceed $100t$ and every internal half-gap is $o(D)$ or exceeds $100t$, using the side opposite the old tip first. Its endpoint has the required deficit. Set $N=N{_{0}}+p/D.$ The last edge has ample length remaining.
+
+As in Section~\ref{app:cut-tip-splice}, put $F=l+p-ND+e=E+(l-b)/2.$ Each ordinary external contact has label $Dg+F+R.$ The tip label has an extra $-2e$ on the low side or $+2e$ on the high side. The initial contact deficits are preserved modulo $D$ since $p$ is a multiple of $D.$ The two displayed residues for local indices follow directly by inserting $l+y$ or $n-1-b-y$ into the label formula. At an end-band contact with final deficit $z$ (subtract $2e$ from $z$ for the tip) the quotient label is
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $N+(-1-z-e-R)/D$ $\mathrm{in}$ $U,\allowbreak $ $Q-N+(z+e-R)/D$ $\mathrm{in}$ $V.$\par\smallskip}
+All such labels are on the quotient path with labels $0,\allowbreak Q-1,\allowbreak 1,\allowbreak Q-2,\allowbreak \ldots ,\allowbreak N-1,\allowbreak Q-N.$ Indeed the low and high labels lie below $N$ and at least $Q-N$ respectively by nonnegativity and the congruence, and the exterior margins follow from the starting band sizes, $|l-b|=O{_{\Delta }}(1)$ and $|E|\le W.$ The exterior tree uses precisely the lengths above $(Q-2N)D+2e.$ Assign the first remaining vertex on the tail as a singleton at quotient distance $Q-2N$ from the nominal tip. Its actual edge pays $(Q-2N)D+2e.$ This is the exceptional first spike. Allow nominal quotient labels to coincide at the tip and an ordinary contact. Components outside the actual initial tree have one link each to it. Attaching them to the corresponding quotient labels preserves the tree property and gives exactly the required lengths after the expansion.
+
+For the other $U$ spikes of Section~\ref{app:cut-tip-splice} it suffices to have
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $r=1000(R{_{1}}+10)(U+1)$\par\smallskip}
+internal branches, rounding up. Every branch has an off-path direction. Keep one side with at least half the contacts. Discard numerical depths $\mathrm{min}(g,\allowbreak Q-1-g)>N-R{_{1}}U-20$ and thin to spacing at least ten. At most $R{_{1}}U+20$ are lost in the first step, and every ten successive depths give at least one choice by greedy spacing. Discard the neighborhood of the exceptional depth before thinning, using the \hyperref[app:cut-tip-splice]{splice bounds}~(\ref{app:cut-tip-splice}). Use the decreasing order of the retained depths for the $U$ ordinary spikes. Each first off-path vertex used is a singleton, even if a branch itself. Its two flanks in the folded word go to fresh free receivers with unassigned tree neighbors as in Appendix~\ref{app:general-asymptotic}, local Section 8. These exceptions use $O(U)$ labels away from the first $2N$ positions, at numerical depths at least $N+R{_{1}}U$ except that the one tip neighborhood can be shallower as detailed in the splice. Increasing $R{_{1}}$ absorbs their cost. The quotient degree bound is increased by at most two at initial positions.
+
+\subsubsection*{$3.$ Backward tail}
+For a prescribed number $r$ of branches let $B=C_{2r+10}$ and
+choose $P$ as follows.
+For any $a\ge B,\allowbreak $ take an initial core formed by at most $2r+4$ consecutive skeleton edges of lengths $\le aD$ with their subdivisions. At its first vertex $x$ reserve an extra direction for the tail. Include one actual edge of each other direction at $x$ outside the core, to make its final degree exact there. Mark the new tips and all other skeleton vertices on the core as possible contacts. Then a tail of length at most $PaD$ suffices to realize an even order $2(ND+E-e)$ with all contacts and the tip having the residues of \S{}2. We can ensure all their indices and deficits are $\ge (R_1U+30)D$. Indeed the free coefficient at $x$ works as before, and the number of singly marked path pieces is bounded in terms of $r,\allowbreak \Delta $ alone. Choose a sufficiently large admissible total order, increasing by at most $2D$ for its congruence. This gives the uniform $P$ by \hyperref[app:prescribed-deficits]{prescribed deficits \S{}\S{}1--2}~(\ref{app:prescribed-deficits}). Increase $P$ to exceed $10K+100.$ If $x$ is a branch this construction includes its full degree, so it needs no further contact.
+
+Among the $r$ interior branches of this core repeat the
+same-side selection and thinning as in local Section 2. Thus only
+the endpoint $x$ needs to have every direction included.

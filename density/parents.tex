@@ -1,0 +1,54 @@
+\section{Linearly many leaf parents}\label{parents}
+\begin{theorem}\label{parenttheorem}
+For every $\epsilon>0$, all sufficiently large trees of order $n$ with at least $\epsilon n$ distinct leaf parents are graceful.
+\end{theorem}
+
+Pass to subsequences of putative exceptions throughout. Remove $o(n)$ hubs so that the original degrees elsewhere are uniformly integrable, meaning that the degree sum above $D$, divided by $n$, has limsup tending to zero as $D\to\infty$. Indeed take limits of the proportions of each fixed degree, whose degree-weighted sum is at most two, and truncate at a slowly growing degree through which the weighted errors tend to zero. Consequently sufficiently small fractions there have arbitrarily small degree sum relative to $n$, also after any fixed number of neighborhood steps avoiding hubs.
+
+There are two cases.
+\begin{enumerate}
+\item Some union $U$ of components after removal has $o(n)$ boundary edges and contains a linear number of original leaves.
+\item A linear number of disjoint copies of a fixed rooted tree $R$ of order $r\ge2$ attach by one edge each from their roots to $o(n)$ sites.
+\end{enumerate}
+Indeed if components of size above $C$ contain at least $\epsilon n/3$ leaves for arbitrarily large fixed $C$ along subsequences, let $C$ increase slowly. Contraction bounds the boundary by $n/C$ plus the hub count. Otherwise choose one leaf per parent. Ignore those with hub parent and bounded components meeting hubs twice or more, at most the hub count of such components by contraction. Pigeonhole the remaining rooted shapes. We call the two cases the forest and copy cases.
+
+\subsection{Common setup}
+We describe the choices in some detail to ensure that no accuracy requirement depends on a later rounding threshold. Use small fixed $q$ and delete one leaf from each of $p=\fl{qn}$ distinct parents. Call them distinguished. We shall place nearly all the resulting core by rounding bounded placements. Use the colors of Lemma~\ref{rows}. A distinguished label requests $A_0$, other labels avoid $A_0,P_0$, and lengths avoid $D_0$. An index per component or copy ensures at most one placement. Fixed assignments precede the colors.
+
+In the copy case either one site supplies linearly many copies, or the largest supply is $o(n)$. In the latter situation discard as suppliers the slowly growing number of highest-degree sites needed to leave maximum supplying degree $o(n)$, losing $o(n)$ copies. Also discard supplies below a sufficiently slowly growing threshold, still retaining $\eta n$ copies for some fixed $\eta>0$. Discarded copies remain in the tree. Use three disjoint families of $p,\fl{\sigma n},\fl{bn}$ copies for distinguished parents, biased placements and end placements respectively. The deleted leaf is a deepest leaf. Its parent is the copy root exactly for a star rooted at its center, including $r=2$. Write $\chi=1$ then and zero otherwise. Use dependent colors exactly when $\chi=1$ with a single supplier.
+
+The forest case uses separated bounded pieces for end placements, specified below. First fix the shapes, available densities and local degree bounds, then $\sigma$ small relative to these, then $q$ sufficiently small, then $\tau$ sufficiently small in Lemma~\ref{rows}. Choose $\zeta\ll\rho$, $b\ll\zeta$ also sufficiently small for the greedy lists below. Choose an integer $l$ with $1/l\ll b,\zeta$, then $\xi$ so small that
+\[
+ T_i=2^{i+1}J\quad(0\le i<l),\qquad T_{\max}/n\ll b.
+\]
+Use equal weights on the levels. Choose $\alpha\ll\rho\xi,\zeta\xi,b$ and $h_0\asymp\alpha n$, then $\delta\ll q^2\alpha,\zeta\xi$. A noise width $\omega\ll\delta,\alpha,\xi$ and further losses can be made arbitrarily small. All comparisons are successive choices of fixed constants. Implicit loss constants before the separator choice depend only on the fixed shapes, local bounds and earlier parameters.
+
+\paragraph{Separator.}
+Include the hubs in the forest case or suppliers in the copy case. Mark the roots of successive deepest remaining subtrees of size at least $L$ and detach them, with $L$ sufficiently large. Close under adjoining vertices with two neighbors inside. This at most doubles the size by acyclicity. The resulting $S$ has arbitrarily small size relative to $n$, outside components have order at most $L$ and each outside vertex has at most one contact with $S$. No supplied copy need be touched by rooting outside them. If even-degree vertices number $o(n)$, include them before closure (then no repeated supplied shape contains one). Otherwise keep one bounded-degree even vertex outside $S$ for parity, omitting its entire component from rounding. This is possible by degree sum. Always use original degrees.
+
+Order separator vertices by decreasing contact count and pass to coordinatewise limits of counts divided by $n$. Keep a fixed prefix of positive limits as large. Beyond a sufficiently long prefix omit from rounding components meeting further positive-limit ranks through a slowly growing cutoff. Their total size is arbitrarily small compared with $\delta n$ by summability and fixed $L$. Beyond the cutoff maximum contact count is $o(n)$. Dispersed suppliers may be exempted since their degrees are already uniformly sublinear. Omit components meeting two large sites, only boundedly many by contraction.
+
+Assign small even labels to $S$, first closing the large list and any specified zero within $S$. This bounded set has bounded labels. Omit mobile components meeting its nonlarge members, at cost $o(n)$ after the preceding exclusions. Choose block width $B$ very large after these labels, and use labels above $3B$ plus their maximum for the remainder. Use fixed spacing $G$ (at least 32) on a grid of even multiples, taking the grid step itself even. In the forest case start beyond the bounded initial path described below. Grow a closed set by adjoining one new vertex and closing again. A new closure vertex has at most one neighbor in the old closed set and one in the growing connected addition by acyclicity. Thus previous labels, repeated lengths and at most one midpoint forbid $O(j)$ choices at step $j$. Labels can be kept below $O(G|S|)+O_B(1)$, arbitrarily small compared with $\omega n$ by taking $L$ large after $G$ and before $B$. In the copy case give zero to a supplier, process dispersed suppliers first after the bounded closure and omit other bounded-closure suppliers from supply. Their sorted remaining labels $a_1=0,a_2,\ldots$ satisfy $a_j\le C_B j$ since closure after $j$ additions has size $O(j+1)$. In particular supply labels are $o(n)$. Allocate the boundary family proportionally at dispersed sites, rounding with remainders so their minimum allocation diverges. The zero supplier in this case can serve only the fixed beginning, with unused copies omitted from rounding at cost $o(n)$.
+
+\paragraph{Bulk laws.}
+Write $h=m-d$. At level $T=T_i$ give a component fair opposite ends on its bipartition. For an unbiased grid take common integer depth $z$ from $T$ to $\fl{n/2}-2w$ with mass $2/n$ each and independent offsets uniform in $[0,w-1]$, $w$ even and $w\sim\omega n$. Each label and each contact length $x-a$ has mass at most $1/n$. So does an internal length $m-2z-X-Y$ by offset parity. For $h,d\ge8T$ the length bounds are equalities except for contacts within $4w+\max a+2$ of the middle. All depths and deficits are at least $T$.
+
+We use two versions of one change of variables. Put $H_b=(t\mapsto t+b(t^2-t))^{-1}$ on $[0,1]$ for $|b|\le1/4$, and $h_1(t)=2t-1$.
+
+\begin{lemma}[Opposite tilts]\label{tilts}
+For uniform $u$ on $[0,1]$, $H_b(u)$ has density $1+bh_1$. The density of $|H_b(u)-H_c(1-u)|$ on $(0,1)$ is $1+O(b^2+c^2)$ in $C^1[0,1]$ using one-sided limits, and exactly one if $c=-b$. The density of $(H_b(u)+H_c(u))/2$ is $1+(b+c)h_1/2+O(b^2+c^2)$.
+\end{lemma}
+\begin{proof}
+The first claim follows from the distribution function. The signed difference increases from $-1$ to $1$ with derivative at least $8/5$. Its inverse derivative and the corresponding one for the average have bounded derivatives through order two in the parameters, also after one spatial derivative, by implicit differentiation on compact intervals. Since $H_{-b}(u)=1-H_b(1-u)$, simultaneous negation reflects the signed law. Folding therefore kills both linear terms, and for $c=-b$ we fold $2H_b(u)-1$ directly. For the average differentiate at zero using $\partial_bH_b(u)|_0=u(1-u)$ and invert the derivative.
+\end{proof}
+
+In each of the $s=\fl{\sigma n}$ bias copies take a common uniform input $u$, complemented on one bipartition class. Apply $H_b$ at the root and $H_{-b}$ at one child, with $b=nq\tau/s$, leaving other coordinates unchanged. The label densities sum to $r$. The ideal contact length (supplier at zero) contributes $1+bh_1$, and every internal length contributes $1+O(b^2)$ by Lemma~\ref{tilts}, including in a star. Restrict the input to $[3T/(2n),1-3T/(2n)]$, add independent uniform noises on $[-\omega,\omega]$ to the coordinates and round down on the $n$-grid.
+
+For the forest use normalized depths (twice distance from the chosen end), with common input on $[3T/n,1-10\omega]$ and depths $H_{-c_v}(u)+e_v$ with the same independent noises. Coefficients sum to zero and vanish at contacts. Thus labels again balance, and the ideal deficit density on $vw$ is $1+(c_v+c_w)(1-2t)/2+O(c_v^2+c_w^2)$ by the average formula. Coefficients are specified below.
+
+Let $F(t)$ be the sum of ideal deficit densities minus their uniform baselines divided by $n$, including the bias copies' contacts. In both cases
+\[
+ F(t)=q\tau(1-2t)+O_{q,\sigma,R}(\tau^2),\qquad
+ \pi_d=q-F(1-d/n)\quad(h\ge J).
+\]
+Use the exact function and set $\pi_d=0$ below $J$. No truncation is renormalized. Aggregate label and length upper bounds are the respective counts divided by $n$, plus $F(1-d/n)$ for lengths and errors $O(\omega)+o(1)$. Indeed noise averages uniformly Lipschitz densities (for internal copy lengths average the signed density before folding). Supplier shifts are $o(n)$ and forest contact shifts below $\omega n$. Clipping only lowers loads. Grid estimates follow by summing along diagonals as in Lemma~\ref{rows}, with fixed noise width. For $h,d\ge8T$ the length bounds are two-sided except within $O(\omega n+\max a+1)$ of the middle for forest contacts. In fact the inverse maps have slopes between $4/5$ and $4/3$, so discarded endpoint inputs affect only the outer $8T$ strips, and discarded central forest inputs affect short internal lengths or middle contacts. All label depths and deficits remain at least $T$. Integrated loss at short lengths is $O(T+\omega n)$.

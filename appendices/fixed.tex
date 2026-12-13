@@ -1,0 +1,69 @@
+\section{Bounded skeletons}\label{fixedcase}
+\begin{lemma}
+Only finitely many nongraceful trees have a given skeleton.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Divide the chain lengths by the total edge count $N$ and pass to limits. The $k\ge1$ lengths $L_i$ with positive limits have bounded ratio $R$ and all other edges number $n=o(N)$. Fix an odd multiple $D=5p>400kR$ of five and put $a=(D-1)/2$. Constants may depend on $D$ and the skeleton.
+
+\paragraph{Starting tree.}
+Shorten chains $2,\ldots,k$ to $b_i\in[2D,2D+3]$ congruent to $L_i$ modulo four and remove the first chain except its endpoints. Each resulting side splits into boundedly many paths and singletons, so Appendix~\ref{app:alpha-tail-merge} gives a seed at its exposed endpoint of order $O(n+1)$. Adjust one tail by an odd extension of $4s+1$ vertices for current seed order $s$ if needed so that the two tail lengths plus one have parity $L_1$. Orient both tips low, at ranks $x,y$ with cuts $c,d$. Append even paths of half-widths $d+x+1,c+y+1$ respectively and invert both bands of each seed. Both tips now have rank $z=c+d$. Extend the second by $2q$, $q>z$, invert it and complement. Its high tip has offset $z$ from the cut, so insert the first seed into it at the cut, joining the tips. Starting at $q=z+1$ increase $q$ until the resulting first chain has length $b_1\ge2D$ congruent to $L_1$ modulo four. This gives a graceful start of order $O(n+1)$ with all temporary vertices on that chain.
+
+\paragraph{A local path operation.}
+Write $U_i,V_i$ for ranks $i,N-i$ respectively. A cross edge spends index sum $i+j$ and supplies length $N-i-j$. Local grids may translate both indices and multiply them by the same positive stride. For $0\le x<y$, $H\ge100(y+10)$, $w=2H$, join $U_{w+x}$ to $U_{w+y}$ using both bands on $[0,w)$, sums $[0,2w)$ and one same-side difference $y-x$ in grid units. Optionally absorb a previously built path between indices $-1,-2$ on opposite sides, spending also sum $-1$. Put $\delta=2$ in that case, zero otherwise.
+
+Choose $1\le t\le y-x$ and $.79H\le A\le.81H$ with $A+y+t$ even. Use cuts
+\[
+ (s_0,\ldots,s_4)=(0,A,B,C,w),\quad B=H+x-\delta/2+t,\quad C=(A+2H+y+t)/2.
+\]
+From the first endpoint use steps $(3,4),(0,1),(2,2)$, from the second $(1,3)$. A step $(i,j)$ from $U_h$ enters block $[s_i,s_{i+1})$ at $V_{2s_j-1-h}$. The even endpoint order of Appendix~\ref{app:alpha-tail-merge} uses all internal sums from $2s_i$ through $2s_{i+1}-2$ and exits on side $U$ at $h+s_i+s_{i+1}-2s_j$, decreased by $\delta$ on block zero. The outputs are
+\[
+ C+x,\quad e=C+x-A-\delta,\quad H+y-\delta/2;\qquad H+x-\delta/2.
+\]
+The last outputs straddle $B$ and their join restores the difference. All outputs lie in their blocks by $1.395H\le C\le1.415H$, $H-1\le B\le1.01H$ and $1\le t\le y-x$. Entry to block zero has index $f=2A-1-C-x$, with $e+f=A-1-\delta$, $f>2$ and $e>f+2$. The four joining sums supply precisely the omitted odd sums.
+
+For $\delta=2$ start block zero with alternating indices $0,1,-1,-2,1,2,2,0$, choosing the initial side to fit the given path between negative indices. The six new sums are $-1,\ldots,4$. At width $b$ extend an end of index $z$ by $c>b-1-z$ positions per side using sum $2b-1$ and the ordinary order starting at local index $b-1-z$ in the added block. Its new end is $z+c$ on the same side. From width three extend the $V$ end by $f$, then the $U$ end by $e$, reaching width $A$.
+
+\paragraph{Preparing one edge per layer.}
+In an $M'$-edge graceful tree choose an edge $x<y$ of difference at least $D$. Set $H=1000(M'+D+10)$, translate all old ranks by $2H$ and replace this edge by the ordinary operation with final maximum $N'=M'+4H$. Its joining edge into block zero has ranks $C+x,N'-2A+1+C+x$. To make both congruent to $\rho$ modulo any specified odd $l\le D$, take $2A\equiv N'+1$ and $A+2H+y+t\equiv2(\rho-x)$ modulo $l$. Choose $1\le t\le l$ and then $A$ of the required parity in its interval. Subsequent translations are known in advance. Plan $a+1$ such preparations in order with parameters $H_j$, $0\le j\le a$. Their sizes are independent of edge choices. Each chain contains at least $a+1$ eligible original edges since at most $D-1$ differences are smaller than $D$.
+
+\paragraph{Returning paths.}
+Let $M=O(n+1)$ be the resulting edge count and $W=(N-M)/2$, an even integer. Translate this tree by $W$. We must use the two bands on $[0,W)$ and sums $[0,2W)$, giving exactly the lengths above $M$. A rung at $i$ joins $U_i,V_i$ and counts as one unit of two vertices. At a cut $F$ with $b$ open paths, indices below $F$ have been used and the only missing sums below $2F$ are
+$2F-1,2F-3,\ldots,2F-(2b-1)$. Path $r$, $1\le r\le b$, ends on opposite sides at $F-r,F-(2b+1-r)$. To advance an end, join it to the opposite side of its new rung and leave the other side free.
+
+Start at $(0,0)$. To increase from $b-1$ to $b$ add $2b$ rungs, advancing each end by $2b-1$ and joining the first and last new rungs to make path one, in either orientation. Joining sums relative to $2F$ run through the odd numbers from $3-2b$ to $2b-1$. Old path $r$ becomes $r+1$. Thus at $F=a(a+1)$ path $r$ has $2r$ units.
+
+At stride $l=2b+1$ make $w$ steps of width $l$. At step origin $G$ advance all ends by $l$, using rungs $G+1,\ldots,G+l-1$ and joining sums $2G+l-2u$ for $1\le u<l$. Together with the reserved index $G$ and sums $2G,2G+l$ this preserves the cut rule. All reserved indices and sums of the layer are used together by the local operation.
+
+To take path one into the next layer set $l=2b-1$, $G=F+l-1$. Advance all other ends by $l$ onto rungs $F,\ldots,G-1$. Joining sums relative to $2F$ are the odd numbers from $-l$ to $l-4$ (empty for $l=1$). The missing sums are now the $b-1$ holes at $G$ and $2G-l$. Path one ends at $G-l,G-2l$, exactly the optional input at this stride.
+
+Use layers $j=0,\ldots,a$ of strides $l_j=D-2j$, widths $w_j$ in steps, the first ordinary and each subsequent one taking a path. Thus
+\[
+ W=2a^2+\sum_j l_jw_j,\qquad P_j=\sum_{i>j}(l_i-1+l_iw_i).
+\]
+The constant is the initial cut plus all interlayer advances. Choose $w_j=200(P_j+M+D+10)$ backwards for $j>0$, allowing an extra even amount through $2D-2$ at $j=a$. Compute earlier widths using the maximum extra, then fix the extra so $w_0$ is even integral, possible since $l_a=1$. Then $w_0\sim W/D$ and other widths are $O(n+1)$. At layer origin $G_j=W-P_j-l_jw_j$ prescribe prepared endpoints $u<v$ congruent to $-P_j$ modulo $l_j$ before translation. Use $x=(P_j+u)/l_j,y=(P_j+v)/l_j$ in the operation, valid by the width bounds. Delete the prepared edge. Its translated ends are exactly the two inputs and its length is restored. The last stride is one and no holes remain. Units added at each prepared edge are
+\[
+ R_0=w_0,\qquad R_j=4j-2+2\sum_{i<j}w_i+w_j\quad(j>0),
+\]
+counting the original $2j$ units, two per intervening advance and two per earlier step.
+
+\paragraph{Exact allocation.}
+In layer zero the moving strands occupy residues $1,\ldots,D-1$ paired by negation. For $1\le s\le(p-1)/2$ use residues $s+ip$, $0\le i<5$, from five distinct paths, disjoint between groups. In three consecutive steps index their rungs locally by $0,\ldots,14$ in units of $p$. Replace the five strands by these alternating lists with initial sides as indicated, choosing the original path orientations accordingly:
+\[
+\begin{array}{c|rrrrrrrr}
+ U&0&0&2&5&3&6&10&10\\
+ V&1&5&13&11\\
+ V&2&8&11&12\\
+ V&3&1&4&7&7&6&9&13\\
+ U&4&8&9&12&14&14
+\end{array}
+\]
+Each side uses every index once, with sums the evens $0$ to $28$ and odds $5$ to $23$. Endpoints are unchanged. The unit changes are $(1,-1,-1,1,0)$. Giving the first path to a receiver and the other four to a donor transfers one unit, repeatable on disjoint triples of steps.
+
+Write $T_i=L_i/2$, $T=\sum T_i$. Assign layer zero to chain one. Round $(D\sum_{h\le i}T_h/T-1)/2$ to the nearest integer $q_i$, $q_0=0$, so $q_k=a$. Give chain $i$ exactly $q_i-q_{i-1}$ returns. Each gets at least $D/(2kR)-2>190$. Reserve six groups in each direction across each consecutive boundary, possible since $(p-1)/2\ge12(k-1)$ and at most 120 paths per chain are involved. Complete the counts arbitrarily. This determines where to make the preparations.
+
+In units the deficit of chain $i$ is $(L_i-b_i)/2-\sum_{j\text{ assigned to }i}(2H_j+R_j)$. These integers sum to zero. Since $T=Dw_0+O(n+1)$, the first $i$ deficits sum to
+\[
+ (D\sum_{h\le i}T_h/T-1-2q_i)w_0+O(n+1).
+\]
+The coefficient has modulus at most one and $n+1=o(w_0)$, so the absolute error is eventually at most $3w_0/2$. Thus six groups suffice to transfer this signed amount from chain $i+1$ to $i$, since their capacity is $6\lfloor w_0/3\rfloor$. Taking successive differences restores every length. This contradicts failure.
+\end{proof}

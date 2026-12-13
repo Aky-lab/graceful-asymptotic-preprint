@@ -1,0 +1,113 @@
+\subsection{Automatic midpoint attachments with simultaneous size transfers}\label{app:automatic-midpoint-ports}
+We use one construction for both degree regimes. The isolation of
+short positions means a return never needs to pass through an
+intermediate short packet. The state is always two modulo four,
+so the two explicit even-state lists in local Section 4 suffice.
+All references to even and odd orders use the endpoint construction
+of Appendix~\ref{app:alpha-tail-merge}.
+
+\subsubsection*{$1.$ Lifting criterion}
+Fix a graceful labeling $g$ on a quotient tree of order $Q\ge 2.$ The depth of a vertex is $j=\mathrm{min}(2g,\allowbreak 2Q-1-2g).$ Choose integers
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $W\ge 20000,\allowbreak $ $W\equiv 0$ $\mathrm{mod}$ $8,\allowbreak $ $D=2W+1,\allowbreak $ $R=W/2,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $18\le e\le W/1000,\allowbreak $ $e\equiv 2$ $\mathrm{mod}$ $4,\allowbreak $ $n=QD+2e.$\par\smallskip}
+The target has $n$ vertices. Replace each quotient vertex by a packet, a path of odd order, joining the packets by the old tree edges. The following are the hypotheses on their arrangement.
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}The short packets occupy isolated depths strictly between $0$ and $Q-1.$ They are singletons or have order $2w+1$ with $12\le w\le W/64$ and $w\equiv 4$ modulo $8.$ The positive widths are in pairs in tree order. A pair is joined end to end and may attach to the rest only at its two outer ends. Their depths can be unrelated. A singleton may have any number of incident links.
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}The other packets are ordinary. Partition them into path groups of at least two packets each, joined end to end in tree order. All outside links of a group are at its two outer ends, allowing repeated use. Prescribe only the total order $S{_{i}}$ in each group. Thus resizing inside the group preserves the required target. Assume the totals have the parity of the number of packets and together with the short orders sum to $n.$
+
+For any given short chain interior this decomposition uses $O(1+\mathrm{length}/W)$ packets, by taking pairs of the largest allowed equal widths, one smaller equal pair if it fits, then singletons. The smallest pair costs $50$ vertices, successive pair costs differ by $32,\allowbreak $ and the largest has order $\Omega (W).$ A branching vertex can itself be a singleton.
+
+Construct the base orders in \S{}2. An ordinary packet has order $D,\allowbreak $ plus $2e$ at depth zero, plus an increment for each adjacent short position. For a neighboring singleton this increment is $W.$ For a positive width $w$ the increments on its two sides are $W-w\pm 4$ in the order specified there. Let $S{_{i}}{^{0}}$ count these base orders and
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $H{_{i}}=(S{_{i}}-S{_{i}}{^{0}})/2,\allowbreak $ $M=4(e+12)+8,\allowbreak $ $K=\mathrm{floor}(W/100).$\par\smallskip}
+Build $F$ on the groups with one edge for each consecutive pair of \textbf{ordinary} depths, directed from later to earlier. Retain loops and repetitions. A sufficient condition for target gracefulness is an integer flow with balances $H{_{i}}$ (net inflow) and magnitudes in $[M,\allowbreak K]$ on every edge. In particular it suffices that $K\ge 8M,\allowbreak $ that $F$ have two edge-disjoint spanning trees and that every group set A satisfy
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $|\sum {_{i\,\mathrm{in}\,A}}$ $H{_{i}}|$ $\le $ $(K-8M)$ $|\partial {_{F}}$ $A|.$ $(1)$\par\smallskip}
+These tests need no further check of the attachment coordinates. Use the cut test separately in components if their balances sum to zero. A version independent of the choices of signs follows by bounding the error on both sides of the cut. Define nominal $H{_{i}}*$ by ignoring the $\pm 4.$ If $c{_{i}}$ counts incidences of positive short neighbors on packets of group $i,\allowbreak $ then
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $|\sum {_{i\,\mathrm{in}\,A}}$ $H{_{i}}|$ $\le $ $|\sum {_{i\,\mathrm{in}\,A}}$ $H{_{i}}*|$ $+$ $2$ $\mathrm{min}(\sum {_{A}}$ $c{_{i}},\allowbreak \sum {_{\mathrm{outside}\,A}}$ $c{_{i}}).$\par\smallskip}
+For $(1)$ use ordinary integral flow of capacity $K-8M$ by augmenting paths. Outside the first tree select every edge of magnitude below $3M,\allowbreak $ and complete that set to even degrees using the first tree by working from its leaves. Orient closed walks and add $6M$ along them. All edges outside the first tree now have magnitude at least $3M.$ Select the first-tree edges below $M$ in magnitude, complete using the second tree and add $2M$ around closed walks. All magnitudes are now at least $M$ and the upper bound holds. Loops can be treated separately. The direct flow condition itself makes sense even for $K<8M.$
+
+\subsubsection*{$2.$ Balancing all the ports}
+A port is an endpoint label used for a link. Use \textbf{increasing} coordinates relative to the midpoint, so at $v$ a coordinate $p$ denotes the actual label
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $Dg(v)+e+R+p.$\par\smallskip}
+Give every group and each short pair external coordinates $0,\allowbreak 0.$ A singleton has just $0.$ For a group of $k$ packets, use successive internal link coordinates
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $h,\allowbreak -h,\allowbreak h,\allowbreak -h,\allowbreak \ldots ,\allowbreak $ $(-1){^{k-2}}h,\allowbreak $ $h=4$ $\mathrm{or}$ $-4.$\par\smallskip}
+For a short pair use $h$ on its one internal link. Choose one sign independently per group or pair initially. Thus each ordinary or positive short packet has distinct endpoints $p,\allowbreak p{}^{\prime}$ and $|p|,\allowbreak |p{}^{\prime}|\le 4.$ Every link joins equal coordinates, so has exactly $D$ times its old length. At depth $j$ call $(-1){^{j}}(p+p{}^{\prime})$ the change. Every group or pair gives exactly two nonzero changes with a prescribed relation between their signs. No other change occurs.
+
+We can make every partial sum of the changes lie in $[-4,\allowbreak 12].$ Divide them by four and pair consecutive nonzero occurrences in depth order. Ask that each new pair cancel. Together with the prescribed relations this gives disjoint alternating cycles, allowing parallel edges. In a consistent cycle impose everything. In each inconsistent one omit one cancellation, satisfying the other conditions. Each such cycle has just one omitted pair, giving $+2$ or $-2$ at will by a common flip. In increasing order of the omitted pairs choose $+2,\allowbreak -2$ alternately starting positive. Complete pair sums are now $0$ or $2$ cumulatively, proving the bound including intermediate positions.
+
+Start at state $s{_{0}}=e.$ At each position $j$ let
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $s{_{j+1}}$ $=$ $s{_{j}}$ $+$ $(-1){^{j}}$ $(p+p{}^{\prime}).$\par\smallskip}
+Thus every state is $2$ modulo $4$ and lies in $[e-4,\allowbreak e+12].$ In particular every state is at least $14.$ For a short position with incoming and outgoing states $s,\allowbreak t$ put
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $l=(W-w+t-s)/2,\allowbreak $ $r=W-w-l.$\par\smallskip}
+Use increments $2l$ to the packet on its left and $2r$ to the one on its right. This explains the choice of signs for the size test.
+
+\subsubsection*{$3.$ Folded inventory}
+Take the alternating band grid with its outermost widths increased by $e.$ Fold from the two ends of the interval of $n$ labels, and count local indices towards the center. At each depth the majority band $V$ has $W+1$ positions and the minority band $U$ has $W,\allowbreak $ increasing both widths by $e$ at zero. The bands exchange roles at every depth. A cross edge has length $n-1$ minus its global folded sum. Use sums $0,\allowbreak \ldots ,\allowbreak 2W-1$ locally, with $2e$ additional sums at zero. Here the local origin for global sums is $jD+2e$ at depth $j>0.$ This leaves precisely $D,\allowbreak 2D,\allowbreak \ldots ,\allowbreak (Q-1)D$ as differences for links. Only a final path at the center uses lengths directly instead of cross sums.
+
+Ordinary endpoint indices in $V$ are $R+(-1){^{j}}$ $p$ and $R+(-1){^{j}}$ p', adding $e$ to both at zero. Thus their sum is $W+t-s$ except at zero where it is $(W+e)+t.$ At zero this is exactly the rule for the enlarged width with \textbf{local incoming state zero}. At the final depth the outgoing state is retained and realized by \S{}6. All these pairs lie within $.44$ to $.56$ of the local width and are distinct.
+
+The remainder of the proof gives the required starts on the two sides of each ordinary packet. They are joined by the four-block identity in Appendix~\ref{app:isolated}. We give the quantitative checks below. Each return into a neighbor consists of even many edges. It uses two shared end positions, each with a single incidence from each side. The two arms receiving it become a path, and the donor's retained path is disjoint from the return.
+
+\subsubsection*{$4.$ Starts and isolated short packets}
+A low start of width a in an ordinary packet uses the initial nominal $U$ indices $0,\allowbreak \ldots ,\allowbreak a-1$ and $V$ indices $0,\allowbreak \ldots ,\allowbreak a,\allowbreak $ with one extra position when there is a return. It supplies sums $0,\allowbreak \ldots ,\allowbreak 2a-1$ and, after reception or donation, has $V$ ends at $a-P,\allowbreak a-Q{}^{\prime}$ where
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $P+Q{}^{\prime}=a+s,\allowbreak $ $0\le P,\allowbreak Q{}^{\prime}\le a,\allowbreak $ $P-Q{}^{\prime}$ $\mathrm{nonzero}$ $\mathrm{modulo}$ three. $(2)$\par\smallskip}
+Use the reflected version at the right side, with $U{_{i}}$ sent to $U{_{W-1-i}},\allowbreak $ $V{_{i}}$ to $V{_{W-i}},\allowbreak $ using the local enlarged width if appropriate. In the following lists concatenate the specified blocks in the order given. At a local inactive end of state zero take $a=1$ and $V{_{0}},\allowbreak U{_{0}},\allowbreak V{_{1}}.$
+
+For reception use the following $O$ start at $a=s+1.$ Here are the needed \textbf{even} state versions. In $O$ both lists start on the original $U.$ The first is $(0,\allowbreak 1).$ The second begins with
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $s,\allowbreak s+1,\allowbreak s+1,\allowbreak s-1,\allowbreak s-3,\allowbreak s-2,\allowbreak s-1,\allowbreak s,\allowbreak s-2,\allowbreak $\par\smallskip}
+continues with $(i,\allowbreak i-1,\allowbreak i+1,\allowbreak i)$ for $i=s-4,\allowbreak s-6,\allowbreak \ldots ,\allowbreak 2$ and finishes with $0.$ The $U,\allowbreak V$ sets are both $[0,\allowbreak s+1].$ The first path gives sum $1.$ The beginning of the second gives $2s-5$ through $2s+2,\allowbreak $ and each block including its incoming edge gives $2i-1$ through $2i+2.$ The final edge gives $2.$ Thus the original sums are $1,\allowbreak \ldots ,\allowbreak 2s+2.$ Subtract one from the $U$ indices as in the receiving rule. The receiving arms meet $U{_{-1}}$ and $U{_{s-1}},\allowbreak $ and the $V$ ends have offsets $s,\allowbreak s+1.$
+
+For later use the $H$ start with $d=s+2,\allowbreak z=2$ consists of two lists starting on $U.$ The first begins
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $1-s,\allowbreak s,\allowbreak s+1,\allowbreak s+1,\allowbreak s+2,\allowbreak $\par\smallskip}
+then $(i,\allowbreak i+1,\allowbreak i+1,\allowbreak i+2)$ for $i=s-2,\allowbreak s-4,\allowbreak \ldots ,\allowbreak 2,\allowbreak $ finishing with $0.$ The second is $(1,\allowbreak 1,\allowbreak 2).$ The vertex sets are $\{1-s\}\cup [1,\allowbreak d]$ on $U$ and $[0,\allowbreak d-1]$ on $V.$ The first part gives $1$ and $2s+1$ through $2s+3.$ Each block gives $2i+1$ through $2i+4,\allowbreak $ the last edge gives $4$ and the second path gives $2,\allowbreak 3.$ The free ends are $U{_{2}}$ and $V{_{0}}$ as required.
+
+For each short packet use the local coordinates of Appendix~\ref{app:isolated}, namely majority on $[0,\allowbreak W],\allowbreak $ minority on $[1,\allowbreak W],\allowbreak $ with local sums $1,\allowbreak \ldots ,\allowbreak 2W.$ This is just an origin shift in the minority. We have
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $W-5w-4+s+t$ $\equiv $ $0$ (mod $8).$\par\smallskip}
+Indeed at a singleton $t=s$ and otherwise $w\equiv 4$ modulo $8,\allowbreak $ $t-s=\pm 4.$ Take $a=(W-5w-4+s+t)/8$ and $b=a+w$ for that turn. Its return calculation in Appendix~\ref{app:isolated} is unchanged. For clarity, $a\ge .11W,\allowbreak $ $w\le a/4$ and both states are at most $.0016W.$ In each use of $H$ the targets are $b+1-s$ and either $2a-s$ or $\mathrm{ceil}(a/2)-s,\allowbreak $ substituting $t$ on the other side. They and their absolute difference exceed the new starting index $s+2$ (respectively $t+2).$ The growth rule applies. In the positive case the three supplementary growth steps have widths $w-1,\allowbreak $ $\mathrm{floor}(a/2)-2,\allowbreak $ a with entries $2,\allowbreak w,\allowbreak w+\mathrm{floor}(a/2)-2,\allowbreak $ so $12\le w\le a/4$ suffices.
+
+The middle path on the majority interval $[l,\allowbreak l+w]$ now has ends $R$ and $R+t-s,\allowbreak $ in the order required by \S{}2. For positive $w$ their displacement from the local midpoint is two each, so the odd path order applies. A singleton has just $R.$ The two returns contain $2l$ and $2r$ edges and go to the two neighbors exactly as in the turn proof. Isolation lets every short packet use this construction. Its neighboring packets can simultaneously receive or donate on their other sides.
+
+\subsubsection*{$5.$ Donating any required amount at an even state}
+Here the state is $s=2m$ with $m$ odd, $s\ge 14.$ For any magnitude $f$ in $[M,\allowbreak K]$ we have $f\ge 4s+8.$ The required path from $V{_{-s}}$ to $V{_{0}}$ must have $2f$ edges. Put
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $d=f+1,\allowbreak $ $p=f$ $\mathrm{mod}$ $2,\allowbreak $ $i=(f-2-2s-p)/2,\allowbreak $ $j=i+s+2.$\par\smallskip}
+First fill $V$ on $\{-s\}\cup [0,\allowbreak d-1]$ and $U$ on $[0,\allowbreak d-1]$ with sums $0,\allowbreak \ldots ,\allowbreak 2d-2.$ We construct the return and one spare edge. Take
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $V{_{-s}}$ $U{_{s+1}},\allowbreak $ $V{_{0}}$ $U{_{0}}$ $V{_{d-1}}.$\par\smallskip}
+Their sums are $1,\allowbreak 0,\allowbreak d-1.$ On the equal bands $[1,\allowbreak i]$ take the even path from $U{_{s+1}}$ to $V{_{i-s}}$ using $2,\allowbreak \ldots ,\allowbreak 2i.$ This fits since $i\ge s+1.$ On the equal bands $[j,\allowbreak d-1]$ take the increasing alternating path from $U{_{j}}$ to $V{_{d-1}},\allowbreak $ using $2j,\allowbreak \ldots ,\allowbreak 2d-2.$
+
+For the intervening part subtract $i+1$ from both coordinates. Its required sums are $-1$ through $2s+1$ except $2s+p,\allowbreak $ corresponding to the already used $d-1.$ Join $V{_{-s-1}}$ to $U{_{s+1}},\allowbreak $ and keep the spare edge $U{_{m+p}}$ $V{_{m}}.$ The following lists begin on $V.$ Let $Z$ denote the list $0,\allowbreak 0,\allowbreak 1,\allowbreak 1,\allowbreak \ldots ,\allowbreak m-1,\allowbreak m-1.$
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}For $p=0$ begin with $(-s-1,\allowbreak s,\allowbreak s-1),\allowbreak $ then $Z.$ For $k=m+2,\allowbreak m+4,\allowbreak \ldots ,\allowbreak s-1$ append $(k,\allowbreak k-2+[k=m+2],\allowbreak k-1,\allowbreak k+1).$ Finish with $s+1.$
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}For $p=1$ begin with $(-s-1,\allowbreak s,\allowbreak s-2,\allowbreak s-1,\allowbreak s),\allowbreak $ then $Z$ and $m.$ For $k=m+2,\allowbreak m+4,\allowbreak \ldots ,\allowbreak s-3$ append $(k,\allowbreak k+1,\allowbreak k-1,\allowbreak k).$ Finish with $(s-1,\allowbreak s+1).$
+
+The list on $V$ uses $\{-s-1\}\cup [0,\allowbreak s]$ except $m,\allowbreak $ and on $U$ uses $[0,\allowbreak s+1]$ except $m+p.$ This follows by separating the alternating entries in each displayed block. For $p=0$ the prefix through $Z$ gives $-1,\allowbreak 2s-1,\allowbreak s-1$ and $[0,\allowbreak s-2].$ The spare gives $s.$ Each four-entry block including its incoming edge gives $[2k-3,\allowbreak 2k],\allowbreak $ and the last edge gives $2s+1.$ For $p=1$ the prefix through $m$ gives $-1,\allowbreak $ $2s-2,\allowbreak 2s-3,\allowbreak 2s-1$ and $[0,\allowbreak s].$ The spare gives $s+1.$ Each four-entry block gives $[2k-2,\allowbreak 2k+1]$ and the last two edges give $2s-4,\allowbreak 2s.$ This checks both parities. The endpoints of this path translate back to $V{_{i-s}},\allowbreak U{_{j}},\allowbreak $ so the return is connected. All but the spare of the $2d-1$ edges belong to it.
+
+Write $u=i+1+m+p,\allowbreak $ $v=i+1+m$ for the translated spare $U{_{u}}$ $V{_{v}}.$ Choose $h$ from $2d+1,\allowbreak 2d+2$ to make $h+1+u-v$ nonzero modulo three and put $a=d+h.$ Extend at $U{_{u}}$ by sum $2d-1$ into $V$ on $[d,\allowbreak a],\allowbreak $ $U$ on $[d,\allowbreak a-1].$ Use the odd path order with local entry $d-1-u,\allowbreak $ below $h/2.$ The new end is $V{_{h+1+u}}.$ The remaining sums are exactly $2d$ through $2a-1.$ Since $u+v=d-1-s,\allowbreak $ the retained $V$ ends $v,\allowbreak h+1+u$ satisfy $(2).$ The width is at most $3d+2.$
+
+At a boundary where the preceding packet receives, the two shared indices in its minority are $W-s,\allowbreak W.$ In the next majority coordinates these are $-s,\allowbreak 0.$ Reflection gives the agreement in the opposite direction. Thus the direction is unconstrained.
+
+\subsubsection*{$6.$ The final state and assembly}
+At the last depth the two folded bands end next to each other. We need a high start of state $t$ without a further packet. Take $c=t/2,\allowbreak $ choose $b$ from $3c+1,\allowbreak 3c+2$ with $b-t$ not divisible by three, and set $L=b-c.$ Use the central $2b+1$ labels, indexed $0,\allowbreak \ldots ,\allowbreak 2b$ in increasing order from the majority end towards the minority end (reverse the physical order if needed). The majority $V{_{W-j}}$ has central index $b-j.$ On $[0,\allowbreak L-1]$ and $[2b-L+1,\allowbreak 2b]$ take the even order with first index $t<L$ on the low side. It ends on the high side at $2b-L+1+t$ and uses lengths $2c+2,\allowbreak \ldots ,\allowbreak 2b.$ Join to $L+t$ by length $2c+1.$ As $t=2c$ this is the high end of $[L,\allowbreak L+2c].$ Traverse this interval in alternating extremes order down to its midpoint $b$ using lengths $1,\allowbreak \ldots ,\allowbreak 2c.$
+
+The resulting ends have central indices $t,\allowbreak b,\allowbreak $ giving high offsets $t,\allowbreak b$ with sum $b+t$ and difference nonzero modulo three. This is exactly the required high start. Its lengths correspond to the last $2b$ local sums. No assumption of alternation between the two bands is needed within this start.
+
+Use the four-block rule cited in \S{}3 to join the two starts of every ordinary packet, including the final one. To verify the bounds let $w{_{0}}$ be the local width $(W$ or $W+e).$ The two start widths are at most $.031w{_{0}}$ by \S{}\S{}4--6. After subtracting the low width a the two desired indices $L{}^{\prime}<J{}^{\prime}$ are in $[.46w{_{0}},\allowbreak .51w{_{0}}],\allowbreak $ by their actual formulas in \S{}3. The four offsets are in $[0,\allowbreak .031w{_{0}}].$ With the notation of the cited rule choose the orders to make $J{}^{\prime}-P+Q{}^{\prime}+H$ divisible by three and take
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $B=L{}^{\prime},\allowbreak $ $A=B-(J{}^{\prime}-P+Q{}^{\prime}+H)/3,\allowbreak $ $F{}^{\prime}=2B-A+P-H.$\par\smallskip}
+Then $.26w{_{0}}<A<.37w{_{0}}$ and $.59w{_{0}}<F{}^{\prime}<.72w{_{0}}.$ In particular $A>P,\allowbreak $ $F{}^{\prime}>J{}^{\prime}$ and $w{_{0}}-a-b-1-F{}^{\prime}>2H.$ These are the required entry and exit tests. The bounds also allow a zero offset at the first start.
+
+All arm joins are accounted for once. The ordinary orders have exactly the increments from \S{}2 and the signed transfers on $F,\allowbreak $ so the group totals are the prescribed $S{_{i}}.$ Every label belongs to one path, and the links of lengths $D,\allowbreak 2D,\allowbreak \ldots ,\allowbreak (Q-1)D$ finish the construction.

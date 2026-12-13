@@ -1,0 +1,81 @@
+\clearpage
+\subsection{Prescribing all marked residues in an alpha extension}\label{app:prescribed-deficits}
+This deterministic result uses the \hyperref[app:alpha-tail-merge]{two-tail exchange}~(\ref{app:alpha-tail-merge}) and the path orders. It does not depend on the probabilistic matching arguments.
+
+For an alpha labeling of order $n$ use the two bands $U,\allowbreak V$ of sizes $l,\allowbreak b,\allowbreak $ with indices equal to the label in $U$ and to $n-1$ minus the label in $V.$ Adjacent indices sum to each integer from $0$ to $n-2$ exactly once over the edges. Define the deficit $z$ of a vertex as the size of its band minus one minus its index. In ordinary labels this is $l-1-\mathrm{label}$ in $U$ and $\mathrm{label}-l$ in $V.$ Complementation preserves all deficits.
+
+\subsubsection*{$1.$ Simultaneous prescription}
+Let $T$ be a tree of order $a,\allowbreak $ partitioned into $c$ connected alpha pieces, each containing at most one marked vertex. Singletons are allowed. Fix a base $x$ anywhere in $T,\allowbreak $ an odd integer $D\ge 3$ and any residues modulo $D$ for the deficits of \textbf{all} marked vertices, including $x$ if marked. Then every sufficiently long path appended at $x$ gives an alpha tree realizing the prescriptions. A sufficient length is
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $C{_{c}}$ $(a+D).$\par\smallskip}
+More precisely, if one can recursively split the piece tree across edges to single pieces at depth $d,\allowbreak $ one may take $C{_{c}}=2{^{20(d+1)}}.$ In particular on an arbitrary bounded-degree tree one may mark every vertex and use a length polynomial in a times $(a+D).$ On a path with $k$ marks one may take a polynomial in $k+1$ times $(a+D),\allowbreak $ regardless of the positions of the marks. All prescriptions use the final cut. Either bipartition orientation can be chosen.
+
+We first build a seed as in \hyperref[app:alpha-tail-merge]{alpha tail merge}~(\ref{app:alpha-tail-merge}). The tail has positive length at $x.$ Temporarily allow one common additive error in all prescribed deficits modulo $D.$ The parity of the tail length and the side of every vertex relative to the tip will be independent of the prescribed residues for a fixed choice of splits.
+
+For one piece start an ordinary seed with a tail at $x,\allowbreak $ of order at most $6a$ as in \hyperref[app:alpha-tail-merge]{the elementary construction}~(\ref{app:alpha-tail-merge}). Its one possible error is common. For a split across uw write $F$ for the side containing $x$ and $u,\allowbreak $ $B$ for the other side containing $w.$ Construct the $F$ seed first, with its given targets and base $x.$ Prepare it with $u$ and its tip low. The preparations in the exchange preserve all old deficits, including when an ordinary odd path is appended at the low tip. Indeed the old low labels and the cut increase by the same amount, as do the old high labels. Write $f{_{U}},\allowbreak f{_{V}}$ for the prepared band sizes.
+
+Choose $w$ to be high in $B,\allowbreak $ so the band $s$ of each $B$ vertex is already determined. Subtract $f{_{s}}$ from every $B$ target on that side. Construct $B$ with these targets and base $w,\allowbreak $ and prepare it with $w$ high and its tip low. Denote the prepared orders by $f,\allowbreak b{_{0}}.$ Write $x{_{0}}$ for the ordinary low label of $u$ and $z{_{w}}$ for the high offset of $w$ in $B.$
+
+Use the exchange with these widths, for $0\le v<D.$
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}The first inverted even extension of $B$ has width $q=b{_{0}}+2f+v.$
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}The ordinary even extension of $F$ has width $p=z{_{w}}+q-x{_{0}}.$
+
+\noindent\hangindent=1.3em\makebox[1.3em][l]{\(\bullet\)}The inverted even extension of $F$ has width $y=f+2p+3(b{_{0}}+2q).$
+
+These are the original lower bounds or larger. Complete the outer odd path and tail exchange unchanged. On the old vertices the final deficits are exactly
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $F$ $\mathrm{on}$ $\mathrm{either}$ $\mathrm{side}$ $z{_{F}}$ $+$ $y,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $B$ $\mathrm{on}$ $\mathrm{side}$ $s$ $z{_{B}}$ $+$ $q$ $+$ $f{_{s}}$ $+$ $p$ $+$ $y.$\par\smallskip}
+Indeed an inverted even extension increases all old deficits by its width, and an ordinary one preserves them. Inserting a tree as the inner block preserves its own deficits and adds its two band sizes to the respective old deficits of the outer tree. The final change of edges moves no labels. Neither equality assumes balanced bands.
+
+If the two input errors were $\alpha $ and $\beta $ relative to their own targets, the new errors relative to the original targets are $\alpha +y$ and $\beta +q+p+y.$ Their difference changes by two up to sign per step of $v.$ There is a solution since $D$ is odd. If one side has no marks, take any $v.$ Only the preparatory odd extensions and the one outer odd path affect parity, independently of $v$ and the targets. Relative sides follow from the core and tail parity. This completes the induction. By the same estimates as in the exchange the output order is at most $2048$ times the sum of the two unprepared orders and $D.$ For example $b{_{0}}+2q\le 24M$ for $M$ the sum of the two unprepared orders and $D,\allowbreak $ and all later estimates there follow as written. Inductively the order is bounded by $6\cdot 8192{^{d}}(a+D).$
+
+Now request the parity of the intended final order. If an odd addition is needed, use an odd upper extension at the tip of width $p$ twice the current order, by the following calculation. Use folded indices measured
+from the exterior of each band. If the current tip has deficit $z$,
+put $p$ new positions on its side and $p+1$ on the opposite side
+at the inner ends. Join to local index $z$ in the latter and traverse
+the odd order of Appendix~\ref{app:alpha-tail-merge}. The entry is
+legal since $2z<p$. For old band sizes $l,b$, the join has sum
+$l+b-1$ and the new internal sums run from $l+b$ to $l+b+2p-1$.
+The new tip is on the opposite side with deficit $z$. It increases all old deficits by $p$ and those on the side opposite the old tip by one further unit. Subtract that unit from the targets on that side \textbf{before} the relative construction. This is possible because its parity and relative sides are independent of targets. The resulting errors are again common.
+
+An even upper extension at the new tip with width greater than its deficit adds an arbitrary common residue to the old deficits, so choose the width between the current order and that order plus $D-1$ to make all prescriptions exact. An even lower extension of any width greater than the current tip index leaves these deficits unchanged. It can reach any sufficiently large requested order of the selected parity. The odd extension multiplies order by at most six, the even upper one gives at most three times its input order plus $2D,\allowbreak $ and reaching at least four times the resulting order suffices for the last extension. This proves the claimed bound.
+
+For the bounded-degree consequence use singleton pieces. On $r\ge 2$ vertices a centroid has a branch of size at least $(r-1)/\Delta $ and at most $r/2,\allowbreak $ by the centroid property and averaging. Splitting at its first edge reduces both sizes by a fixed fraction. Thus $d=O{_{\Delta }}(\mathrm{log}$ $a).$ For a path cut into at most $\mathrm{max}(1,\allowbreak k)$ intervals each with at most one mark and halve the piece count recursively.
+
+\subsubsection*{$2.$ Simultaneous control of the cut tip}
+In any folded alpha tree one has
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $\sum {_{v}}$ $(\mathrm{deg}(v)-2)$ $z{_{v}}$ $=$ $1-n/2-(l-b){^{2}}/2.$ $(1)$\par\smallskip}
+Indeed the sums of deficits along edges are also $0,\allowbreak \ldots ,\allowbreak n-2,\allowbreak $ by reflection. Subtract twice the sum of all deficits. In the tree extended at $x$ this gives
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $z{_{\mathrm{tip}}}$ $=$ $n/2-1+(l-b){^{2}}/2$ $+$ $\sum {_{v\,\mathrm{in}\,T}}$ $(\mathrm{deg}{_{T}}(v)+[v=x]-2)$ $z{_{v}}.$\par\smallskip}
+The half-integers sum to an integer, and $2$ is a unit modulo $D.$ Both $n$ and the squared imbalance are determined by the tree and requested tail length alone. Thus if one old coefficient is invertible modulo $D$ and its vertex is free, all other old deficits \textbf{and} the tip deficit may be prescribed simultaneously. Use \S{}1 with the computed target at the free vertex. For this application the pieces must accommodate all vertices with nonzero coefficients, taking arbitrary residues where otherwise unspecified. In a bounded subdivision pattern only a bounded number of extra marks are needed.
+
+For any fixed $V$ one can ensure that all old contacts and the tip are at indices and deficits at least VD, increasing the bound by a constant times $(V+1)D.$ Indeed take the last even upper width at least the previous order plus $(V+2)D.$ All old deficits and the new tip index are then large. Leave at least $(V+2)D$ for the final lower width, which shifts all old indices up by that width, retains the latest tip index at the new tip and increases its deficit by that width.
+
+\subsubsection*{$3.$ Local interpolation on a path}
+In an even two-band path of width $b$ the sequence of indices starts in $U$ at $t$ and ends in $V$ at $b-1-t.$ The latter follows by summing the edge sums. Blocks of successive widths with the same local entry concatenate by translating by the sum of previous widths. The missing sum at a join after width $w$ is $2w-1.$ Reflecting both indices within the block changes entry $t$ to $b-1-t.$
+
+For each fixed $k$ there is a constant $C{_{k}}{}^{\prime}$ with the following property. At up to $k$ positive path positions strictly below $u$ $(\mathrm{zero}-\mathrm{based}),\allowbreak $ prescribe arbitrary folded \textbf{index} residues $y{_{i}}$ modulo $D.$ For any integer $s\ge C{_{k}}{}^{\prime}(u+D),\allowbreak $ there is a block of width strictly between $s$ and $1.5s,\allowbreak $ entry $s,\allowbreak $ realizing all these residues. The width is an output.
+
+Take the first $u$ vertices as a path, with base the last vertex and hence a tail continuing it. Prescribe deficit zero modulo $D$ at the first vertex, and $s-y{_{i}}$ at each specified vertex. By \S{}1 take even order $2b\le C{_{k}}{}^{\prime}(u+D)/2,\allowbreak $ increasing the constant if necessary. Both bands have size $b.$ If the first index is $a{_{0}},\allowbreak $ apply a lower extension at the tip of width $s-a{_{0}}>b.$ The first index becomes $s$ and each prescribed index becomes $y{_{i}}$ modulo $D,\allowbreak $ since differences of indices are the negatives of the differences of deficits. The new width is $s+1+z{_{\mathrm{first}}}$ with $z{_{\mathrm{first}}}<b.$ Complement if needed to start in $U.$
+
+\subsubsection*{$4.$ A bounded set of marks}
+Fix $k$ and $T_k>2C'_k+2$. In a path of width $B$ and entry
+$t\ge T_kD$, let at most $k$ mark positions $h$ have half-positions
+$\lfloor h/2\rfloor$ in $[100t,B-100t]$. Suppose consecutive
+half-position gaps are either $o(D)$ or greater than $100t$.
+Then all prescribed index residues are attainable for large $D$.
+
+Break at the large gaps. In each cluster start a block at half-position
+$a$ one before the first marked half-position. Its marked indices
+$h-2a$ are positive and, since $k$ is fixed, their maximum plus one
+is $u=o(D)$. Apply local Section 3 with $s=t$ and residues $y_h-a$,
+as $C'_k(u+D)<t$. Each block uses less than $3t/2$ width.
+All remaining intervals, including both ends, have width greater
+than $t$ and admit the ordinary even order of entry $t$.
+Concatenation adds exactly $a$ to both indices in the chosen block
+and preserves the outer endpoints.

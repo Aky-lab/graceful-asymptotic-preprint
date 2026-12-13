@@ -1,0 +1,55 @@
+\section{Distributing corrections among smaller sites}\label{payments}
+Return to $N$ edges. Let $L$ be fixed, $P$ divisible by $4L$, with $P,N-P=\Omega(N)$. A signed magnitude $d$ indexes $d,P-d$. In Section~\ref{ports} a single second site paid for missing lengths. Here it can have far fewer leaves than there are classes.
+
+\begin{lemma}\label{pay}
+Let a rooted auxiliary tree have $s=o(N)$ vertices and at most one specified nonroot tag. Eligible nonroot vertices other than the tag have available leaf counts of linear sum, each at most $b=o(N)$, with $b\to\infty$ leaves available separately at $P$. There is a signed consistent labeling at root zero with positive tag, magnitudes multiples of $4L$ of size $o(N)$ and a linear sum of counts on negative vertices. For each magnitude $d$ reserve both the following operations independently.
+\begin{enumerate}
+\item Use a vacant rank $x=d$ or $P-d$ to supply $P-x$.
+\item Use rank $P+d$ to supply $d$.
+\end{enumerate}
+Extra ranks in either operation supply themselves collectively, in mutually disjoint fresh classes of multiples of $L$. Reservations cost $O(s)$ leaves, $o(b)$ at $P$ and at most half the count at each paying vertex. Further batches of bounded size as specified below can be added.
+\end{lemma}
+
+\paragraph{Identities.}
+Use three negative sites of signed values $-A,-B,-A-B$ with $0<A,B<d$. The two rows of the following table list actual parents, ranks and lengths in corresponding order.
+\[
+\begin{array}{c|c|c}
+ P-A,P-A-B,P-B & x,P-A-x,x-B & P-A-x,x-B,P-x\\
+ P-A,P-B,P-A-B & P+d,d+A,P-A-B-d & d+A,P-A-B-d,d
+\end{array}
+\]
+Reserve $d\pm A,d\pm B$ for the first operation and $d+A,d+A+B$ for the second using different triples. At $P$ either operation needs only its first rank. Each triple has budget half its minimum count rounded down.
+
+\paragraph{Finding the sites.}
+Fix the operations of Lemma~\ref{signed} before choosing values. Group each root seed, sibling pair or three-edge path with the actual forced halves from its seeds. These groups of at most nine form a forest by input ownership. Discard the tag group from eligibility. Take the heaviest site per group and retain a common depth modulo four in this forest, common operation, seed position and halving depth, keeping linear total. Discard counts below a slowly diverging threshold whose product with $s$ is $o(N)$.
+
+For root seeds sort by decreasing weight into threes. Otherwise retain one input per predecessor group of largest aggregate weight, losing a factor at most nine. If the largest weights per predecessor together retain at least a quarter of the total, take just these and sort globally after the color selection below (separated case). Otherwise sort separately at each input (sibling case, necessarily pair operations since there is only one path per input). In a list of sum $W$ and maximum $w$ the triple minima sum to at least $(W-2w)/3$ by charging from position three onward in blocks of three. Thus total budget is linear. Call the selected operations marked.
+
+Put $K=2^{10}L$. Ordinary parameters are multiples of $K$, prescribed site values multiples of $16K$. Only a prescribed third seed $p-2y$ requires an extra factor two at the input. In that case color candidates before sorting, retaining the heaviest of three colors. Working upwards, each forest at a vertex has at most one color requesting $2K$ there. Permute colors of disjoint forests to align requests at a common input. At a pair or path give the seed forests distinct requesting colors. A request at either first seed is met by parity of $y/K$, one on the third passes to $p$. At a candidate use its color for the third forest and the other two for the first forests. When selected, the prescribed third seed already meets that request and $p$ needs $2K$. Otherwise only one first seed can request it. Root seeds are free and terminal halvings cannot have a candidate below. Thus every free variable has a progression of step at most $2K$. Actual terminal halves, including terminal pairs on a halved input, preserve divisibility by $4L$.
+
+\paragraph{Choosing magnitudes.}
+Put $G=\sqrt{sN}$, $c=10^{-7}$. Prescribed seeds and their actual halves are small, below $cG/100$. Other magnitudes lie in $[cG,G]$. For unmarked operations use $|y-p/2|<G/10$ excluding seed magnitudes below $1000cG$, or $(G/4,G/3)$ at the root. To make the tag positive choose its first or second seed in $(G/40,G/20)$, or for a third use $p/2-G/10<y<p/2-G/20$. Each leaves $\Omega(G)$ choices. Before the tag the input is bounded by $.61G$ by induction, since a marked step adds at most $2cG/100$ and cannot follow a marked step. Tag outputs are below $.8G$ and subsequent balanced choices remain in range. Process marked successors immediately after their unmarked predecessor. Their input has magnitude at least $100cG$. With prescribed seed $r$ the possible companions are
+\[
+ p-r,\quad p-2r,\quad 2r-p,\quad(p+r)/2,\quad(p-r)/2.
+\]
+Even their actual halves meet the ordinary bounds.
+
+Maintain the forbidden magnitudes and all reserved extra magnitudes. In one variable each nonidentity affine comparison up to sign costs one trial, on a square grid of side $T$ at most $O(T)$. Seed forms of a free operation and their actual halves have nonzero slopes and no equality up to sign by Lemma~\ref{signed}. In the separated case include the companions of the single marked successor with fixed $r$. Their intercept shifts distinguish them from their input and each other even after halving. Against another predecessor seed cancellation of slopes leaves a nonzero fixed dyadic multiple of the predecessor input plus a bounded multiple of $r$, by nonproportionality. That input is ordinary by depth separation and $r=o(G)$ here. A root predecessor has only one seed.
+
+Once previously fixed triples have linear remaining budget, give both operations to any bounded batch of fresh forms exceeding their offsets. Choose distinct donors successively before testing trials. For equal slopes up to sign, comparing a new shifted form against earlier ones in the batch forbids only boundedly many values of $A,B,A+B$ by intercepts. Within one operation the shifts are distinct. These three values are globally distinct across donors, so only boundedly many donors are excluded, with a diverging number available since $b=o(N)$. Test every possible sign of the base forms separately, comparing only compatible versions. Against old fixed numbers slopes remain nonzero. This also works for two variables. Thus only $O(s)$ comparisons are needed per bounded batch.
+
+\paragraph{Starting the payments.}
+For early triple $i$ choose $A,B$ independently on the $16K$ grid in $[Ci,2Ci]$ with large fixed $C$. The small chains are powers of two times $A,B,A+B$ with exponents between $-2$ and 2. For the first 10000 triples pay both operations for small magnitudes directly at $P$. Subsequently use donors $\fl{i/1000},\fl{i/1000}+1$ respectively. Their offsets are below $Ci/4$. Each is used only boundedly often against diverging minimum weights. Small forms have distinct slope vectors and their shifts for one base are distinct by disjoint donors. Only $O(i)$ previous small numbers and reservations matter. Ordinary numbers are separated since $Cs=o(G)$. Enlarging $C$ suffices. For root and separated cases do this for all triples in advance, then assign ordinary values with immediate reservations as above.
+
+\paragraph{Many siblings.}
+Order triples as their inputs are reached, processing each input consecutively. Split at the first prefix reaching half the total budget. Both sides have linear budget. In the early prefix use the preceding small grid, deferring all ordinary payments. At fixed $p$ the companion chains come from $p-r$ for the three prescribed negative seeds. The common position and halving depth give distinct slope vectors up to sign among companions. Against small forms use the nonzero intercept.
+
+When choosing the unmarked group producing $p$, insist that at most $\eta t$ previous forbidden numbers lie within $t$ of each $\pm p/2^j$, $j=0,1,2$, for every $t\ge1$. This costs $O(s/\eta)$ trials. For each center map take a witness interval per bad trial, greedily keep disjoint intervals in decreasing radius, then triple their radii to cover all bad centers. Their original radii sum to at most the forbidden count divided by $\eta$, and centers have fixed minimum spacing. At triple $i$ the companions lie within $20Ci$ of these centers. Thus only $O(\eta Ci+i)$ old numbers matter, including additions since choosing $p$. Each excludes $O(Ci/K)$ grid points. Take $\eta$ small after $K$ then $C$ large. This deals even with unbounded sibling counts.
+
+At the split list the $O(s)$ unpaid ordinary operations. Give all new forms immediate reservations from early triples. For late triples take $A,B$ on the $16K$ grid in $[\zeta G,2\zeta G]$, $\zeta=c/10000$. Their small chains exceed the early offsets and lie below $cG/100$. Against the fixed input, comparisons use its nonzero intercept as before. The $O(s)$ forbidden lines remove a vanishing fraction of the grid.
+
+Use each late triple also for old debts. Test one job per distinct unpaid $d$. Its shifts as functions of $A,B$ have intercept $d$, so different jobs cannot agree identically. Against the bounded current batch exclude the boundedly many jobs permitting identities by intercepts. Each remaining job fails on fraction $O(s/G)=o(1)$ by comparing against all old numbers, new forms and other tested jobs. Averaging gives a point where at least half work simultaneously. Accept up to budget and record their reservations. While the list has size $m$ above a fixed $m_0$, this removes at least $m/8$ unless budget is exhausted. Exhausted steps spend only $O(s)$ altogether. Thus either the list becomes bounded or there are $\Omega(N/b)$ fractional reductions, leaving
+$m_0+O(s)(7/8)^{\Omega(N/b)}=o(b)$.
+Pay these directly at $P$.
+
+Linear early budget remains. The same comparison rule permits $o(N)$ more classes in bounded batches on fixed grids with $\Omega(N)$ trials, nonzero slopes and no equality up to sign. Require magnitudes divisible by $L$, above early offsets and below $\min(P/4,N-P)$ with shifts below $P/2$. Only $o(N)$ forbidden numbers arise. This proves Lemma~\ref{pay}.\hfill$\square$

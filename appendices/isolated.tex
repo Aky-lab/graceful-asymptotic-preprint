@@ -1,0 +1,89 @@
+\clearpage
+\subsection{Two identities for isolated packets}\label{app:isolated}
+Use the notation of Appendix~\ref{app:automatic-midpoint-ports}.
+
+\paragraph{Joining two starts.}
+Let the packet width be $W$ (including the initial enlargement
+if applicable). Remove starts of widths $a,b$ and subtract $a$
+from both indices. Put $c=W-a-b$. The unused bands are $U[0,c-1]$
+and $V[1,c-1]$, with sums $0,\ldots,2c-1$ still required.
+The exposed pairs on $V$ are $-P,-Q'$ and $c+G,c+H$. The desired
+ends $L<J$ obey
+\[
+ L+J=c+G+H-P-Q'.
+\]
+Indeed the low offsets add to $a+s$, the high offsets to $b+t$,
+and the unshifted ends add to $W+t-s$. Each pair differs modulo
+three. Swapping the two pairs independently gives all residues for
+$J-P+Q'+H$. Make this divisible by three and set
+\[
+ B=L,\quad A=B-(J-P+Q'+H)/3,\quad F=2B-A+P-H.
+\]
+Use the bounds of local Section 6 there. For each of the first
+three intervals $[i,j)$ cut by $0,A,B,F,c$, enter from $V_v$
+by sum $2k$ and take an even order on $U[i,j-1],V[i+1,j]$.
+Its entry and exit are $U_{2k-v}$ and $V_{i+j-2k+v}$.
+The three substitutions are
+\[
+\begin{array}{c|c|c|c}
+v &[i,j)&k&\text{exit index}\\\hline
+-P &[0,A)&0&A-P\\
+-Q' &[B,F)&A&J\\
+c+G &[A,B)&F&L
+\end{array}
+\]
+The displayed exits lie in their bands, which also verifies the
+entries by reflection. Join $V_{A-P}$ to $V_{c+H}$ through the
+remaining odd block $U[F,c-1],V[F+1,c-1]$. Its $U$ ends
+$F+H,c-1-H$ are distinct and complementary since $c-1-F>2H$.
+The two links supply $2B,2c-1$. The internal sums of each even
+block run from $2i+1$ to $2j-1$, and the odd block supplies
+$2F+1,\ldots,2c-2$. Thus the join uses exactly the missing
+sums and connects the two starts into one path.
+
+\paragraph{Turning at an isolated short packet.}
+Use $U[0,W], V[1,W]$ here. The left arms reach $U_{-s},U_0$,
+the right arms $U_W,U_{W+t}$. With $a,b$ from local Section 4 put
+\[
+ l=2a+2b+2-s,\qquad r=2a+2b+2-t.
+\]
+Then $l+r+w=W$. The left return uses $U_{-s},U[0,l-1]$ and
+$V[1,l]$ with $l-a$ replaced by $l+b+1$, and has sums $1$ to
+$2l$. Reflect the same construction at $(r,t)$ by $i\mapsto W-i$
+on $U$ and $j\mapsto W+1-j$ on $V$. Its sums are $2l+2w+1$
+to $2W$. The two exceptional $V$ indices exchange exactly since
+$b=a+w$. This leaves $U[l,l+w],V[l+1,l+w]$ for the middle
+odd order with sums $2l+1$ to $2l+2w$. Its ends have sum
+$2l+w=W+t-s$. The singleton case needs no middle edges.
+
+\paragraph{Growing the H start.}
+If the next free indices are $A,B$, extend an end $U_x$ by the
+edge to $V_{B+A-1-x}$, then the even order of width $h$ on
+the new bands. This moves the end to $U_{x+h}$ and adds the
+next $2h$ sums provided $0\le A-1-x<h$. The symmetric rule holds
+at $V$. In the H start of local Section 4 grow $U_2,V_0$ to
+$U_z,V_{d-s-z}$, smaller target first. The smaller target and
+the separation both exceed $s+2$, so both tests hold. The widths
+increase by $d-s-2$ in total. Reflecting the result by $i\mapsto d-i$
+on $U$ and $j\mapsto d-1-j$ on $V$ gives sums $0,\ldots,2d-2$
+and ends $U_{d-1+s},U_{d-1}$ on separate paths with other ends
+$U_{d-z},V_{s+z-1}$. These are the reflected H paths used below.
+
+\paragraph{The return path.}
+Write $n$ for $l$ or $r,\allowbreak $ and $s$ for the corresponding state, so $n=2a+2b+2-s.$ The parameter bounds give $a\ge 235$ and $0\le w\le a/4.$ Reflect by $U{_{i}}\mapsto U{_{n-1-i}},\allowbreak $ $V{_{j}}\mapsto V{_{n-j}}.$ The equivalent target is a single path with
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $U$ $\mathrm{on}$ $[0,\allowbreak n-1]$ $\mathrm{and}$ $\mathrm{at}$ $n-1+s,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $V$ $\mathrm{on}$ $[0,\allowbreak n-1]$ $\mathrm{with}$ $a$ $\mathrm{replaced}$ $\mathrm{by}$ $-b-1,\allowbreak $\par\smallskip}
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $\mathrm{ends}$ $U{_{n-1}},\allowbreak U{_{n-1+s}},\allowbreak $ $\mathrm{sums}$ $-1,\allowbreak \ldots ,\allowbreak 2n-2.$\par\smallskip}
+Start with $U{_{0}},\allowbreak V{_{0}},\allowbreak U{_{1}},\allowbreak V{_{1}},\allowbreak \ldots ,\allowbreak U{_{a}}$ using sums $0,\allowbreak \ldots ,\allowbreak 2a-1.$ Also take
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $U{_{b}},\allowbreak $ $V{_{-b-1}},\allowbreak $ $U{_{2a+b+1}}$\par\smallskip}
+of sums $-1$ and $2a.$ When $a=b$ these paths meet at $U{_{a}}.$
+
+In the rest of the construction call coordinates after subtracting $a+1$ from both bands \textbf{high coordinates}. Put $d=n-a-1.$ The high target has $U$ on $[0,\allowbreak d-1]$ and at $d-1+s,\allowbreak $ $V$ on $[0,\allowbreak d-1].$ The special three-vertex path ends at high $U{_{a+b}}.$
+
+If $a=b$ add the edge $U{_{0}}$ $V{_{2a+1}}$ in original coordinates, sum $2a+1.$ Use reflected $H$ from the preceding construction at $d$ and $z=b+1-s.$ Its two distinguished $U$ ends are the required final ends. The other ends are high $U{_{d-z}}=U{_{a+b}}$ and $V{_{s+z-1}}=V{_{b}}.$ These are precisely the two pending positions of the path already built. Thus joining gives one path. The high sums are $0,\allowbreak \ldots ,\allowbreak 2d-2$ as required.
+
+If $b>a$ add edges $U{_{a}}$ $V{_{a+1}}$ and $U{_{0}}$ $V{_{2a+2}}$ in original coordinates, of sums $2a+1$ and $2a+2.$ The first low path now joins high $V{_{0}}$ and $V{_{a+1}},\allowbreak $ the special one high $U{_{w-1}}$ and $U{_{a+b}}.$ We need high sums $1,\allowbreak \ldots ,\allowbreak 2d-2.$
+
+Take $g=b+\mathrm{floor}(a/2),\allowbreak $ $h=g-1-b.$ In high coordinates on the equal bands $[0,\allowbreak g-1]$ make paths joining $V{_{0}},\allowbreak V{_{a+1}}$ separately to $U{_{w-1}},\allowbreak U{_{h}}$ in some order. Start with $U{_{0}},\allowbreak V{_{1}}$ and $U{_{1}},\allowbreak V{_{2}},\allowbreak U{_{2}},\allowbreak V{_{0}}.$ They use sums $1,\allowbreak \ldots ,\allowbreak 4.$ Grow $U{_{0}}$ to $w-1,\allowbreak $ then $U{_{1}}$ to $h,\allowbreak $ then $V{_{1}}$ to $a+1.$ The widths are $w-1,\allowbreak h-1,\allowbreak a$ and the required entries are $2,\allowbreak w,\allowbreak w+h-1$ respectively. Each is legal by $12\le w\le a/4.$ This uses exactly the two bands and sums $1,\allowbreak \ldots ,\allowbreak 2g-2.$ Add the edge $U{_{h}}$ $V{_{g+b}}$ of sum $2g-1.$ Finally take reflected $H$ at $d-g,\allowbreak $ $z=b+1-s,\allowbreak $ translated by $g$ on both sides. Its sums are $2g,\allowbreak \ldots ,\allowbreak 2d-2.$ Its two final ends are as required, and the two other ends are $U{_{a+b}},\allowbreak V{_{g+b}}.$ The low path with $V$ ends connects the two grown paths. From their two $U$ ends one reaches the special three-vertex path and the other the edge of sum $2g-1.$ Hence the final two arms are joined with no cycle.

@@ -1,0 +1,46 @@
+\section{Linear span at one prescribed vertex}\label{anchorsec}
+\begin{theorem}\label{anchor}
+Every tree of order $s$ with a specified vertex $u$ has a consistent labeling rooted at $u$ of span at most $2^{312}s$.
+\end{theorem}
+The issue with iterating ordinary triples down a path is that each step reduces the continuing rank by twice a distinct positive integer. We instead let a label and a length remain unmatched and resolve them on another path. The path receiving a correction need not descend from the one creating it.
+
+\paragraph{Accounting.}
+A pending pair $(H,t)$ reserves a length $H$ still needed as a rank and a rank $t$ still needed as a length. Start from zero along two edges labeled $A,t$, $0<t<A/2$, opening $(A-t,t)$. We use the following operations from a positive input $p$.
+\begin{itemize}
+\item To split a pair choose $z>p$, write $x=z+t$, $y=z-p$ and append $z,x,H,y$. The lengths are $y,t,H-x,H-y$. Replace the pair by $(H-x,z)$ and $(H-y,x)$. The gap $H-t$ drops respectively by $2z$ and $y+z$.
+\item To close a pair put
+\[
+ a=p+t+v,\quad b=p+t+2v,\quad d=t+v,\quad x=p+2t+3v.
+\]
+Append $a,b,v,d,x,H,H-x$. The lengths $d,v,a,t,b,H-x,x$ settle the pair.
+\item An ordinary triple $a,p-a,p-2a$ balances its ranks. To connect $U$ down to a previously labeled $c$, set $S=(U-c)/2$ and append
+\[
+ Y,\ U-Y,\ U-2Y,\ S-Y,\ c+S-Y,\ c,\qquad S/3<Y<2S/3.
+\]
+These two triples introduce five vertices and also supply the unpaid length $c$.
+\end{itemize}
+The choices below ensure all stated differences have the indicated signs. We reserve each value when first used, including the first use of a pending value on either side.
+
+\paragraph{Selecting paths.}
+Root the tree at $u$. At height below 30 use the terminal rule below directly. Otherwise designate the first two edges of a deepest path for the opening. Mark as reached $u$, its children and the second vertex of the opening. As long as possible select a downward path from a reached input through 28 new vertices, marking them reached. There is at least one selection. Undo the last zero, one or two to leave $R\equiv1\bmod3$ selections. Unreached forests hanging by unused edges at reached vertices have height at most $27+56=83$. Each selected path has weight 28 plus the orders of these terminal forests at its new vertices. The weights sum to at most $s$. Mark $(R-1)/3$ paths of weight at most $2s/R$, possible by averaging. Each marked path will split three pairs. Every selected path will close one.
+
+\paragraph{Working from detached interiors.}
+Put $F=2^{300}s$, $A=4096F$, $B=2^{90}$. Use multiples of $B$ at reached vertices. Open with $8F<t<9F$ and postpone other children of $u$. Process the marked paths in an arbitrary order, before traversing the selections from the root. On marked path $i$ put $F_i=Fi/R$. Assign a fresh $c\in(60F_i,61F_i)$ at distance 16 from its input, leaving its length unpaid. On the final twelve edges split three times, taking the oldest pair and appending its two successors to the queue each time. Choose $120F_i<z<121F_i$. Under $p\mapsto z-p$ the three successive ranges in units of $F_i$ are contained in $(59,61),(59,62),(58,62)$. All thirteen ranks exceed $F_i$. Complete their terminal forests immediately, without entering further selected paths.
+
+Number the splits $j=1,\ldots,R-1$. The children of queue entry $j$ are entries $2j,2j+1$. The scale at the split is $F\ce{j/3}/R\le Fj/R$. Ancestor split indices sum to less than $2R$ by successive halving. At each step $t$ increases by at most $z$ and the gap drops by at most $2z$. Inductively
+\[
+ t\le251F,\qquad H-t\ge A-18F-484F=3594F.
+\]
+In particular $H>x,y$. The remaining $R$ pairs all have $t>8F$. For $R=1$ this was the opening. Otherwise their producing split has $j\ge(R-1)/2$ and $\ce{j/3}\ge R/8$.
+
+\paragraph{Joining the paths.}
+Give the remaining root children independent ranks in $(3F,4F)$. Visit selections in their original order, assigning one pending pair to each. The input $p$ is already labeled. If $p>100F$ use an ordinary triple with third output in $(2F,3F)$. If $p=t\le100F$ use one with first output in $(p/5,p/4)$. All preliminary outputs exceed $F$, and freshness ensures the new input differs from $t$. Otherwise use no preliminary edges. Now $0<p\le100F$, $p\ne t$. Close with $10F<v<11F$. We have $x\le635F$ and $H-x\ge2959F$, and all seven new ranks exceed $F$.
+
+On an unmarked path 18 or 21 edges remain. Finish with ordinary triples of first rank in $(F,2F)$, losing at most $28F$. On a marked path, if no preliminary triple was used take one such triple after closing. In either case exactly six edges remain to the preassigned $c$. Impose $U\equiv c\bmod 2B$ at the input to the connection by the choice of $v$, since the closing output has coefficient $-3$ in $v$ and any intervening triple subtracts a multiple of $2B$. Now $U>2900F$, $c<61F$ and all five new ranks exceed $F$. This joins the detached suffix and pays for $c$. All still unprocessed terminal forests have inputs of rank at least $F$.
+
+\paragraph{Distinctness.}
+At a terminal input pair children by middle thirds and use at most one singleton half. At depth $j$ of this forest take the free parameter divisible by $2^{90-j}$. Thus the next ranks are divisible by $2^{89-j}$. For a short original tree start the children of zero in $(3F,4F)$. Reserve every seed through 90 halvings. A singleton chain cannot branch or reenter a selected path. Reusing the pending $H$ or $t$ on the opposite side uses its own reservation.
+
+Between fresh seeds exclude ratios $2^j$ for $-90\le j\le90$. The opening compares $t,A-t$ after fixing $A$. In a split the affine forms are $z,z+t,z-p,H-z-t,H-z+p$ with different intercepts at equal slope. In a closing they are $a,b,v,d,x,H-x$. The only possible identity between unequal positive slopes would be twice a slope-one form equal to $b$, requiring $p=t$ or $p+t=0$. In the connection the negative slopes $-1,-2,-1,-1$ have intercepts $U,U,S,c+S$. A ratio-two identity would imply $U=0$ or $c=0$. Ordinary pairs and triples have already been checked. Hence each ratio excludes at most one trial.
+
+There are at most $3s$ older seeds, or $10si/R$ during marked path $i$, since through that stage the processed weights sum to at most $2si/R$, and each vertex or edge introduces at most one value besides the opening. At most six fresh forms therefore lose fewer than $20000s$ or $20000si/R$ trials respectively. The shortest intervals have width at least $F/3^{84}$ or $F_i/3^{84}$ respectively, with step at most $2B$. These suffice since $2^{300}/(3^{84}2^{91})>20001$. All ranks are at most $A$, every unpaid length has been supplied and every pair has been closed. This proves Theorem~\ref{anchor}.\hfill$\square$

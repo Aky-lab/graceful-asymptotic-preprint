@@ -1,0 +1,41 @@
+\section{Exact completion with one leaf per parent}\label{completion}
+We now prove two asymptotic results. Throughout Sections~\ref{completion}--\ref{parents} put $m=n-1$ for trees of order $n$. We use the rounding fact of Section~\ref{dense}. The method of fractional matching with a reserve of switches follows Dumas \cite[Section 7]{dumas}. We give details because the residual objects here are single leaves.
+
+\begin{lemma}\label{rows}
+Fix small $q>0$ and $K$. For sufficiently small fixed $\tau>0$ there is $\rho>0$ as follows. Fix $0<\xi<\rho$, $J=\ce{\xi m}$. Color labels $0,\ldots,m$ independently $A_0,P_0$ or ordinary with probabilities $q,q,1-2q$. Mark lengths $1\le d\le m-J$ as $D_0$ with probabilities
+\[
+ \pi_d=q(1+\tau(1-2d/n)+E_d),\qquad |E_d|\le K\tau^2.
+\]
+Use independent marks, or forbid a mark at $A_0$ and use conditional probability $\pi_d/(1-q)$ elsewhere, independently at different integers. Label depth is $\min(x,m-x)$ and length depth is $m-d$.
+
+With probability tending to one the following holds for all edited sets $A,P,D$ of equal size, with disjoint positive label sets, the same length cutoff and even combined sum. Allow symmetric differences at depths at most $s$ of at most $5\rho s$ per part for $J\le s\le m$. Then the three sets partition into rows $(a,y,|a-y|)$ in the indicated order.
+\end{lemma}
+
+\paragraph{Lists and switches.}
+Call every label and every length at most $.9m$ ordinary. There is no cutoff on labels. For a fixed label take partners in $[.4m,.6m]$. For ordinary length $s$ use $a\in[.02m,.06m]$, $y=a+s$. For longer $s=m-h$ use $a\in[h/3,2h/3]$, $y=a+s$. These lists have $\Omega_q(n)$ choices, or $\Omega_q(h)$ in the last case. The four ordinary parity types $000,110,101,011$ have $\Omega_q(n^2)$ rows each by taking both labels in the middle half and specifying parities.
+
+Between two different same-parity terminals $s,t$ in one label part take a middle pivot $u$ in that class. Require $(s+u)/2,(t+u)/2$ in the other part and both half-distances in $D$. These five objects tile with either terminal, by pairing the pivot with the unused midpoint. For same-parity ordinary lengths take $a$ as above with both $a+s,a+t$ available. Add a label switch between the latter two. One leaf serves the chosen length and the other completes the switch.
+
+All one-variable tests have bounded coordinate multiplicities. Exclude coincidences within a part and label-length coincidences in dependent tests. For positive terminals the latter cost boundedly many trials, since a midpoint and a half-distance can agree identically only for opposite terminals. For the length switch choose the pivot after fixing $a$. Bounded differences and a polynomial union bound give the claims simultaneously, also testing terminals without requiring their colors. The long lists use only labels of depth at most $h$. Thus the claims tolerate four times the edit allowance and sufficiently small further forbidden fractions on the indicated scales.
+
+\paragraph{Fractional solution.}
+Use mass $\tau$ of two independent uniform points of $[0,1]$ and mass $1-\tau$ of this subprobability. Take Lebesgue input $v$ on $[r(1+10\tau^3),1-10\tau^3]$, $r=J/n$, and distances $v(1+e_i)/2$ from opposite ends with fair orientation and independent uniform $e_i\in[-\tau^3,\tau^3]$. Round down on the $n$-grid, discarding zero differences and lengths above the cutoff. Write $p_{ay}$ for the masses. Give each present row weight
+\[
+ \frac{nq p_{ay}}{q^2\pi_d(1+C\tau^2)}.
+\]
+For fixed noises each normalized depth and the length deficit fraction in the second law is $v$ times a factor $1+O(\tau^3)$. Thus scaled label marginals are at most $1+O(\tau^3)$ and the length envelope is $(1-\tau)(1+O(\tau^3))+2\tau(1-d/n)$. It is two-sided outside strips of widths $O(\tau^3 r)$ at $r$ and $O(\tau^3)$ at 1. Errors are uniformly $o(1)$ for fixed parameters by diagonal Riemann sums, since integration in $v$ gives continuous joint density by dominated convergence. The cut mass is $O(r+\tau^3)$.
+
+Test every object's load ignoring its own color. Other probabilities cancel except for boundedly many rows per object where tested integers coincide, costing $O_{q,\xi,\tau}(1/n)$ even for the dependent colors. For large $C=C(K,q)$ the expected loads are at most $1-3\tau^2$. Pair multiplicities are at most two and weights $O_{q,\xi,\tau}(1/n)$, so simultaneous errors are below $\tau^2$ by bounded differences. Edits cost $O_q(\rho)$ for the independent part. In the noisy part fixing depth $h$ forces $h\gtrsim J$ and all other depths $O(h)$. Integrating two conditional densities $O_\tau(n/h)$ over a range $O_\tau(h/n)$ gives row weights $O_{q,\tau}(1/h)$. Only $O(\rho h)$ edits matter. Choose $\rho\ll\tau^4$ small enough independently of $\xi$. The nonnegative deficits sum to $O_{K,q}(\tau^2 n)$ by the marginal estimates, and at long lengths are $O_{K,q}(\tau^2)$ except for $J\le h\le J+O(\tau^3 J)+O(1)$.
+
+Spread each deficit uniformly over its list. This fixes long lengths exactly and gives ordinary objects unintended loads $O_{K,q}(\tau^2)$. Indeed a label of depth $x$ occurs in long lists only for $3x/2\le h\le3x$, with bounded harmonic sum and contribution $O(\tau^3)+o(1)$ from the exceptional strip. Restore total row mass by subtracting a multiple of the uniform ordinary row law. The remaining signed errors have zero part totals and norm $O_{K,q}(\tau^2)$.
+
+To remove errors of norm $\epsilon$ use differences of the four uniform parity laws to correct odd totals. The three differences from $000$ have determinant of absolute value two, so coefficients are $O(n\epsilon)$. Within each length parity class send each error uniformly to the class by averaging differences of rows at $a,a+s$ and $a,a+t$ over the available $a$. This only changes leaf errors within a parity class. For either label class do the same via the pivot above, using differences of rows at the same midpoint. Each correction costs $O_q(\epsilon/n)$ per row. Indeed a row fixes one length terminal or both ends of a midpoint half by reflection, leaving at most $n$ other terminal choices canceled by the class divisor, then a factor $O_q(1/n)$ from the free choice. Object errors stay $O_q(\epsilon)$ at each step. The initial floor $c_q\tau/n$ on ordinary rows dominates all corrections. This proves fractional perfection with pair weights $O_{q,\xi,\tau}(1/n)$.
+
+\paragraph{Integral reserve.}
+After edits independently mark ordinary objects $Q,R$ with probabilities $\gamma,3\gamma$ for sufficiently small $\gamma$ after $\xi$. Each list contains linearly many disjoint completions and each type linearly many disjoint rows by greedy selection. Simultaneously linearly many survive in $Q$ by concentration. Take $l$ a sufficiently small positive fraction of $n$, rounded down, so each surviving list exceeds $100l$ and in each part and parity class $|R|\ge2|Q|\ge8l$.
+
+Apply the reserve graph of Appendix~\ref{reservegraph} in each class with deletion budget $2l$ and $t=|R|+|Q|-2l$ left vertices.
+
+Give each left vertex two private ordinary companions of classes completing its class by parity. For each graph edge take a private ordinary row of that type and three disjoint switches between its entries and the corresponding companions and right object. These private objects tile alone using the private entries in switches, or with the three terminals by using them in switches and the private row separately. Avoid previous allocations except stipulated terminals. Only $O(\gamma n)$ objects are needed, less than $\rho J$ by choice. Thus the reserve tiles after any deletion in $Q$ of the class counts of $l$ rows of each type. It is itself balanced and even.
+
+On its complement use the fractional solution and Section~\ref{dense} with unit objective to leave an arbitrarily small balanced even remainder. Complete each leftover separately in $Q$. The consumed counts in $Q$ are balanced and even. For row count $b$ and odd totals $i,j,k$, the coefficients on $110,101,011$ are $(i+j-k)/2,(i+k-j)/2,(j+k-i)/2$, with the fourth making the sum $b$. These integers have absolute values below $l/2$ for small enough rounding loss. Add whole fresh $Q$ rows to bring each coefficient to $l$, then tile the reserve. This proves Lemma~\ref{rows}.\hfill$\square$

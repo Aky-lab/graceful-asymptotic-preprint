@@ -1,0 +1,268 @@
+\section{Simultaneous rounding for the placement forest}\label{round}
+The incidence and count objectives must hold together even when
+the maximum pair weight tends to zero arbitrarily slowly.
+Here $N$ is the
+matching scale, independent of the starting-tree notation. All bounds
+on row sizes and all positive probability floors are fixed as $N$ grows.
+
+\begin{lemma}[Simultaneous rounding]\label{joint}
+There are $O(N)$ components and $O(N)$ numerical slots. A row uses
+its component index and a bounded set of distinct slots. Each slot $x$
+has an availability event of probability $p_x\ge p_*>0$.
+There are $O(N)$ independent trials. Each event uses boundedly many
+trials and each trial occurs in boundedly many events, including the
+eligibility events below.
+
+There are finitely many cells. A cell has $\Theta(N)$ potential positions
+with a common positive eligibility probability, and its expected number
+eligible exceeds its number of variables by $\Omega(N)$. Eligible
+positions are physically disjoint. In each cell inject its variables
+uniformly into the eligible positions, independently between cells
+given the trials. Independent orientations are permitted. Each component
+sees boundedly many variables and each variable belongs to boundedly
+many components.
+
+For every component $i$ and every fixed local assignment $u$,
+including the orientations, let $w_{ir}(u)$ be the nonnegative weight
+of row $r$ with numerical slot set $S_{ir}(u)$. These depend only on
+$u$. We require, uniformly in $i,u,x$,
+\begin{equation}\label{aggregate}
+ \sum_r w_{ir}(u)\le1,\qquad
+ W_i(x;u):=\sum_{r:\,x\in S_{ir}(u)}w_{ir}(u)\le C/N.
+\end{equation}
+The second inequality applies to the aggregate over all rows of
+the component at $x$. A bound on individual rows would not suffice. For comparison draw the variables independently from the full
+lists, ignoring eligibility. Assume the following under that comparison.
+The mean load at $x$ is at most $p_x$, and the largest mean weight
+$\lambda_N$ through any two distinct numerical slots is $o(1)$.
+Only the independent comparison has to satisfy this pair condition.
+
+Allow polynomially many nonnegative scores. Each
+score is a sum of row contributions bounded by a fixed constant
+per row, uniformly over scores. A contribution can depend on the local assignment and
+boundedly many additional trials specified by that assignment and
+the row, but cannot inspect the rest of the injection. For each score, trial
+and component, require that the mass querying that trial as an extra
+test is at most $C/N$ for every local assignment. Include ordinary
+scores with no extra tests. The target is the comparison sum using
+the conditional expectation of the score given the row's slot events,
+with variables held fixed and trials fresh. Impossible requests
+contribute zero.
+
+For every fixed $\varepsilon>0$, with probability tending to one
+there exists a matching on the available slots attaining all targets
+within absolute error $\varepsilon N$.
+\end{lemma}
+
+\begin{proof}
+Use the following common calculation for scores and loads. Delete rows with two slot events sharing a trial. Their comparison mass is $o(N)$ by the pair bound on $O(N)$ pairs. For each local assignment delete rows whose slots touch any eligibility trial of their own assigned positions. By \eqref{aggregate} the cost per component is at most $KC/N$, since those trials touch at most a constant $K$ slots. For each score separately zero contributions whose extra tests touch those eligibility trials, at the same cost by its trial bound. Drop local assignments with repeated positions in a cell or overlapping eligibility trials of distinct variables. Their comparison probability is $O(1/N)$ per component by bounded participation. Shared variables within a component count once. All deletions together change each target by $o(N)$.
+
+For an actual assignment multiply each remaining row weight by $\prod_{x\in S}\mathbf1_x/p_x$, using its slot set $S$. To study a slot $x$ use only rows through it and omit $\mathbf1_x$ but retain $1/p_x$, so this modified load dominates its actual load. Given the trials, take the expectation over injections and orientations of either a total score or this modified load. In cell $c$ with $M_c$ positions, $Z_c$ eligible, and eligibility probability $q_c$, the local injection law for $j_c$ distinct specified images has density relative to independent full-list sampling
+\[
+ \prod_c \frac{M_c^{j_c}}{(Z_c)_{j_c}}\prod_v\mathbf1_{\{\text{image of }v\text{ eligible}\}},
+\]
+with falling factorials. Simultaneously $|Z_c-q_c M_c|\le N^{2/3}$ except with probability $\exp(-\Omega(N^{1/3}))$ by bounded differences. On this event injections exist. Replacing the factorial ratios by $q_c^{-j_c}$ gives a function $F$ of independent trials defined even on bad counts. The relative error on good counts is $O(N^{-1/3})$ uniformly, since only boundedly many images occur locally. In expectation the new eligibility factors cancel by disjointness. The slot factors then give exactly the retained comparison score, or for the modified load the retained comparison mass divided by $p_x$, at most one.
+
+Here is why this replacement avoids joint injection estimates. Each summand of $F$ uses boundedly many trials with bounded multipliers. Bound the change at one trial by a constant times the comparison mass of terms using it. For a score the bounds sum to $O(N)$ and each is $O(1)$ by \eqref{aggregate}, the extra-test bound and the $O(1/N)$ probability of hitting a specified eligibility trial per component. For a modified load the bounds sum to $O(1)$ and each is $o(1)$. The indicator at $x$ is absent, any other slot contributes at most the maximum mean pair weight, and eligibility contributes $O(N\cdot N^{-1}\cdot N^{-1})$ by the pinned bound in \eqref{aggregate}. Thus the squared bounds sum to $O(N)$ and $o(1)$ respectively. Bounded differences gives exponential tails at fixed linear tolerance for every score, and variance $o(1)$ uniformly for modified loads.
+
+Conditional on trials with good counts, exposing the cell permutations and orientations costs bounded increments for scores and $O(1/N)$ increments for modified loads. Couple two next images by transposition, affecting boundedly many components. There are $O(N)$ exposures. Thus all scores differ from their targets by $o(N)$ simultaneously with high probability. For loads, set them to zero on bad counts. The expected positive excess on good counts is bounded by the conditional standard deviation $O(N^{-1/2})$, the uniform $O(N^{-1/3})$ approximation error and $\sqrt{\operatorname{Var}F}=o(1)$ by Cauchy--Schwarz.
+
+At a component index fix its local assignment and use fresh trials. The mean is at most one and the variance $O(1/N)$ by the $O(1/N)$ slot influence bounds. For the actual law on good counts the displayed density is bounded by a constant even before averaging trials. Apply this bound to the nonnegative excess and average the fixed-assignment estimate to get $o(1)$ here too.
+
+The sum of positive excesses is $o(N)$ in probability by Markov's
+inequality. Trim incident weights greedily until every load is at most
+one. The lost mass is at most this sum and hence costs $o(N)$ for
+\emph{every} bounded score at once. To control all numerical pairs, condition on any trial outcome with good
+counts. For a fixed pair the uncolored weight has conditional mean
+at most $C_0\lambda_N$ since the local density displayed above is
+uniformly bounded by a constant $C_0$. One transposition or orientation
+change alters this weight by $O(1/N)$ by \eqref{aggregate}.
+Thus, uniformly in those trials, exceeding $C_0\lambda_N+N^{-1/3}$
+has probability at most $2\exp(-\Omega(N^{1/3}))$ per pair.
+A union bound over $O(N^2)$ pairs and the bounded slot multipliers
+give maximum pair weight $o(1)$ even before trimming. Component
+and slot pairs have load $O(1/N)$. Freeze all the trials, marks and scores at this point. The remaining
+hypergraph has $O(N)$ vertices (including component indices), bounded
+edge size $r$, loads at most one and maximum pair weight $p=o(1)$.
+Only available slots occur. Apply Lemma~\ref{roundboth} with deterministic availability and constant score bound. Indeed each total is $O(N)$ by the component loads. The scores are fixed before the new Poisson counts are drawn, so conditioning on our earlier choices is legitimate. Together with the preceding $o(N)$ errors this gives absolute error $\varepsilon N$, using tolerance $\varepsilon N/2$ at this last step.
+\end{proof}
+
+\subsection{Application to the placement forest}
+We check the inputs on the main scale $N=Q$ or $H$. This step uses
+the tree decompositions and the uncolored density calculations of
+the appendices. The rows for a component are all its local placements,
+with their conditional probabilities. Count a marker pair as one
+variable with an orientation, also if its ends belong to different
+components. Its degree of sharing is at most two. The component
+bound is fixed before $N$ tends to infinity.
+
+\paragraph{Point estimates after exposure.}
+Condition on the level and the local mark cells as specified
+in the comparison law. To bound individual point masses expose the
+transition indicators and latent coordinates outside the independent
+windows. On nine uniform transitions the eight internal labels are
+independent before subtracting the gap law. Its probability at any
+tuple is $O(N^{-8})$ and its support has original point probability
+at least $N^{-8}$. Choose its mixing weight small enough to leave
+at least half the mass at every such tuple. The remaining law is
+bounded above by twice the original product law. In a selected gap
+only the two independent central endpoints remain. The isolated
+deletion uses latent labels and coins, before adding the noise.
+Thus a fixed list of $j$ mobile labels has point bound $C_jN^{-j}$
+in either forest. The bound also holds when fixing any local marks.
+In particular, at fixed local marks each ordinary label request
+has mass $O(1/N)$ at a prescribed value. For a difference with
+one fixed neighbor there are at most two mobile values, and for
+two mobile endpoints there are at most $2N$ pairs of mass
+$O(1/N^2)$ each. A bundled request implies its label request.
+Summing these bounds over the bounded number of roles, rather
+than counting rows, proves \eqref{aggregate} for these placements.
+The true conditional independence is between blocks, not necessarily
+between the coordinates of a retained eight-position block.
+
+Root the forest of blocks before deleting gap interiors. For an
+exclusion set of size $\epsilon N+o(N)$ in either inventory, test a
+block only on its own coordinates, its edge to its predecessor and
+its fixed neighbors. The block size is at most eight, the number
+of tests is bounded independently of the component cutoff, and each
+tested form has a nonzero mobile coefficient. Thus at most
+$C\epsilon+o(1)$ probability is lost at that step, uniformly in
+earlier values. Sequential renormalization increases the joint
+probability on any specified $j$ blocks by a factor at most
+$(1-C\epsilon-o(1))^{-j}$, by summing from the last specified block
+backwards. This gives total variation $O_j(\epsilon)+o(1)$ for those
+blocks and preserves the point bounds. Use the same estimate for
+forbidden neighborhoods by enlarging the exclusion size by a fixed
+factor. Reject internal collisions afterwards. They impose a nonzero
+linear equation up to signs, since each mobile coordinate has at most
+one fixed or marked neighbor and distinct edges inside the forest
+have different supports. Equal labels in the comparison assignment
+of different mark variables cost $O(1/N)$ per bounded component.
+The collision constants may depend on the final component bound.
+
+\paragraph{Slot pairs and numerical trials.}
+Two nonproportional forms at fixed signs have joint mass $O(N^{-2})$
+in a component by solving for two coordinates. For the additional boundary placements in
+Appendix~\ref{app:fork} the offsets are independent conditional on
+the base and orientation. These placements use no marks.
+
+The only proportional distinct requests in the forests are a label
+$y$ and a length $|y-z|$ to a fixed neighbor. If $z$ is on the
+finite macroscopic list use a single slot. For the other fixed
+neighbors a prescribed pair determines at most two possible ranks
+$z$. If their maximum incidence is $d_N$, the pair weight summed
+over all components is $O((1+d_N)/N)$. In the integrable case
+$d_N=o(N)$ by truncation. In the concentrated case, take limits
+of the ordered incidence fractions. Their sum is bounded. Truncate
+this series after a fixed term with tail smaller than the tolerated
+loss divided by the component bound. Let the truncation index for
+the diffuse part tend to infinity sufficiently slowly that the
+intervening sum stays within this allowance. Drop components touching
+that intermediate list, keeping their marks. The remaining maximum
+outside the fixed list is $o(N)$. For an injected mark at most one
+variable owns a given rank. In the independent comparison its
+expected number of owners is $O(N)O(1/N)=O(1)$. This proves both
+pair bounds. At a given length the extra separator tests
+add at most $O(\epsilon)+o(1)$ by the point estimate per incidence.
+Use the same unbundled color and take $\epsilon$ within the slack.
+There is no need to divide by a partner probability at a pin.
+
+\paragraph{Eligibility and loads.}
+Use the disjoint numerical pairs wholly in each permitted interval.
+Every retained cell has positive limiting width. With $v$ variables
+and $s$ available candidate pairs prescribe eligibility probability
+$v/s+\kappa$ for fixed sufficiently small $\kappa>0$. This gives
+linear surplus even when the cells overlap. Use categorical thinning
+on a shared pair. Protect the intervening
+position using Appendix~\ref{app:joint-contact-rounding}, local Section 4.
+Only the two actual ranks of an eligible
+pair are charged as occupied. The additional position needs protection
+against short packets. It remains available for an ordinary packet.
+The probabilities refer to all eligible pairs, including the excess.
+
+Every slot test uses boundedly many raw trials. For the low-site candidates
+the assignment from labels to lengths is one-to-one. At a bundled
+length there are at most two candidates per site and a fixed number
+of listed sites. At any pair there are finitely many cells. These
+observations also bound the number of events using a given trial.
+For each width bin and receiver class take the prescribed marginal
+plus a positive floor on its support, within the slack of the
+color budgets. Keep the completion probabilities unchanged where
+prescribed. For slots of tiny or zero demand this distinction
+avoids dividing by a vanishing probability.
+
+Before pairing, each first moment uses at most one mark per edge.
+Thus pairs may be chosen after concentration of the component
+sums. At any one pin the summands from independent components
+are bounded by $C/N$ and there are $O(N)$ summands. Bounded
+differences gives simultaneous errors below any fixed positive
+tolerance at all pins. In both cases use (2)--(5) of Appendix~\ref{app:general-asymptotic}. Take mesh approximation
+errors in the length bounds before fixing cell masses. The short
+bins and receivers are not marks and incur no cell discretization
+error before local exclusions. After fixing the cells take the
+separator loss, empirical errors and extra floors within the
+remaining tolerances. The per-coordinate renormalization above
+allows that order of choices. The estimate for the incidence
+objectives is given in Section~\ref{interfaces}.
+
+\paragraph{Margins for the low-site construction.}
+Set $\gamma=.04$. At a regular label the budget including both
+completion colors is at most $(1-\beta)L_y$ up to the profile
+errors, where $L_y$ is the smoothed one-label density. The
+probability of an active flag is already included in the interior
+color. A further primary receiver is needed only for its neighbors.
+Their charge is absorbed by the receiver profile on the middle
+interval by choosing the flag rate much smaller than $G/H$.
+At boundary fraction $e\ge .01$ the label gap $.009e$ covers
+the repair rate $\beta/1000$ for small $\beta$ and also $.0001$
+on the initial scales where $e=1$. At $e<.01$ either $L_y\ge.5$
+and the deletion saves $\beta/2$, or the gap from the regular
+envelope $f=1-11e$ exceeds $.39$. A regular short or mark triple
+meets at most three high contacts including its flanks.
+On its support $e\le.1$ up to arbitrarily small errors. Even an
+additional bundled length costs at most another $.1$ in this test.
+After the small independent exclusions the preliminary probability
+exceeds $.4$. Use the bounded proposal and thinning rule of
+Section 4 of Appendix~\ref{app:joint-contact-rounding}.
+
+At a length the total regular and special unscaled request is at
+most $f+\gamma e+u-\Pr(D_0)$ up to profile errors, where $\Pr(D_0)$
+denotes that length's reserve probability. Adding the contact cost
+$(1-\gamma)e$ gives $1-\Pr(D_0)$. Before the regular and special
+allocation the available fraction is at least $\gamma/2$. Shrinking
+by $\sigma$ thus gives at least $\sigma\gamma/2$ room before
+errors, including for the length part of a bundle. Use
+$1/l,Z,\omega$ sufficiently small compared with this room.
+For the reverse estimates outside the reserve support, both
+ordinary endpoints survive the cutoff for deficits at least
+$4T_i+2$. The uncertain levels have $T_i$ within a constant factor
+of the deficit, hence cost $O(1/l)$ in the average. A single
+deletion never removes a length there. The loss on an interval
+of scale $S$ in the main range is consequently
+$O(b+Z+1/l+\omega+\sigma)S$ plus the special path approximation
+error and an arbitrarily small multiple of $H$. Choose the latter
+after the least main ratio $S/H$ is fixed. These are the interval
+scores used in Section 7 of Appendix~\ref{app:general-asymptotic}.
+
+For the alternative margins see Appendix~\ref{app:fork}.
+
+\paragraph{Other objectives and the small scales.}
+A neighboring color query specifies boundedly many possible receiver
+ranks per trial. Each such query therefore satisfies the same
+extra-test condition. Cumulative length counts, covered order,
+selected windows and prescribed cell counts are bounded row scores
+with no extra trials. Include them simultaneously, using
+Lemma~\ref{joint}. On each earlier dyadic scale use its
+separate numerical colors and the local version with no injected
+variables. For the infinitely many possible scale indices one needs
+a summable error rather than just convergence in probability.
+With pair weight $O(1/S)$ there, a pinned load with its own trial
+omitted has bounded differences $O(1/S)$ in $O(S)$ trials.
+The fixed shrinkage leaves a fixed margin. The union bound is
+$O(S\exp(-cS))$ per scale, and deterministic sparse rounding
+applies past a uniform threshold. Use the early fixed constants
+as specified in Appendix~\ref{app:fork} or local Section 7 of
+Appendix~\ref{app:general-asymptotic}.
+The sum over doubling $S$ can be made arbitrarily small. The main
+matching uses the original trials without conditioning on successful
+small matchings. Disjoint colors and a union bound suffice.

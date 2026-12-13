@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{185664}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\newtheorem*{maintheorem}{Main theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newtheorem{proposition}[lemma]{Proposition}
+\setlength{\emergencystretch}{5em}
+\setcounter{tocdepth}{2}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Every sufficiently large tree is graceful\par}
+\medskip
+Akram Younso\\
+{\small Project director and contact person\\
+\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}\\[4pt]
+Preprint $\cdot$ 13 December 2026}
+\end{center}
+\begin{abstract}
+We prove that every sufficiently large tree is graceful.
+We use a single completion by bare paths. When skeleton degree
+concentrates, contacts at low labels provide the longest differences.
+Otherwise we place small three-arm trees with different depth scales
+along their arms. The resulting surplus pays for the endpoints of
+separate paths. Our rounding lemma controls
+polynomially many objectives even when the maximum pair weight
+vanishes arbitrarily slowly. Poisson sampling controls both sides of each target. At the join between the exterior tree and the inner paths, one
+exceptional attachment restores the unique missing length. The proof
+includes the positive leaf density and bounded skeleton cases. It gives no effective cutoff and leaves the possible
+finite exceptions open.
+\end{abstract}
+\noindent\hyperref[contents]{Contents and guide to the proof}\hfill p.~\pageref{contents}
+
+\section{The reduction}
+A graceful labeling of an $n$-vertex tree is a bijection onto
+$\{0,\ldots,n-1\}$ with edge lengths $1,\ldots,n-1$.
+\begin{maintheorem}
+There is an integer $n_0$ such that every tree on $n\ge n_0$ vertices
+has a graceful labeling.
+\end{maintheorem}
+
+Sections 1--5 and Appendices A--\ref{positive-density} give the argument. Each appendix
+subsection has its own local equation and section numbers.
+Appendix~\ref{app:general-asymptotic} gives the construction with
+concentrated degree. Appendix~\ref{app:fork} gives the alternative
+supply and verifies the same estimates for integrable degrees.
+Section~\ref{round} supplies the simultaneous matching in both.
+The exceptional attachment of Section 2 applies throughout, including
+when a local construction describes only the inner grid. The bounded-skeleton and positive-density reductions are proved in Appendices~\ref{fixedcase} and~\ref{positive-density}. The file \texttt{Join.lean} checks the partition of lengths
+given the inventories, the two attachment formulas and the shifted
+polynomial identity. It assumes the component constructions. The
+file \texttt{Fork.lean} checks the density margins in
+Appendix~\ref{app:fork} and a transfer inequality. The file \texttt{Returns.lean} checks the five-strand switch, prefix accounting, return counts, cut arithmetic and the integer threshold in the reserve graph. The full theorem
+has no formal certificate.
+
+\paragraph{Prior work.}
+Rosa's graceful tree conjecture \cite{rosa} asks for such a labeling at every order.
+Letzter, Pokrovskiy and Williams \cite{lpw} proved that every
+sufficiently large tree admits a bijection with at least
+$(1-\varepsilon)n$ distinct lengths for any fixed $\varepsilon>0$.
+Dumas \cite{dumas} proved that among unrooted tree shapes the proportion
+failing to admit all lengths with any prescribed vertex at zero is
+exponentially small. Our aim is to obtain all $n-1$ lengths for every
+sufficiently large tree, with no prescription at zero. We adapt the
+rounding and pendant-path completion methods of \cite[Section 7]{dumas}
+to complete paths with both endpoints already assigned.
+
+\paragraph{The four cases.}
+Suppress vertices
+of degree two to form a skeleton with $m$ edges of mean replacement
+length $A=(n-1)/m$. Write $d_v$ for the skeleton degrees.
+The following reduction separates the four cases.
+
+\begin{proposition}
+Suppose that the following four classes admit no sequence of failures
+with $n\to\infty$.
+\begin{enumerate}
+\item The skeleton size stays bounded.
+\item The leaf count is at least $\eta n$ for some fixed $\eta>0$.
+\item Both $m,A\to\infty$, and
+$\lim_{B\to\infty}\limsup m^{-1}\sum_{d_v>B}d_v=0$.
+\item Both $m,A\to\infty$, and some $o(m)$ vertices have total degree
+$\Omega(m)$, with uniformly integrable degrees on the complement
+in the sense of item 3.
+\end{enumerate}
+Then every sufficiently large tree is graceful.
+\end{proposition}
+\begin{proof}
+In a sequence of failures take subsequences. The first input forces
+$m\to\infty$. The skeleton has at least $(m+3)/2$ leaves by summing
+degrees, so the second forces $A\to\infty$. Make the number of vertices
+of each fixed degree divided by $m$ converge to $p_i$. If
+$\sum i p_i=2$, apply item 3. Otherwise choose cutoffs $B_m\to\infty$
+slowly enough that the degree sum through $B_m$ divided by $m$ converges
+to $\sum i p_i$. Above $B_m$ there are at most $2m/B_m$ vertices.
+Their complement has limiting tail beyond $B$ equal to
+$\sum_{i>B} i p_i$, as required in item 4.
+\end{proof}
+
+There are only finitely many skeletons of bounded size. Appendix~\ref{fixedcase} excludes infinitely many failures on each, by restoring the chains of positive limiting proportions simultaneously. Theorem~\ref{density} excludes the second case since $\eta n$ leaves give at least $\eta(n-1)$ leaves.
+We prove the remaining two cases below. For the outer attachment use Lemma~\ref{join}
+throughout, including in the older modules.
+
+\section{The scale and the starting tree}\label{app:cut-tip-splice}
+Pass to a subsequence and fix a large constant $L$. Take $W\sim A/(2L)$
+a multiple of eight, imposing the additional fixed factorial divisibility
+of Appendix~\ref{app:unrestricted-quotient-start} when needed. Put $D=2W+1$.
+Choose $Q$ nearest to $n/D$ with the parity of $n$ and write
+$n=DQ+2E$. Then $|E|\le W$. The signed remainder $E$ is distinct from
+the positive remainder $e$ in the path expansion.
+
+The starting construction uses an actual connected tree of order
+$2(ND+E-e)$ at the two ends of the label interval, where $N$ is bounded,
+$18\le e\equiv2\bmod4$ and $e$ is bounded. Its replacement in the
+quotient is an alternating path on the outer $2N$ ranks.
+The inner interval has $H=Q-2N\sim Lm$ ranks and expands to $HD+2e$
+vertices. If the starting tree uses $\ell$ low positions, all its external
+contacts have labels
+\[
+Dg+\ell-ND+e+W/2+b
+\]
+for the appropriate outer ranks $g$ and one common shift $b$,
+(write this affine function as $P(g)$), except at the unique cut tip, where we change the prescription
+as follows. This exception is needed even when $b=0$.
+
+\begin{lemma}[Joining the two spectra]\label{join}
+The cut tip can supply the quotient length $H$ with actual length
+$HD+2e$. All other links off the exterior path have length $D$
+times their quotient length.
+\end{lemma}
+\begin{proof}
+Put $S=HD+2e$. The two outer bands are separated by the $S$ inner
+labels. Their folded edge sums run from zero to $n-S-2$, hence their
+lengths run from $S+1$ to $n-1$. The folded sums in Section 3 of
+Appendix~\ref{app:automatic-midpoint-ports} use every length in $[1,S-1]$
+except $D,2D,\ldots,(H-1)D$. In particular $HD$ is already used.
+The extreme quotient path accounts for lengths $H+1$ through $Q-1$.
+Thus precisely its first remaining length $H$ needs a correction.
+
+Write $R=W/2$, and write $z$ for the deficit from the inner end
+of an exterior band. At the tip only prescribe
+\[
+  z\equiv -1+e-R-b \quad\text{on the low side},\qquad
+  z\equiv R+b+e \quad\text{on the high side}\pmod D .
+\]
+This adds $2e$ to the ordinary deficit residue on either side.
+For a low tip put $z=(j+1)D-1+e-R-b$ and use quotient rank
+$N-1-j$. For a high tip put $z=jD+R+b+e$ and use rank $Q-N+j$.
+The tip label is respectively $\ell-1-z$ or $\ell+S+z$, where
+$\ell$ is the low band size. It differs from the ordinary contact
+formula by $-2e$ or $+2e$, respectively. Place the next actual
+vertex, a singleton, at inner rank $H-1-j$ or $j$, respectively,
+before translating by $N$. Count this singleton before grouping. Its inner port has ordinary coordinate zero relative to $P$. The start itself is constructed with the altered residue, so no occupied rank is moved in isolation. The quotient difference is $H$ and the
+actual difference is $S$. Only this edge leaves the tip, since the
+cut is inside a chain. The remaining continuation still has room
+for the ordinary group. Even if the nominal tip rank is shared by
+another exterior contact, each remaining component has a unique
+edge back to the connected start. Attach it to its own actual vertex
+when restoring the start.
+
+For the free-vertex construction use the changed target in the
+tip identity of Appendix~\ref{app:prescribed-deficits}, Section 2. The free
+coefficient is $\deg(x)-2$, invertible by the factorial choice
+of $W$. In the forward construction the preliminary tip is inside
+the first chain. Set its deficit to the changed residue. The even
+upper continuation keeps this deficit at the new tip. Its width is
+a multiple of $D$, so all old residues persist, and the intervening
+branch prescriptions use the ordinary formula. The interpolation
+works at this entry since the same index and deficit margins apply
+to every prescribed residue.
+
+In the shifted construction take the hub high and the tip low
+before any reflection of the inner coordinates. Deleting the $2k$
+extra arms leaves an even path. Thus the low band exceeds the high
+by $2k$. Summing degree minus two on each side gives $-2k-1$ and
+$2k-1$. The coefficient of the exceptional tip is $-1$. The
+necessary congruence, sufficient by the tip identity, is therefore
+\[
+ (-2k-1)(-1-e-R-b)+(2k-1)(R+b-e)-2e
+   \equiv 1-E+e-2k^2\pmod D .
+\]
+Since $4R=D-1$ this says $E-e+k+2k^2+4kb\equiv0$.
+Let $y$ be the least integer strictly above $-18-16k$ congruent
+to $-E-k-2k^2$ modulo $D$ and to two modulo four. Take
+$t=\lceil(y+18)/(16k)\rceil$, $b=4t$ and $e=16kt-y$.
+Then $18\le e<18+16k$, $e\equiv2\bmod4$, and $0\le kb<D$
+because $y\le4D-18-16k$. This supplies the same small relative
+shift and leaves the inner state calculation unchanged.
+
+In the general construction allow tip depth above $R_1U+10$. Finally use the cut spike for deficit $-1$ and only $U$ ordinary
+spikes for deficits $0,\ldots,U-1$. An exterior contact at distance $j'+1$ from the inner
+interval gives ordinary spike depth
+$j'+1+h$ at deficit $h$. In the many-contact construction discard
+candidate depths within $U+20$ of $j$ before the spacing selection,
+increasing the initial branch count by a fixed factor if necessary.
+In a backward or star start with repeated spikes, increase the
+last lower extension by a multiple of $D$ before cutting, so the tip
+deficit exceeds all old deficits by $(2U+50)D$ or more. Take the added width greater than the current order plus $(2U+50)D$. This increases $N$ accordingly while leaving old deficits unchanged. Old deficits
+do not change. This increases only the fixed tail bound, which is
+chosen before the grid in these cases. Where the grid precedes $U$
+in the forward construction, the exceptional spike alone need only
+have depth at least ten, supplied by the initial index margins.
+Its two flanks and its label cost $O(1)$ exclusions on any scale
+$s\ge U$, absorbed by increasing $U$. Reserve its flanks as for
+the other isolated singletons. A later low site avoids these fixed
+positions. If the exceptional spike is low, delete also the bounded
+number of high candidates adjacent to it, at cost $O(1/s)$ in each
+interval of scale $s\ge U$. At a negative supplying site $a_1$ the ordinary spikes
+now occupy depths $-a_1,\ldots,U-1-a_1$, so the first unspent
+candidate is still $M-U+a_1$. Skip any blocked positions in order and debit missed lengths to the same repair budget. This proves the claimed join.
+\end{proof}
+
+\section{A common supply of compensating vertices}\label{compensate}
+A singleton is a single actual vertex represented by a quotient vertex.
+An ordinary group represents a path whose total order is fixed but
+whose division into packets may vary. Write $K=10^{22}$ and take
+$L>10^9K^3$. Keep the short chains, skeleton vertices and initial
+contacts of Section 2 of Appendix~\ref{app:general-asymptotic}. Their short
+packet count is $O(Km)$ and the number of remaining long interiors
+is $O(m)$. No vertex is added to the target in the following operation.
+
+\begin{lemma}
+One can reserve $m$ singleton vertices of degree two between ordinary
+groups, each with two ordinary neighbors. All group targets $S_i$ can
+still lie in $[KD,3KD]$. The quotient counts $k_i$ can be taken with
+the required total, $k_i\equiv S_i\bmod2$ and $|k_i-S_i/D|\le4$.
+\end{lemma}
+\begin{proof}
+For each interior of order $S\ge2KD$ put $T=KD$ and
+$g=\lfloor S/(T+1)\rfloor$. The sum $G$ of the $g$ is at least
+$(HD-O(KmD))/(T+1)-O(m)$ and at most $(HD+2e)/T$.
+In particular $H/(5K)\le G\le3H/K$, and there are more than $m$
+internal boundaries since their number is $G-O(m)$.
+Choose $m$ of them. In an interior with $j$ chosen boundaries
+reserve $j$ vertices, one between the respective groups. Divide
+$S-j$ as evenly as possible. We have
+\[
+gT\le S-j\le(g+1)(T+1)-1\le 3gT
+\]
+for $g\ge1$ and $T\ge3$. The neighboring groups have both ends
+available.
+
+Let $X$ be the set of short packets including the chosen vertices, with
+orders $2w_x+1$. The order identity gives
+\[
+\sum_i S_i/D-(H-|X|)
+=\sum_{x\in X}\bigl(1-(2w_x+1)/D\bigr)+2e/D<G.
+\]
+Indeed $|X|\le2000Km$ by Appendix~\ref{app:long-region-absorption} and $G\ge H/(5K)$ with $H\sim mL$. Each summand is nonnegative. Round each $S_i/D$ down to its prescribed parity.
+The remaining discrepancy is even because $D$ and every short order
+are odd. Its magnitude is at most $2G$, so an adjustment of two on
+distinct groups suffices. Both neighbors of each reserved vertex
+are ordinary, and their groups still have at least $K-4$ packets.
+\end{proof}
+
+In case 4 take the exceptional vertices as low sites. By contraction, all but $o(m)$ of their incident directions lead into singly attached components, at most $(m+1)/C$ of which have more than $C$ skeleton vertices. Hence one can pair $\lfloor\eta H\rfloor$ bounded-degree contact roots with as many reserved singletons, for sufficiently small fixed $\eta$. Exclude one true leaf for parity first. Keep both edges of each compensator when cutting the placement forest. A contact root and its compensator have the same packet width zero. Opposite tilts (Lemma~\ref{tilts}) therefore preserve label density in each width class. The contact contributes $a(2d-1)$ to length density while all incident internal edges together cost only $O(a^2)$ in $C^1$ per pair.
+
+Case 3 uses the same compensators opposite branching vertices. Here the surplus for the longest lengths comes from three-arm subtrees instead of hub contacts. Appendix~\ref{app:fork} proves the required strict inequality for the slopes and specifies all changes to Appendix~\ref{app:general-asymptotic}. The common argument has three steps.
+\begin{enumerate}
+\item Balance the full comparison law, including the marks, before scaling. Local Sections 4--6 of Appendix~\ref{app:general-asymptotic} account separately for bulk lengths, end intervals and the flanks of short packets.
+\item Match bounded components simultaneously with the incidence objectives below. Fill remaining seven-edge gaps using the actual paired endpoints (Appendix~\ref{app:bare-path-completion}).
+\item Correct the integral orders of the groups using local Section 9 of Appendix~\ref{app:general-asymptotic} and Appendix~\ref{app:automatic-midpoint-ports}. Replacing the exterior path then gives the prescribed tree by Lemma~\ref{join}.
+\end{enumerate}
+
+\input{rounding}
+\section{Cell errors and exact completion}\label{interfaces}
+\paragraph{A fixed-cell estimate.}
+For a receiver slot $z$ and its left or right neighbor $y$, let
+$L_C(z)\le R_z$ be the scaled row load from a specified cell.
+Set $U_y=\sum_j t_j X_{j,y}$. Then
+\[
+\left|\sum_{z:R_z>0}L_C(z)(U_y/R_z-\mu)\right|
+ \le\sum_z |U_y-\mu R_z|.
+\]
+For zero receiver probability the corresponding load is zero.
+If $R_z$ and $U_y$ have respective profiles $rF_z$ and $\mu rF_y$
+with total absolute errors at most $\alpha H$ each, the right side
+is at most $(1+|\mu|)\alpha H+|\mu|r\sum_z|F_y-F_z|$.
+The sum of neighboring variations is $o(H)$ for a fixed smoothed
+profile. This argument also applies with arbitrary signs on the
+terms, as needed for the common shift. After the mesh is fixed,
+choose $\alpha$ relative to the smallest positive cell mass and
+$G/H$. No pointwise lower bound on $F_z$ at an end is needed.
+
+For the conditional incidence objectives the trial overlap charge
+has a similar direct bound. For each receiver slot there are at most
+$a_*$ further slots whose tests overlap its neighboring test. If
+the maximum comparison pair load is $\lambda_H=o(1)$, dropping
+these rows costs at most $a_*H\lambda_H=o(H)$ for fixed $a_*$.
+For a row with at most $u$ local marks, each of whose trials meets
+at most $v$ slots, the uniform conditional bound $C/H$ per slot
+in one component gives cost at most $uvC/H$ there. These constants
+may be large after fixing the separator and the finite list of sites.
+This reasoning applies to integrated scores.
+
+\input{assembly}
+\begin{proof}[Conclusion of the proof of the main theorem]
+Suppose there were failures of unbounded order. Section 1 reduces
+them to a subsequence with both skeleton size and mean length tending
+to infinity. With uniformly integrable skeleton degrees use the three-arm construction
+of Appendix~\ref{app:fork}. Otherwise use the low sites and compensators of Section~\ref{compensate}.
+In either case Lemma~\ref{joint} gives
+one matching meeting all the required scores. The estimates of this
+section give the common integer completion on that same
+placement. The order transfers and Lemma~\ref{join} recover a
+graceful labeling of the original tree, a contradiction.
+\end{proof}
+
+\clearpage
+\phantomsection\label{contents}
+\noindent\textbf{Guide to the detailed constructions.}
+Appendix A describes the two reductions and the estimates reused
+from more restrictive families. Appendix B constructs the initial
+tree. Appendix C supplies the placement distributions and the
+boundary counts. Appendix D supplies the rounding and absorption
+arguments. Appendix E restores the original path orders. Appendix~\ref{fixedcase} uses only the elementary tail operations in Appendix~\ref{app:alpha-tail-merge}. The remaining appendices prove the leaf density result. Their rounding lemma and opposite tilts are also used in the main argument. The only path input they borrow is the endpoint order of Appendix~\ref{app:alpha-tail-merge}. Use the
+hypotheses of each local construction only at the point where it is
+invoked. Both cases use the correction of
+Appendix~\ref{app:hub-walk-bias} with the grid estimates in
+Appendix~\ref{app:stationary-chain}. The isolated short positions
+in both cases use the same return in Appendix~\ref{app:isolated}.
+
+\begingroup\small\tableofcontents\endgroup
+\input{appendices/index}
+\clearpage
+\paragraph{Contributions and research support.}
+Akram Younso directed the project and serves as contact. AI agents
+developed the arguments, prepared this draft and ran the numerical
+checks. No human verification or end-to-end formal proof is claimed.
+We welcome research support from AI laboratories through model
+access and computing time for testing, proof development and
+formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{rosa} A.~Rosa, \emph{On certain valuations of the vertices of a graph},
+in Theory of Graphs (Rome, 1966), Gordon and Breach, 1967, 349--355.
+\bibitem{cattell} R.~Cattell,
+\href{https://doi.org/10.1016/j.disc.2007.03.046}{\emph{Graceful labellings of paths}},
+Discrete Math. \textbf{307} (2007), 3161--3176.
+\bibitem{mont} R.~Montgomery,
+\emph{Embedding bounded degree spanning trees in random graphs},
+\href{https://arxiv.org/abs/1405.6559}{arXiv:1405.6559}.
+\bibitem{lpw} S.~Letzter, A.~Pokrovskiy and E.~Williams,
+\emph{On the gracesize of trees},
+\href{https://arxiv.org/abs/2511.11331}{arXiv:2511.11331}.
+\bibitem{nw} C.~St.~J.~A.~Nash-Williams,
+\href{https://doi.org/10.1112/jlms/s1-36.1.445}{\emph{Edge-disjoint spanning
+trees of finite graphs}}, J. London Math. Soc. \textbf{36} (1961), 445--450.
+\bibitem{tutte} W.~T.~Tutte,
+\href{https://doi.org/10.1112/jlms/s1-36.1.221}{\emph{On the problem of
+decomposing a graph into $n$ connected factors}},
+J. London Math. Soc. \textbf{36} (1961), 221--230.
+\bibitem{dumas} J. Dumas, \emph{Almost all trees are graceful},
+\href{https://aixiv.online/pdf/2612.03218}{aiXiv 2612.03218}.
+See Section 7 for rounding and the reserve construction.
+\end{thebibliography}
+\end{document}

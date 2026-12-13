@@ -1,0 +1,49 @@
+\section{Positive leaf density}\label{positive-density}
+\begin{theorem}\label{density}
+For each $\eta>0$, all sufficiently large $N$-edge trees with at least $\eta N$ leaves are graceful.
+\end{theorem}
+
+\subsection{The remaining case}
+Assume a sequence of failures with leaf fraction tending to $\lambda\ge\eta>0$.
+Here $N$ counts edges. Call a quantity \emph{small} if bounded by $N^{o(1)}$.
+In particular a product of a fixed number of small bounds is small. We will need this stronger control for the final losses, even though several intermediate costs may be $o(N)$.
+
+By Theorems~\ref{parenttheorem} and \ref{maxdeg}, there are $k=o(N)$ leaf parents and no individual pile has linear size. By Corollary~\ref{powercor} a small set carries all but $o(N)$ leaves. Retain its members with at least $\sqrt N$ leaves as large sites. The discarded mass is still $o(N)$. Even after removing any bounded number of sites, the maximum remaining pile has size $N^{1-o(1)}$.
+
+Use the largest pile $a$ at $u$ as the final reserve. Choose the largest other pile $b$ at $v$ excluding the opposite endpoint of the two-edge path if $u$ has only one nonleaf neighbor and that neighbor has degree two. Thus $b=N^{1-o(1)}$. Prepare one leaf for each odd and two for each even positive pile off these anchors. Apply the root and tag reduction of Section~\ref{ports}. Save the demands at the boundedly many special vertices separately. The other large sites have remaining mass at least $\eta N/2$. We compress long chains as in Section~\ref{shared}.
+
+The plan is to make the large sites very close to the two ends of the label interval. We spend $o(N)$ demands on correcting the core and its short branches. This need not fit at $u$. Instead we pay for these changes at distributed sites, covering a sparse set of residue classes in either of two ways according to prior occupancy. Only small losses will reach $u$.
+
+\subsection{Selecting and placing the large sites}\label{tiny}
+We detail the placement rule before choosing the congruence parameters. Let the compressed rooted tree have order $S=o(G)$ where $G=N^{1-o(1)}=o(N)$. Write $H=BK$ with $B$ fixed odd, $K$ odd and small. Assume a fixed odd $L\mid H$ and a symmetric set $\mathcal D$ modulo $L$ with the following property. Any list of at most twenty affine forms of slopes
+$\pm 2^i$, $-3\le i\le3$, can simultaneously be put in $\mathcal D$ by choosing their common argument.
+
+We claim a signed labeling with zero root and distinct positive magnitudes of nonroot labels equal to the edge differences. The tag is positive and small. All large sites are small. Small labels are divisible by $4K$. All other labels are even, in $\mathcal D$ modulo $L$, of magnitude between $10^{-6}G$ and $G$. On sites of total demand at least $cN$ for $c=c(\eta)>0$ we can prescribe signed sums of independent positive parameters in fixed-size batches, with different nonempty subsets of parameters at different sites of a batch. We may prescribe compatible residues divisible by $4K$ modulo $4H$. The batches use disjoint parameters.
+
+\paragraph{Selection.}
+Use the signed operations of Section~\ref{ports}. A root child starts a group. At nonzero input $p$ use siblings $y,p-y$ or a path $y,p-y,p-2y$. Take the path first for an odd number of children if three edges are available downwards. Otherwise a leftover child at height at most two takes $p/2$. Include the resulting chains of forced halves with their seeds, giving at most nine positions per operation. A new operation from a forced half can only be a terminal pair. Each group has as predecessor the group owning its input.
+
+Discard the tag group for selection. Keep the heaviest site per group, then the heaviest class by depth modulo four, operation type, seed index and number of halves. At each predecessor keep a single input maximizing the total retained weight, losing a factor at most nine. Path prescriptions of the third seed require one further factor three below. All losses are bounded independently of the moduli.
+
+\paragraph{Separating small groups.}
+Mark the groups containing large sites or the tag, and the predecessors of prescribed groups. Add a virtual root and close under lowest common ancestors. This at most doubles the number of marks by counting branch points. Fill the intervening groups in every gap of at most five edges between successive marks. All these groups will be entirely small. In each longer gap prescribe just the seed of the last intervening group feeding the next mark, together with its actual halves, to be small. Call this group an entrance. The seed can be chosen independently since the operation can be solved for its parameter. Its predecessor and that predecessor's input are ordinary. No predecessor has two entrance children, by ancestor closure. No ordinary seed of an entrance leads to a further entrance. These observations also hold in the first gap from the virtual root. All remaining positions are ordinary.
+
+\paragraph{Divisibility.}
+Set $J=2^{12}K$. Choose independent positive batch parameters on $16J\mathbb Z$ with the prescribed residues, possible since $B$ is odd. For a prescribed site $j$ halvings down, prescribe the seed at $2^j$ times its value. Only a prescribed third path seed $r$ needs an extra bit at its input, to form $(p\pm r)/2$ on the $J$ grid.
+Color such candidates with three colors from the bottom up. At each input at most one color requests $2J$ divisibility there. Align these requests by permuting colors independently in the outgoing operations. In a free path let the first two seed forests request different colors. Either first seed can be given the extra bit by choosing the parity of $y/J$. The third seed passes its request to the input. At a candidate use the third forest's requesting color for the candidate, and the other colors on the first two forests. If the candidate is kept, the first two seeds need no extra bit and the third is already divisible. Otherwise the operation is free. Pairs pass no request and roots and entrances supply the bit freely. Retain a heaviest color. Forced halves cannot lead to a path operation and cost at most two bits. A pair there is terminal. Thus all small labels are multiples of $4K$.
+
+\paragraph{Avoiding identities.}
+View the free parameters, entrance seeds and batch parameters as indeterminates. The pure prescribed chains are distinct up to sign by nonproportionality and their different powers of two. Each remaining form has a most recent free variable. Comparisons requiring care occur within a free group and its prescribed successors. In the group the seed forms in $y,p$ are nonproportional, with $p$ independent of $y$ and nonzero for nonroot operations. The successors all use the same input $z$. Their possible companions before halving are
+\[
+ z-r,\quad z-2r,\quad 2r-z,\quad (z+r)/2,\quad (z-r)/2.
+\]
+At a given successor the actual pair is nonproportional in $z,r$. Across successors the prescribed forms are nonproportional. Against a predecessor output, cancellation of the fresh coefficient leaves a nonzero coefficient on $r$ and possibly a term in the earlier input. That input, if present, has an independent free variable by depth separation or is an entrance seed. Hence no comparison is an identity. Root prescriptions have no companion.
+
+With $m$ one plus the number of small positions use more than $10m^2$ choices per parameter, on progressions of step at most $32JB$. Choose batch parameters first, then free parameters in tree order conditional on the required parity. Reveal through the last nonzero coefficient of each forbidden equality. At most one choice gives equality. A union bound handles zero and both signs. The tag and entrance variables can be positive. The coefficients on the input have absolute value at most one, so even summing along a chain costs $O((m+1)^4 JB)$ for fixed batch size.
+
+\paragraph{Ordinary positions.}
+Take $|y-p/2|<G/10$ with seed magnitudes at least $G/1000$, or $G/5<y<G/4$ at a root. Removing the forbidden intervals leaves an interval of length $\Omega(G)$. Take $y$ divisible by $256$. An entrance solved at the third seed costs one bit and is never followed by another entrance along an ordinary continuation. Halves cost at most two further bits. This gives even labels in the claimed range, since an entrance companion has magnitude between half its input magnitude minus twice a small bound and its input magnitude plus twice a small bound.
+
+Process a free operation and any entrance successor together. The at most eighteen ordinary forms have the indicated slopes, since an input from a forced half supports only terminal pairs. Comparison of a companion with an earlier output after slope cancellation leaves a nonzero multiple of the small entrance value, possibly plus a nonzero bounded dyadic multiple of an ordinary input of order $G$. Hence there is no identity. The odd modulus condition gives $\Omega(G)$ trials even after divisibility constraints.
+
+In addition, for each ordinary magnitude $d$ reserve $d\pm A,d\pm A'$ using one triple of sites at signed positions $-A,-A',-A-A'$, for positive multiples $A,A'$ of $4H$. Give the triples linear total minimum demand, as below. Use each at most half its minimum. At each step compare the shifted forms with all plain forms and earlier shifts. Equal or opposite slopes exclude only boundedly many donors by distinct magnitudes. Within one shifted list the four offsets are distinct. There are unboundedly many available donors since each has weight $o(N)$ and only $o(N)$ reservations are needed. All other collisions exclude at most one parameter each, and $O(S)$ exclusions fit. This proves the placement rule.

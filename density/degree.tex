@@ -1,0 +1,54 @@
+\section{Excluding a linear degree}\label{degree}
+\begin{theorem}\label{maxdeg}
+On any growing sequence of failures the maximum degree is $o(N)$.
+\end{theorem}
+By Theorem~\ref{parenttheorem} we have $k=o(N)$. Nonleaf neighbors of a vertex lead to distinct leaf parents, so it suffices to exclude a largest pile $a\ge\alpha N$, $\alpha>0$. Pass to subsequences throughout.
+\subsection{Ordered packing}
+Suppose occupied positive ranks already agree with lengths. Let $P\le N$ be a multiple of $L$, and let $\mathcal F$ be symmetric modulo $L$ of fraction $f>0$, with at most $S$ occupied ranks in it. All demands away from zero are even at positive multiples of $L$, either low $p\le B$ or high $h$ with $|P-h|\le B$, $B\ge L$. Suppose there is a high pair, with at most $J$ low pairs per high pair on average, $J\ge1$ integral. For total off-zero demand $D'$ and $K=J+1$ it suffices that
+\[
+ fP-D'\ge 10000 K^5(B+S+L).
+\]
+
+Distribute low pairs evenly among high pairs, so \emph{at most two} group sizes occur. For a group with low labels $p_1,\ldots,p_j$ put $s_i=\sum_{\nu\le i}p_\nu$, $s_0=0$, $x_i=x+s_i$. At $p_i$ use $x_i,h-x_{i-1}$, supplying $x_{i-1},h-x_i$. At $h$ use $x,h-x_j$, supplying $h-x,x_j$. Thus the slots in lower coordinates and upper coordinates reflected in $P$ are $x_i$ and $x_i+d$, $d=P-h$. Keep both in $(0,P/2)$ and in $\mathcal F$.
+
+For each size sort shifts $d$ increasingly and independently sort the allocated low pairs increasingly into consecutive rows of length $j$. For $j>0$ let $p$ be the first remaining low entry. Take the next $fp$ rows or the remainder if shorter. Assign in order the eligible bases in $[T,T+p)$, exactly $fp$ since $L\mid p$. Let $q$ be the largest low entry taken and $d_-,d_+$ the extreme shifts. Each layer $i$ increases strictly and lies in $[T+ip,T+p+iq)$, with endpoints translated by $d_-,d_+$ on the other side. Reserve
+\[
+ (j+1)p+E,\qquad E=j(q-p)+d_+-d_-
+\]
+indices and advance $T$ by this amount. Ordered shifts prevent overlap between strips. Allow margins $B$ at both ends per size. For $j=0$ use consecutive eligible bases, needing at most the group count divided by $f$ plus $L$.
+
+At any layer boundary the possible repeated indices lie in a window of width $E$ on each side, with multiplicity at most $K$. Delete every group involved, at most $2K^2 E$ per strip. The sums of $q-p$ and $d_+-d_-$ telescope to at most $B,2B$ per size. Thus at most $4K^2(J+2)B\le6K^3B$ groups are deleted over the two sizes. Delete at most $S$ further groups meeting occupied slots. Space on each side is at most $D'/(2f)+10K^2(B+L)$ including one short strip per size. The slack leaves more than $1000K^5(B+S+L)$ eligible bases in a final interval after trimming $KB$ at each end, allowing $L$ for rounding. During cleanup at most $S+2K(6K^3B+S)$ slots there are blocked, each forbidding at most $2K$ trials. This proves the assertion by greedy placement and completion at zero.
+
+\subsection{One fixed reserve of residues}
+Write $D$ for all leaves outside this largest pile. We treat separately $D=o(N)$ and $D=\Omega(N)$. Pass to limits of the two largest counts divided by $N$. Choose a constant $\delta>0$ with $1000\delta<\alpha$, and $W=\delta N$, also requiring $1000\delta$ below the second limit if positive. Let $L=2^m-1$ for a sufficiently large \emph{fixed} $m$. Modulo $L$ reserve a set $R$ closed under doubling and negation, avoiding zero, of fraction below $\delta$, that allows the five interior ranks of every six-edge connection of Section~\ref{shared}. Indeed use $T=L-5$ and sampling rate $\delta/(8m)$ there. The failure probability tends to zero as $m$ grows, and closure multiplies size by at most $2m$.
+
+Reserve a second symmetric set $\mathcal F$ containing zero and closed under doubling, of fraction
+\[
+ 1-h/N-101\delta\le f\le 1-h/N-100\delta .
+\]
+This is possible by adding orbits of size at most $2m$. Overlap with $R$ is allowed. Take even $w\to\infty$ sufficiently slowly that $kw=o(N)$ and $wH=o(N)$ for $H=2^{mw}-1$. Choose $M$ the largest odd multiple of $H$ with $wM\le N-24W$. Hence $M=o(W)$ and $wM=N-24W+o(W)$.
+
+Use signed sections of length $2w+19$ as in Section~\ref{shared} when $D=\Omega(N)$. For $D=o(N)$ use sections of length $2w+207$ replaced by 200 edges each, allowing shared endpoints. In both cases mark all leaf parents and leave the $O(k)$ preparation edges and special ports untouched. The total capacity $r_0$ satisfies $2wr_0=h+O(kw+N/w+1)$ by counting lost margins and remainders on $O(k)$ chains. Outside both reserves take entire doubling and sign orbits modulo $H$, lifted in full to $M$, one representative per opposite pair. Their supply suffices since
+$(h/N+99\delta)wM>h+\delta N$ eventually. Stop just before exceeding capacity. Indeed $L\mid H\mid M$ and doubling modulo $H$ has period dividing $mw$. Each orbit uses at most $mwM/H$ representatives, hence
+\[
+ w(r_0-r)\le mw^2M/H=o(N),\qquad
+ s=O(1+kw+N/w+w(r_0-r))=o(N)
+\]
+for the chosen count $r$ and compressed order $s$. All indexed ranks, including the two caps, avoid both reserves. A connection with gap $\Omega(W)$ has $\Omega(W/L)$ choices in its allowed residue class against $O(r)$ earlier interiors, since its five forms are nonconstant and pairwise distinct as functions. Thus the connections can be chosen last.
+
+\paragraph{Few leaves elsewhere.}
+Suppose $D=o(N)$. If $h=o(N)$, include the $D$ leaves in the core and use Theorem~\ref{anchor} directly. Otherwise assume $h=\Omega(N)$, root at the largest site and prepare all other sites. We have $r=\Theta(N/w)\gg k$. Use Section~\ref{anchorsec} on the compressed tree, scaling all ranks by $L$. In actual units let $F$ be $W/2^{20}$ rounded down to a multiple of $2^{90}L$ and $A$ the greatest such multiple through $N$. The choice counts only improve since $F/(sL)\to\infty$ and $A>4096F$.
+
+Every 200-edge replacement contains a whole selected 28-edge path. The opening, terminal suffix and two partial paths account for at most $2+83+54$ edges. In marking the paths, exclude selections with a pending leaf parent on their new vertices or in the attached terminal forests. These sets are disjoint so at most $k$ selections are excluded, leaving enough among the lightest half. All pending parents then have rank $t\ge F/3^{84}$, since only the detached marked suffixes and their forests use smaller scales.
+Require a connection at steps 11--16 on the selected path in each replacement. On an unmarked path choose a fresh $60F<c<61F$ on the scaled grid before closing, use the same first sixteen steps as on a marked path and finish with four ordinary triples. The closing gap bound gives input $U\ge A-1141F>N-W$ and output $0<c\le61F$. Replace these six edges by a connection from $U$ to the first cap, the indexed path and a connection from the last cap to $c$. Both gaps exceed $W/2$. This adds exactly $2w+7$ edges, restoring the five removed interior positions' inventory by the new interiors and restoring length $c$ at the exit. For each pending pair at $t$ choose $x,t-x$ with $0<x<t/2$ in $\mathcal F$. There are at least $ft/2-O(L)=\Omega(N)$ choices against $O(s+r+D)=o(N)$ occupied slots in this reserve. Fill at zero.
+
+\paragraph{Linear demand elsewhere.}
+Choose $P$ the greatest multiple of $4L$ through $N-20W$. The signed connections have gaps exceeding $W/2$ by the cap bands. If a second pile is linear, take these two sites in Section~\ref{ports}, interchanging them if required. Both remaining piles are still linear after all $O(s+r+1)$ corrections, using Lemma~\ref{signed} scaled by $4L$. Otherwise exclude as second site the far end of $u,w',v$ if $w'$ is the only nonleaf neighbor of the largest site $u$ and has degree two. Choose the largest other eligible site, of count $b'\to\infty$ since $k=o(N)$. Now the arm case never requires interchanging sites, since another nonleaf neighbor gives the required arm after preparation. The excluded site's demand is retained.
+
+Apply Lemma~\ref{pay} with $b=b'$ in this latter case. Excluding root, tag and exceptional site from eligibility still leaves linear mass since every other pile is sublinear. The section triples are additional bounded batches allowed there: magnitudes $e,|(p\pm e)/2|$ and $q,|(-q\pm c)/2|$ have no simultaneous identities since $p,c\ne0$, lie above the early offsets and below $7W$, and admit $\Omega(W/L)$ trials. Restore the ports using the spill operation for $P+d$ and the vacant-rank operation when the rank and length in a class differ. An odd residual count at a paying site or $P$ uses its midpoint. These are distinct multiples of $L$ near $P/2$ outside the occupied ordinary classes. All remaining demands off zero are even.
+
+In both cases let $a_0$ be the original count at the site now at zero. The remaining high demand is linear, at $P$ or at negative paying sites. The parent offsets from zero or $P$ are $o(N)$, and only $O(s+r)=o(N)$ slots of $\mathcal F$ are occupied (only section interiors can be numerous and the indexed ranks avoid this reserve). For the residual demand $D'$ off zero we have
+\[
+ fP-D'\ge a_0-121W-O(L+1).
+\]
+By the initial choice of $\delta$, ordered packing applies with bounded $J$ and $B=o(N)$, since the left side is linear. Fill all unused ranks at zero. This proves Theorem~\ref{maxdeg}.\hfill$\square$

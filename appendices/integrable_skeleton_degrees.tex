@@ -1,0 +1,27 @@
+\subsection{A common shift at the contacts}\label{app:integrable-skeleton-degrees}
+\subsubsection*{$3.$ Shifting every contact}
+Fix $k\ge10^9$ and take $b,e$ from Section~\ref{app:cut-tip-splice}.
+In particular $kb<D$ and $b/W\le10^{-7}$.
+In \hyperref[app:automatic-midpoint-ports]{automatic attachments \S{}\S{}1--3}~(\ref{app:automatic-midpoint-ports}) add $b$ to \textbf{every} endpoint coordinate $p,\allowbreak p{}^{\prime},\allowbreak $ including those for singleton packets. Keep the signs from the unshifted calculation. At depth $j$ the state becomes the old $s{_{j}}$ plus $2b$ if $j$ is odd, with no change at even $j.$ It remains $2$ modulo four and all states are between $14$ and $e+12+2b.$ Use $M{_{0}}=4(e+12+2b)+8$ for the lower flow bound. For sufficiently large $W,\allowbreak $
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $(\mathrm{floor}(W/100)-8M{_{0}})$ $>$ $.009$ $W.$\par\smallskip}
+The cut capacity is checked in Section~\ref{interfaces}.
+
+For a short position of width $w,\allowbreak $ with new incoming and outgoing states $s,\allowbreak t,\allowbreak $ keep $l=(W-w+t-s)/2$ and $r=W-w-l.$ The congruence $W-5w-4+s+t\equiv 0$ modulo eight holds since the change in $s+t$ is $2b.$ In the two return paths of \hyperref[app:automatic-midpoint-ports]{automatic attachments \S{}4}~(\ref{app:automatic-midpoint-ports}) the bound on states still holds. The interval $[l,\allowbreak l+w]$ shifts bodily by $(-1){^{j}}$ $b.$ The two prescribed ends undergo exactly this translation, including at a singleton. For positive width the offset from its own midpoint is unchanged. The ordinary endpoint indices also shift by $(-1){^{j}}$ $b.$ Their required sum changes by exactly the change in $t-s.$ The four-block inequalities in \S{}6 there still hold, since the endpoints before subtracting the low start are within $.001$ of the relative midpoint for all sufficiently large $W,\allowbreak $ and the same $.031$ bound holds on both start widths. The donated and terminal starts work with the same congruences and the new lower bound $M{_{0}}.$ All internal links have the same shift at both ends. The exterior cut tip uses the extra displacement in the splice.
+
+The two changes at a short position are opposite, of
+magnitude $2b$. Thus total demand is unchanged. For the primary
+receiver use their signed difference. At special positions charge
+$W+4+2b$ per incidence.
+
+At the high endpoint $x$ take $2k$ single edges in other directions.
+Continue from $x$ along the approach path and into the long edge to
+total order $2(ND+E-e)$ for sufficiently large fixed $N$.
+Prescribe all contacts including $x$ and the arm ends as in
+Appendix~\ref{app:bounded-degree-arbitrary-chains}, local Section 2,
+replacing $R$ by $R+b$. Split the approach into singly marked paths.
+Appendix~\ref{app:prescribed-deficits} applies with margin $(R_1U+30)D$,
+since the approach is $o(D)$ and the number of pieces is bounded.
+All internal degree-two coefficients vanish, so the low tip receives
+its extra $2e$ automatically by Section~\ref{app:cut-tip-splice}.
+The exceptional spike is the singleton just beyond the cut tip, paying $HD+2e$ where $H=Q-2N.$ Use \hyperref[app:cut-tip-splice]{the corrected separation and scale estimates}~(\ref{app:cut-tip-splice}) throughout. The $U$ ordinary spikes may all use unused edges at $x.$ At the opposite end their numerical depths are consecutive, still beyond $N+R{_{1}}U$ by the margin at $x.$ In folded order these are separated by two. Preassign each distinct flanking label once, on a fresh free receiver, allowing both increments to that receiver when between two spikes. The proofs of the load and edit estimates only charge $O(U)$ forbidden labels on the scales reached by the spikes. The two-incidence bound per receiver remains valid. The whole fixed initial assignment is connected. In the integrable case its fixed-radius neighborhoods cost $o(Q)$. In the concentrated case use the low-site treatment of Appendix~\ref{app:general-asymptotic}, local Section 2.

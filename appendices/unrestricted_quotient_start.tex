@@ -1,0 +1,51 @@
+\subsection{A starting tree with no degree or length-distribution condition}\label{app:unrestricted-quotient-start}
+\subsubsection*{$1.$ Starting data}
+Consider \textbf{any} sequence of skeletons with $m\to \infty $ edges and no degree-two vertices, with arbitrary positive chain lengths of mean $A\to \infty .$ Fix the integers $U,\allowbreak R{_{1}}\ge 1$ and the group parameter $K.$ After subselection there are fixed constants $L{_{0}},\allowbreak d$ such that for any fixed $L\ge L{_{0}}$ the following holds eventually. Take $W$ rounded down from $A/(2L)$ to a multiple of $8\cdot d!,\allowbreak $ $D=2W+1,\allowbreak $ $R=W/2,\allowbreak $ $Q$ nearest $n/D$ of the parity of the target order $n=mA+1,\allowbreak $ and $n=DQ+2E.$
+We can make the initial assignment of \hyperref[app:bounded-degree-arbitrary-chains]{bounded degree \S{}\S{}2--3}~(\ref{app:bounded-degree-arbitrary-chains}), allowing the shift of \hyperref[app:integrable-skeleton-degrees]{integrable degrees \S{}3}~(\ref{app:integrable-skeleton-degrees}). In detail there is a bounded $N,\allowbreak $ $e\ge 18$ bounded with $e\equiv 2$ modulo four, $b\ge 0$ divisible by four with $b\le 10{^{-7}}W,\allowbreak $ and a connected actual tree with a folded alpha order occupying $l$ low and l' high positions, where
+
+{\par\smallskip\noindent\leftskip=1em plus 1fil\rightskip=1em plus 1fil\parfillskip=0pt\small $l+l{}^{\prime}=2(ND+E-e),\allowbreak $ $|l-l{}^{\prime}|=O(1).$\par\smallskip}
+Use the ordinary label $Dg+l-ND+e+R+b$ on the extreme quotient
+path $0,Q-1,\ldots,N-1,Q-N$, allowing several attachments at one
+contact. Section~\ref{app:cut-tip-splice} gives the tip correction,
+the exterior lengths and the $U+1$ spike depths. A bounded number
+of skeleton vertices suffices even with unbounded contact degrees.
+Reserve ordinary flanks separately, sharing where required.
+
+\subsubsection*{$2.$ Selection before fixing the scale}
+All selections below precede fixing $L$ and include the larger tip margins in Appendix~\ref{app:general-asymptotic}. First use the nearby diverging-degree vertex if one exists, as in
+Appendix~\ref{app:general-asymptotic}, local Section 1. The preceding
+shift construction only needs a fixed multiple of $D$ in an edge of
+length $\Omega(A)$, including $3KD$ for continuation.
+
+Otherwise set $r=\lceil1000(R_1+10)(U+1)\rceil$, $t=2r+4$.
+Within skeleton distance $t+2$ of any edge of length at least $A$
+degrees are uniformly bounded by some $d$, by subselection if necessary.
+Choose $E_0$ of length at least $A$ followed by $2r+2$ edges of
+length $O(A)$ on a path. Indeed, if the maximum is $O(A)$, extend
+a maximum edge toward a vertex outside its bounded neighborhood.
+If the maximum divided by $A$ diverges, fix $Z>4(1+d)^{t+2}$.
+At most $m/Z$ edges exceed $ZA$. The radius-$t$ balls of their endpoints
+cover fewer than $m$ vertices. Follow a path from such an edge to an
+uncovered vertex and restart at the last such edge.
+
+Pass to limits of the selected lengths divided by $A$, allowing infinity.
+If the first limit is infinite, use $E_0$ as backward tail on a core
+of the next $r+1$ edges, whose total length is $O(A)$.
+Otherwise, if some $E_j$ with $j>r$ has positive limit, use
+$E_0,\ldots,E_j$ forward. In the remaining case use the last edge
+of positive limit as backward tail on the next $r+1$ edges of total
+length $o(A)$. In both backward cases the required length, a fixed
+multiple of core order plus $D$, fits with $3KD$ to spare.
+Indeed fix $L$ only now. Since $D\sim A/L$, every positive limit
+supplies any previously required fixed multiple of $D$, and every
+zero limit gives $o(D)$. In the forward case impose also the
+$100t'$ half-gap condition for every positive limit, where $t'$
+is the entry bounded by $(2N_0+2)D$ in
+Appendix~\ref{app:bounded-degree-arbitrary-chains}. This proves all
+the selection assertions.
+\subsubsection*{$3.$ Shift accounting}
+At a receiver of given folded parity, the two neighboring
+increments change with opposite signs, as proved in
+Appendix~\ref{app:integrable-skeleton-degrees}, local Section 3.
+We impose the two directional scores separately in
+Appendix~\ref{app:general-asymptotic}, local Sections 7 and 9.

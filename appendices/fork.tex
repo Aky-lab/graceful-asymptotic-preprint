@@ -1,0 +1,351 @@
+\clearpage
+\subsection{A boundary supply without high degrees}\label{app:fork}
+We prove case 3 of Section 1. We use the notation and construction
+of Appendix~\ref{app:general-asymptotic}, here called A.1.
+There are no low sites and no bundled requests. Two ingredients
+must replace the contacts at these sites: a positive bias towards
+long lengths in the regular forest, and a supply for the entire
+$e$ share of the boundary. We give both, including the estimates
+needed to retain the order of the constants in A.1.
+
+\subsubsection*{1. Selection before the placement forest}
+Uniform integrability implies that any $o(m)$ skeleton vertices
+have total degree $o(m)$, by splitting at a fixed degree cutoff.
+Induction gives the same conclusion for each fixed-radius
+neighborhood. Consequently for any fixed radius we may restrict
+to balls with all degrees bounded by a fixed constant, losing as
+small a fraction of centers as desired. Otherwise take a diagonal
+subsequence with cutoff tending to infinity and apply the preceding
+observation to the vertices above it.
+
+Use the unrestricted start of Appendix~\ref{app:unrestricted-quotient-start},
+with the absolute starting requirements in part 5 below. Its
+bounded skeleton set, including spike vertices, has $o(m)$ incidences
+even after any fixed enlargement. Keep the singleton conventions
+of A.1, local Section 2, with no $H_0$ sites. Add every singleton neighbor of the fixed start to the
+middle separator before final closure. Omit only the remaining
+degree-two neighbors from the matching. Omitting an unbounded
+degree vertex with many already matched neighbors would not
+justify the final greedy step. The extra separator incidence is
+$o(m)$ by the neighborhood bound. Initially any such neighbor
+has just one fixed neighbor since the start is connected. Insert
+the separator vertices one at a time, closing after each insertion
+as in Appendix~\ref{app:concentrated-leaves}, local Section 2.
+In particular no new vertex has more than two earlier neighbors.
+The parity leaf is chosen away from this neighborhood.
+New fixed vertices use the middle interval, so their lengths to
+the start are below the upper end of $J$. A chain continuing the
+exceptional tip still has the prescribed ordinary continuation.
+The only fixed exclusions near the ends on the early scales are
+the spikes and their flanks.
+
+There are $\Omega(m)$ disjoint copies of a tree $T$ with arms
+$32,32,1$ in the actual tree, with bounded degrees throughout their
+two-neighborhoods. Indeed strip the skeleton of leaves 32 times.
+The remainder has linear order: otherwise its radius-32 neighborhood
+has order $o(m)$, although it covers the tree. If stripping empties
+the tree, a ball of radius 33 suffices, equally impossible.
+Each survivor has two directions of length at least 32 in the
+original skeleton, by tracing the successive pruning rounds, and
+has a third edge since it was not a leaf. Take the first 32
+\emph{actual} edges of each of those two directions and one actual
+edge of a third. Restrict to bounded degree balls of radius 72,
+avoid the start and a reserved parity leaf, and thin greedily to mutual
+skeleton distance greater than 70 between centers. All these losses
+leave linear supply. Make every vertex of the selected trees and
+its immediate neighbors a singleton. This removes bounded prefixes
+at skeleton vertices before splitting the remaining interiors.
+Only this bounded additional cost per skeleton edge is incurred.
+The estimates in A.1 for $X,G$ and the intergroup singletons still
+hold: even the crude bound of $2KD/(W/32)$ positive pairs per
+short interior leaves room for these prefixes in $2000Km$.
+Take a sufficiently sparse fixed subfamily so that linearly many
+other bounded-degree branches remain available.
+
+One boundary placement will use 128 such trees and a separate
+path on one million ordinary packets, all with the same numerical scale.
+Reserve $\lceil 2T_l\rceil$ bundles of this form, using one segment
+per group away from the protected interval, with unassigned buffers
+on both ends, in place of the three-vertex reservations of A.1.
+Use disjoint groups also for the other special and free reservations.
+This fits since $Z=2^l\xi$ can be arbitrarily small. The supply
+of trees was chosen before these reservations, and the grouping
+did not depend on which trees would be used. Omit all reserved
+trees and their immediate neighbors from the placement forest.
+Their total incidence is $O(T_l)$ with constant fixed before
+$\beta$. As in A.1 cut the skeleton at high degrees and then by
+deepest subtrees: detaching a deepest remaining subtree of order
+at least $R$ behind its root charges $R$ vertices per cut and
+leaves pieces of order at most $1+R$ times the degree bound.
+Take both thresholds sufficiently large. After closure discard
+from the supply any bundle whose tree or buffer meets a fixed
+separator vertex or whose tree touches a fixed vertex. These
+cost $O(\epsilon H)+o(H)$ bundles by the separator degree bound,
+with $\epsilon$ chosen after $Z$. Keep the omissions. Fewer than
+$T_l$ bundles will be used, since each uses distinct deficits below
+$T_l$. The ordinary segments remain deep inside groups, away from
+any path cuts. There are no edges between different placed pieces.
+An unused tree or segment is filled greedily with its buffers.
+
+\subsubsection*{2. Balancing the regular lengths}
+There are linearly many branches by the preceding pruning argument.
+Choose a positive fraction of a single bounded skeleton degree
+$d\ge3$ away from the reservations. Take $\eta H$ such singletons
+and as many degree-two singletons between groups, rounding down.
+They can be chosen separated by at least three, with every incident
+edge retained and ordinary complementation on these edges.
+Indeed first restrict the branch neighborhoods to bounded degrees,
+then thin, and take $\eta$ sufficiently small. The intergroup
+singletons are separated by long ordinary groups. The omissions
+and separator incidence can be made smaller than the spare supply.
+Select the actual sets after these cuts, keeping their counts
+fixed. Both types have short width zero.
+
+Write $h(t)=2t-1$ and let $G_b$ invert $t\mapsto t+b(t^2-t)$.
+Instead of the contact tilt of A.1, at a uniform latent label $x$
+keep its side of $1/2$ and replace $|2x-1|$ by $G_b(|2x-1|)$.
+Use $b=a$ at the branches and $b=-a$ at the compensators.
+The resulting densities $1+b h(|2x-1|)$ cancel exactly in the
+singleton bin. Against the unchanged opposite endpoint $1-x$
+the distance is $(t+G_b(t))/2$ with $t$ uniform. At distance $s$
+write $z=G_b(t)$, so $s=z+b(z^2-z)/2$. The density is
+\[
+ R_b(s)=\frac{1+b h(z)}{1+b h(z)/2}
+        =1+\tfrac12 b h(s)+O_{C^1}(b^2).
+\]
+The remainder is uniform through both endpoints by the implicit
+formula with derivative bounded away from zero. Thus in A.1,
+local Section 4, replace $\eta a$ by $(d-2)\eta a/2$ and $E$ by
+$\eta[d(R_a-1)+2(R_{-a}-1)]-(d-2)\eta a h/2$.
+This has integral zero and $C^1$ norm $O_d(\eta a^2)$.
+Choose $a$ small and then the designation probability small as
+there. The same positive-floor transition follows from
+Appendix~\ref{app:hub-walk-bias}. The total label cancellation
+survives common affine scaling, independent noise and discretization.
+For the length estimates both signs of the difference are equally
+likely given its magnitude, so the even-extension noise calculation
+applies also at zero. Point bounds conditional on the latent
+variables still follow from independent noises. This supplies
+(2)--(5) of A.1 for the regular rows, with all contacts to the
+middle separator treated as extra tests of arbitrarily small load.
+
+\subsubsection*{3. A strict surplus from varying the depth slopes}
+Give the center of $T$ slope 1, the short tip slope $5/2$ and the
+vertex at distance $i$ along either long arm slope
+$(1-3i/128)^{-2}$. All path vertices of the separate ordinary
+segment have slope 1. For the entire bundle write
+\[
+ A_*=\sum_{vw}\frac1{a_v+a_w},\qquad B_*=\frac12\sum_v\frac1{a_v}.
+\]
+Here and below $vw$ ranges over the internal edges of the pieces.
+To see the gain put $z_v=a_v^{-1/2}$. Then
+\[
+ 4(A_*-B_*)=\sum_v(\deg v-2)z_v^2-
+ \sum_{vw}\frac{(z_v^2-z_w^2)^2}{z_v^2+z_w^2}.
+\]
+For one tree the first term is $1-2/5-2/16$. The loss on the
+short edge is $9/35$ and the other losses total at most
+$128(3/128)^2$, by $(z_v+z_w)^2\le2(z_v^2+z_w^2)$.
+The separate path costs just $1/2$ in $A_*-B_*$. Hence the
+whole bundle has $A_*-B_*>4$, $499999<A_*<505000$.
+In particular $B_*/A_*<1-7\cdot10^{-6}$.
+The short contribution to $B_*/A_*$ is below $.009$.
+
+\subsubsection*{4. From slopes to integer rows}
+Take $U$ even. Use a continuous base $0\le t\le T_l/64$.
+Give each piece a fair bipartition orientation to the two ends of
+$[0,M]$. Use independent $V_v$ uniform on $[0,\alpha]$ for a fixed
+absolute $\alpha>0$ sufficiently small. Take the integer depth
+\[
+ d_v=\lfloor U/2+a_v t+(t+U)V_v\rfloor .
+\]
+An edge has deficit $d_v+d_w$. Put
+$A'=\sum_{vw}\mathbb E[1/(a_v+a_w+V_v+V_w)]$
+and give bases mass $e(t+U)\,dt/A'$, with the profile $e$ of
+Appendix~\ref{app:boundary-segments}. No deterministic component
+slot is needed: reserve the actual copies first and assign any
+selected rows to distinct copies afterwards. The depth and deficit
+supports are below $T_l$ for large $H$ and no deficit is below $U$.
+
+At depth $s$ on either side the label load is at most
+\[
+ (1-6\cdot10^{-6})e(s)+O(1/l),
+ \qquad\text{of which at most } .009e(s)+O(1/l)
+ \text{ is short}.
+\]
+Indeed condition on the slopes including their noises and change
+variable to the unrounded depth. A unit cell has preimage length
+at most $1/(a_v+V_v)$. The arguments $s$ and $t+U$ are comparable
+within absolute factors, so the profiles differ by $O(1/l)$.
+Use part 3 and continuity at $\alpha=0$.
+
+More precisely we can take $\alpha\le10^{-9}$, since
+$A'\ge A_* /(1+10^{-9})$. The exact finite sums and these margins
+are checked in \texttt{Fork.lean}.
+
+For deficits the corresponding continuous calculation gives
+$e(h)+O(1/l)$ by the definition of $A'$. The lower bound can fail
+on $[U,U+2\alpha U+2]$ and at the upper cutoff. At that cutoff
+or beyond, $e(h)=O(1/l)$ whenever a slope misses the upper end,
+since all sums of slopes are at least two. To pass to the two
+floors, condition on $t$ and one endpoint noise. Rounding the first
+endpoint down translates the unit interval for the second by less
+than one. Its probability changes only if the translated or original
+interval meets an end of the second uniform window within distance
+two. Over the first noise this has probability $O(1/(\alpha(t+U)))$,
+and the conditional change is at most $1/(\alpha(t+U))$.
+Integration over $t+U\asymp h$ costs $O_\alpha(1/h)$.
+Thus the upper estimate holds everywhere with this extra error.
+The total lower loss on the first scale is additionally
+$O(\alpha U+1)$.
+
+Separate the bases by $S\le t+U<2S$, $S=2^j U$.
+Every touched slot has depth or deficit in $[S/3,70S]$.
+Conditional on the base and orientations, distinct label or edge
+forms have rank two in the independent coordinates, since the
+pieces are simple and disjoint. A specified pair therefore has
+mass $O_\alpha(1/S)$ after integration. Reject label and length
+collisions and labels within any required fixed folded distance
+of one another, at cost $O_\alpha(1)$ per scale by a nonzero
+linear constraint. Exclude the two word ends and the fixed spike
+neighborhoods. The exceptional spike costs $O(1)$ and the others
+cost $O(U)$ only when $70S\ge R_1 U-O(1)$ by the start margins.
+Constants may include the fixed bundle order. There is no cost
+here from later middle exclusions. Formally the continuous law
+assigns weights to finitely many integer rows by integration.
+Independent offsets supply a uniform bound $1/(\alpha S)$ per
+coordinate, and the total mass in the scale is at most $S/A'$.
+All implied constants here precede the choice of $U$.
+
+\subsubsection*{5. Simultaneous budgets and the first scales}
+Keep the $u$ paths of A.1 of length $r=10^8$ and the regular $f$
+forest. Replace the high contacts and three-vertex rows together
+by the preceding rows. Before shrinkage the combined label envelope
+at either end is
+\[
+ f+(1+1/r)u+(1-6\cdot10^{-6})e
+ \le 1-5\cdot10^{-6}e
+\]
+up to the errors of the three laws, since $u\le10e$.
+Take $p_1=10^{-9}$ here for repair labels below $T_1/16$, and
+$p=\beta/1000<p_1$ elsewhere. For $e\ge .01$ the displayed gap
+suffices at the ends. For smaller $e$ use the deletion saving
+$\beta L_y$ or the gap from $f$ as in A.1. In the middle, $P$
+and $E_0$ are accounted for exactly as there. Take $1/l,Z$ and
+the mesh errors sufficiently small compared with the later
+shrinkage and $\beta$. The rounding error $O_\alpha(1/h)$ at the
+first scales is treated below.
+
+Reserve a distinct short color for each base scale at a label
+with demand there. Draw repair labels first. Orient folded adjacency
+edges independently and fairly, with dummy edges at the ends.
+At a sink outside repair colors choose at most one of the short
+colors by thinning to the required marginals. Their sum is below
+$.01$, and their supports are outside the middle pools. Suppress
+them at fixed prohibitions. Thus no adjacent short colors are
+possible. Forbid ordinary regular placements at these colors
+and their two flanks. The probability lost is at most
+$.03e+O(1/l)$ at a label by the neighboring estimates, so the
+clear-position inequality for the regular budget still holds:
+when $f>0$ the difference from $f$ is at least $10e$
+before errors and the deletion saving. When $f=0$ regular requests
+are absent or in the transition with $e\le .1$.
+Apply the regular marking, short and flag trials of A.1 on clear
+positions, testing required flanks too. Their preliminary probabilities
+stay above $.4$: even five neighboring positions lose at most $.05$
+to the new exclusions, there are no bundles, and all other costs
+are as in A.1. The forced receiver count and top-up are unchanged.
+Allocate the ordinary parts of the new rows and the $u$ paths
+from the remaining total label probability, including positions
+beside the new short colors. These are precisely the special
+segments allowed to take extra increments. At lengths the demands
+are $f+u+e$ before the deductions of A.1, so shrinking supplies
+the same slack. Use separate colors by family and base scale,
+allocated with one categorical draw per remaining slot.
+A slot sees only a bounded number of scales. Classify slots
+by the actual label or length, and by the requested color. Alternative
+colors at one object are disjoint, so matchings in different families
+cannot use the same object. The resulting trials
+have bounded participation. Reject rows querying overlapping
+blocks as above, increasing the fixed folded distance if necessary.
+
+Here are details on uniformity of the early estimates. Fix
+$\zeta>0$ sufficiently small compared with $10^{-4}p_1^2$,
+allowing for the bounded number of intersecting scales and the
+bundle size. Choose $\alpha\ll\zeta$ as well as small enough
+for part 4. Call base scales $S\le\sqrt H$ early.
+There $e=1$ throughout every touched slot and its neighboring
+supports. There are no $u$ or regular demands there.
+Shrink early rows by $1-\zeta$, later rows by $1-\sigma$ as
+in A.1 with $\sigma\ll\zeta$. Give each early scale probability
+at least $(1-\zeta/2)$ times its unshrunk load at every slot,
+and later scales at least $(1-\sigma/2)$ times theirs.
+These budgets fit also at the interface: wherever a later scale
+can intervene the lattice error tends to zero, while at purely
+early lengths it is below $\zeta/4$ by taking $U$ large.
+For labels the fixed envelope slack at $e=1$ suffices.
+At later lengths take $1/l$ and all approximation errors within
+the $\sigma$ slack. A color with load below a small threshold
+may be omitted by deleting the corresponding rows. With $O(S)$
+slots the loss is at most the threshold times $O(S)$.
+Choose the threshold and all matching errors separately for
+early and late scales, below the respective desired losses.
+Thus early requested probabilities have an absolute floor even
+where some competing later probabilities are smaller. Categorical
+draws with these marginals do not require a bound on the inverses
+of competitors' probabilities.
+
+On scale $S$ divide by the requested probabilities on available
+rows. With its own indicator omitted a pinned load has expectation
+at most $(1-\zeta)/(1-\zeta/2)$ on early scales, with $\sigma$
+replacing $\zeta$ later. One trial changes the pin by $O(1/S)$
+using the pair bound, and any covered-count objective by $O(1)$.
+Only $O(S)$ trials matter. The simultaneous failure probability
+is $O(S\exp(-cS))$ at fixed tolerances by bounded differences.
+On success apply the deterministic rounding of Section~\ref{round}
+with an objective for each intersecting deficit interval.
+All constants for early tests are independent of $L$, including
+the degree of trial dependence, since only repair, sink and
+special categorical draws occur there. Choose $R_1,U$ large
+before $L$ for the spike, lattice, collision, repair and rounding
+bounds and the summable tails. Later scales start at diverging
+size, so their fixed constants may depend on all later choices.
+
+For $[s,2s)$ with dyadic $s\le128\sqrt H$ these estimates leave
+fewer than $10^{-4}p_1^2 s$ misses, by the choices of $\zeta,\alpha$
+and the later tolerances. Indeed only boundedly many contributing
+base scales occur, each at most $3s$ up to an absolute factor,
+and the first strip loss is $O(\alpha U+1)$. For larger $s$
+no early base contributes. Use tolerances small compared with
+$\delta$ there. Above the first regular support include the
+finitely many interval objectives in the main matching as in
+A.1. At the changeover all intersecting repairs are still below
+$T_1/16$. Thus the disjoint repair lists and the greedy argument
+of A.1, local Section 7, pay the same lengths with the stated
+early and later budgets.
+
+\subsubsection*{6. Returning to the common proof}
+Give selected rows distinct reserved copies. Every neighbor of a
+new short color is either in a special ordinary segment, a repair
+segment, or vacant. Indeed a repair adjacent to such a color has
+deficit below $4T_l$ by its depth ratio, so uses a reserved segment.
+Fill vacancies there with free receivers, charging even unused
+short colors. This costs $O(T_l)$ since all are at depth below
+$T_l$. The flagged middle and the regular incidence scores
+are unchanged. Outside assigned pieces the buffers have bounded
+degree fixed before $\beta$, so the high-degree greedy order
+of A.1, local Section 8, gains no extra earlier neighbor there.
+Unassigned tree vertices in these bundles use the same flagged
+greedy lists as other omitted singletons. The bound on extra
+incidences is $O(T_l)$ with a fixed constant. Thus the same
+parity leaf and the same seven-edge completion suffice.
+
+The segment of one million positions fits within the $r+1$ allowance
+of A.1, local Section 9. There is at most one reservation per
+group and their set is fixed before center sampling. Their cost
+in a cell of mass $p_C$ is therefore still
+$O((b+rZ)p_C H)+o(H)$ recipient positions. In particular no
+assumption about which copies were eventually used enters this
+estimate. All branch pieces consist of short singletons already
+charged to $X$. This verifies the incidence and transfer bounds
+and completes the reduction to the common argument.

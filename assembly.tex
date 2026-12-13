@@ -1,0 +1,111 @@
+\subsection*{From placements to full inventories}
+
+We spell out the bookkeeping needed when combining the constructions in the appendices.
+All their section numbers are local to the indicated construction.
+In particular, a change to the probability of reserving a difference
+must be distinguished from a change to the mass of rows requesting it.
+
+\paragraph{Order of the choices.}
+Fix the completion tolerance first. On the original probability space
+intersect the following events, before choosing a matching.
+\begin{enumerate}
+\item The initial pools admit completion after \emph{every} allowed
+edit, and, for paths, for \emph{every} pairing of surviving endpoints.
+\item The original greedy lists have the asserted sizes for every
+permitted neighbor tuple and both parities. The pool counts meet
+their prefix and cell tolerances.
+\item The small-scale placements succeed and a single main matching
+meets the prefix, count, mark and incidence scores. For the main
+matching use Lemma~\ref{joint}, with per-score error below
+the smallest fixed main-scale tolerance. For an upper bound on
+missed order include covered order, not just component count.
+\end{enumerate}
+No conditioning on a successful later selection is required. The
+first two failure probabilities tend to zero. The third is bounded by
+$o(1)$ plus the summable early-scale tail of Section~\ref{round},
+which we take below $1/4$. Thus the intersection is nonempty.
+Fix one outcome and its placements. In the remaining argument a
+list is debited for every already used resource it can meet. A list
+for $d$ assigned neighbors loses at most one candidate per used label
+and $2d$ per used length. The remaining choices need no new
+probabilistic independence.
+
+\paragraph{Clearance and exact counts.}
+In local Section 6 of Appendix~\ref{app:general-asymptotic} define clearance
+before the middle flags, excluding the earlier high contacts (or short colors of Appendix~\ref{app:fork}) and
+their flanks. A flag is a subset of the reserved interior labels.
+Its neighbors are clear by construction and must be receivers.
+If $X_y$ is the regular short probability and $p_y$ the flag
+probability, excluding competing proposals through distance two gives
+forced probability
+\[
+ C_z=X_{z-1}+X_{z+1}+p_{z-1}+p_{z+1}
+\]
+in folded coordinates, with absent terms zero. These events are
+disjoint. Count $C_z$ inside $R_z$ and top up only $R_z-C_z$.
+A flag consumes no further label probability. This convention is
+essential since the flag probability is fixed before the single
+deletion margin. The two budgets of Appendix~\ref{app:joint-contact-rounding},
+Section 4, now apply with precisely the probabilities in the cell
+estimate above.
+
+For long lengths of deficit $s$ the four shares in local Section 5 of Appendix~\ref{app:general-asymptotic} are $f_s,u_s,.04e_s,.96e_s$ and sum to one.
+The three-vertex measure uses ordered tips of deficits $h,k$ with
+weight $w_{hx}w_{kx}/(2\sum_j w_{jx})$ at center depth $x$,
+in the concentrated case, where $w_{hx}$ spreads $.04e_h$ uniformly on $[.6h,.8h]$ within
+one dyadic interval. Summing both tip orders gives exactly $.04e_h$
+before collisions. For integrable degrees use the entire $e$ share of Appendix~\ref{app:fork} instead. The alternating paths provide the $u$ share by
+Section 1 of Appendix~\ref{app:boundary-segments}. Taking the small-scale
+constants before $L$ as in Section 7 of Appendix~\ref{app:general-asymptotic}
+leaves fewer than $10^{-4}p_1^2 S$ repairs on an early interval
+$[S,2S)$ and at most $\delta S$ elsewhere. A pair for $h$ can
+conflict only with previous repairs of deficit at least $2h/3$.
+Thus only the same and preceding intervals matter. Each earlier
+pair excludes at most two choices. At the changeover the stronger
+$p_1$ supply still applies throughout the overlap. This pays every
+length outside the completion support.
+
+If $t$ holes were selected and $c$ opened for these repairs,
+$6t-2c$ positions and $7t-c$ edges remain. Each further cancellation
+for a surplus rank or length uses a distinct intact hole. There
+are enough since the number of surplus objects is $O(\beta H)+o(H)$
+and $q$ precedes $\beta$. The chosen middle pair or singleton leaves
+a gap on both sides. Each remaining position has at most two assigned
+neighbors and can use the simultaneous middle lists of Section 8
+of Appendix~\ref{app:general-asymptotic}. Here the parity vertex must be a
+leaf. Summing the used differences modulo two leaves exactly the
+sum of the intact endpoint ranks when the odd-degree rank sum is
+$Q(Q-1)/2$ modulo two. For the calculation let $T$ denote the quotient and $U$ the assigned vertices after filling every
+cancelled hole, $F$ the edges already paid, $E$ the endpoints of
+the intact holes, and $D'$ the unused lengths. The unassigned
+vertices have degree two, and each endpoint has one incident
+edge still to pay. Consequently
+\[
+ \sum_{d\in D'}d\equiv \binom Q2-\sum_{v\in U}\deg_F(v)g(v)
+ \equiv \binom Q2-\sum_{v\in U}\deg_T(v)g(v)+\sum_{v\in E}g(v)
+ \equiv\sum_{v\in E}g(v)\pmod2 .
+\]
+An opened hole has paid only its one internal edge at the repair
+stage. Its four remaining labels and six remaining lengths are
+settled before this calculation. A hole cancelled for a surplus
+object is likewise completed in full. Hence for $r'$ intact holes
+the pool sizes are exactly $2r',6r',7r'$ in endpoint, interior
+and length order. These are counts of the surviving objects, not
+expectations. By Appendix~\ref{app:general-asymptotic}, local
+Section 8, their edits are $O(\beta H)+o(H)$ within the original
+supports. Choose $\beta$ so that this is below the completion
+tolerance times the interval order, which is $\Theta(H)$.
+Appendix~\ref{app:bare-path-completion}, local Section 1, now
+applies to the actual surviving pairs.
+
+\paragraph{Recovering every group.}
+Use local Section 9 of Appendix~\ref{app:general-asymptotic}.
+Each connection has capacity $(r+11)D$ since $.009WB/2$ exceeds
+that amount. Every nontrivial cut has at least four edges. Here is the needed case of Nash-Williams--Tutte \cite{nw,tutte}. Choose two edge-disjoint spanning forests maximizing their combined size, allowing isolated vertices. Starting from this pair, exchange any unused edge with any edge on the cycle it creates in either forest. Such a cycle always exists by maximality. Let $S$ contain exactly the edges unused in some reachable pair. Each such cycle lies wholly in $S$, since every cycle edge can be released. Thus each exchange preserves the components of each forest restricted to $S$. Every edge of $S$ has its ends joined in both restrictions when unused, hence also initially. If $(V,S)$ has $j$ components the forests therefore contain $2(|V|-j)$ edges of $S$ together, and every crossing edge belongs to one forest. For $j>1$ summing cuts gives at least $2j$ crossing edges, impossible for two forests. Hence both are trees.
+
+Section 1 of Appendix~\ref{app:automatic-midpoint-ports}
+adjusts an integral flow using these trees. Its Sections 2--6 and
+the shift calculation of Appendix~\ref{app:integrable-skeleton-degrees},
+Section 3, realize the prescribed orders. Each group is a path
+with its original two external links, so changing the internal
+division preserves the tree. Lemma~\ref{join} gives the exact partition of the spectrum.

@@ -1,0 +1,36 @@
+\section{Two attachment sites}\label{ports}
+Write $N$ for the final edge count, $h$ for the number of internal vertices, $k$ for the number of leaf parents and $\ell=N+1-h$ for the number of leaves. In a nonstar the internal tree has at most $k$ ends, hence at most $k-2$ branching vertices. Marking those and the parents leaves at most $2k-3$ chains.
+A partial tree rooted at zero is \emph{consistent} if its vertex labels are distinct nonnegative integers and its lengths are precisely the positive labels, each once. Every unused rank through $N$ may then be filled by a leaf at zero. In a signed version the nonzero absolute labels must be distinct and equal as a multiset to the lengths. A pair of new siblings at $p$ labeled $y,p-y$ has lengths $|p-y|,|y|$. A singleton at $p/2$ supplies its own absolute label.
+\begin{lemma}\label{signed}
+Every tree of order $s$ with a specified root admits a signed consistent labeling in $[-512s,512s]$ with the root at zero.
+\end{lemma}
+\begin{proof}
+Put $G=256s$. Each freely generated label $z$ is a seed. Reserve $|z|,|z|/2,|z|/4$, even if fractional, disjointly across seeds. An actual halving uses its predecessor's reservation. Give the root children independent multiples of four in $[G,2G]$.
+
+At a nonzero label $p$ consider only the unprocessed children. If their number is odd and a descending path of three edges remains, select such a path before making choices below it. Label its three new vertices
+\[
+                         y,\quad p-y,\quad p-2y.
+\]
+The three lengths are $|p-y|,|p-2y|,|y|$. Pair the other children. For an even number simply pair them. Both the triple and each pair use a fresh multiple of four $y$ in $[p/2-G/2,p/2+G/2]$. All outputs have modulus at most $2G$. Continue at every new vertex, omitting processed edges.
+
+If an odd count occurs at remaining height at most two, use pairs and one singleton half. At the second level do the same, using a half only if needed. The starting label of this terminal procedure is divisible by four. A pair at a halved input has only terminal members. Thus all halves are integral, and each seed supports only a single chain of at most two halvings.
+
+There are at least $64s$ choices in each interval. Each new seed excludes at most one trial by being zero. A comparison excludes at most ten trials, via ratios $\pm2^j$ with $-2\le j\le2$. Each equation is affine in $y$ and cannot be an identity, also between simultaneous outputs, because $p\ne0$ and their coefficient vectors in $(p,y)$ are nonproportional. At most three new seeds and at most $s-1$ seeds in all give fewer than $64s$ exclusions. The local multiset identities finish the proof.
+\end{proof}
+
+\paragraph{Opening the two ports.}
+Keep one original leaf at each odd site outside the two anchors and two at each positive even site outside them, leaving even demands. We will choose a multiple $P$ of four near $N$ with all initial magnitudes below $\min(P/4,N-P)$.
+We place $u,v$ at $0,P$ except in one elementary case. Treat them as a common zero modulo $P$. Use Lemma~\ref{signed} on the following reduced trees. Ordinary nonzero signed labels $p$ are represented by $p$ for $p>0$ and $P+p$ otherwise. A magnitude $d$ indexes the two ranks $d,P-d$. The signed spectrum gives one label and one length per class modulo sign and $P$, subject to the specified restorations.
+\begin{enumerate}
+\item For adjacent sites contract $uv$ to the root, then restore length $P$.
+\item At distance at least three write the path $u,w,z,\ldots,v$. Delete $uw$, contract $wz$ to a tag and identify $u,v$ as root. The deletion separates the two sites, so this gives a tree. Negate the signed solution if necessary so the tag has label $t>0$. Put $z=t,w=P+t$. The restored edges $uw,wz$ supply $P+t,P$.
+\item At distance two write $u,w,v$. If $w$ has a third neighbor $x$, put $(u,w,v,x)=(0,P+t,P,t)$. If $w$ is bare but there is a path $u,x,y$ off the main path, interchanging the sites if necessary, put
+\[
+                 (u,w,v,x,y)=(0,P-t,P,P+t,t).
+\]
+In each case replace the displayed connected subtree by an edge from the root to a tag, reattaching outside components at the root for $u,v$ and at the tag otherwise. Use the positive tag value $t$ as above. In the arm case $w$ has no outside edges, so all ordinary attachments at the tag have residue $t$. The special lengths are respectively $P+t,t,P$ and $P-t,t,P+t,P$. In the first case add $P-t$ at zero. The second case already fills the tag class.
+\item Otherwise the prepared tree is a two-edge path with leaves at its ends. Preparation ensures the same description of the final tree. For total leaf counts $a,c$ at the ends, use $0,1$ at the ends, $c+2$ at the middle, $2,\ldots,c+1$ at the leaves of $1$ and $c+3,\ldots,N$ at zero. These lengths exhaust $1,\ldots,N$.
+\end{enumerate}
+
+In the first three cases the only possible excess ordinary length is $P+d$, $0<d<t$, from a neighbor of $P+t$. Place a leaf at $P$ with label $P+d$ to supply $d$. This slot is free since the only exceptional label above $P$ is $P+t$, and the affected classes are distinct. Each ordinary class now has one rank and one in-range length.
+If the rank and length agree we need do nothing. Otherwise the vacant member $x$ must supply $P-x$, achieved by a leaf at $P$. The free midpoint $P/2$ corrects odd residual demand there. Later we also distribute these operations among other sites.

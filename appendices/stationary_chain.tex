@@ -1,0 +1,43 @@
+\subsection{From the transition to integer placements}\label{app:stationary-chain}
+We record precisely where independence is needed. On a tree with a
+uniform root use the kernel of Appendix~\ref{app:hub-walk-bias} on
+the special edges and reflection on ordinary edges. Splitting off
+a common uniform part of mass $\kappa$ below the floor leaves a
+reversible probability kernel after normalization. Conditional on the
+independent choices of parts, deleting the uniform edges gives
+independent trees with uniform marginals. Indeed each deleted edge
+starts a fresh uniform root, and reversibility allows either orientation.
+This argument includes singular transitions.
+
+At level $z$ contract every transformed coordinate by
+$x\mapsto z+(1-2z)x$ and add independent noises uniform on
+$[-\omega,\omega]$, with $\omega<z$ and $z+\omega<.02$.
+A latent uniform coordinate has density $(1-2z)^{-1}$ throughout
+$[.02,.98]$ after this operation. The grid probabilities are obtained
+by taking the integer part after multiplication by $H$.
+For any two mobile coordinates with bounded latent marginal densities,
+the joint density after noise is a moving box probability divided
+by $4\omega^2$. Moving the box by distance $h$ changes its probability
+by $O(h)$ by the two marginal bounds alone. Thus for fixed $\omega$
+the density has a uniform modulus of continuity. Summing along the
+two grid diagonals for a positive difference $d$ gives its probability
+times $H$ equal to the continuous distance density at $d/H$ up to
+$o(1)$ uniformly, including $d=1$. Indeed the cell errors before
+scaling are $o(H^{-2})$ on at most $2H$ squares. This justifies using
+the distance law even on edges with a reflection component.
+
+When the nine edges around eight consecutive vertices all choose the
+uniform part, those vertices are independent of each other and the
+exterior, conditional on the level. Their joint grid law dominates
+$H^{-8}$ per tuple in $I^8$. The law of Appendix~\ref{app:bare-path-completion}
+has mass at most $10^4H^{-8}$ per tuple for large $H$, by the sizes
+of its central interval and its six-tuple set. Thus one may extract that
+law with conditional probability $q|I|/(G\kappa^9)$ if this is below
+$1/(2\cdot10^4)$. This leaves at least half the original mass pointwise
+and selects $q|I|$ windows in expectation. The choice is uniform
+over the levels since $G/H$ and $\kappa$ have positive lower bounds.
+On the separate two-edge window, selecting two uniform edges makes
+the central vertex independent of the two outer ones. Requiring both
+outer latent values in $[.45,.55]$ still leaves probability
+$.01\kappa^2$, sufficient for the thinning of
+Appendix~\ref{app:general-asymptotic}, local Section 4.
