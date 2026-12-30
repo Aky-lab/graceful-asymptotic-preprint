@@ -9,6 +9,7 @@ $e$ share of the boundary. We give both, including the estimates
 needed to retain the order of the constants in A.1.
 
 \subsubsection*{1. Selection before the placement forest}
+\paragraph{Choice order.} Part 5 chooses the early tolerances and starting requirements before the grid. The split at $S=\sqrt H$ allows the later estimates to depend on $L$, since their smallest scale diverges.
 Uniform integrability implies that any $o(m)$ skeleton vertices
 have total degree $o(m)$, by splitting at a fixed degree cutoff.
 Induction gives the same conclusion for each fixed-radius
@@ -24,7 +25,7 @@ bounded skeleton set, including spike vertices, has $o(m)$ incidences
 even after any fixed enlargement. Keep the singleton conventions
 of A.1, local Section 2, with no $H_0$ sites. Add every singleton neighbor of the fixed start to the
 middle separator before final closure. Omit only the remaining
-degree-two neighbors from the matching. Omitting an unbounded
+degree-two neighbors from the matching. These can be ordinary or positive-width short packets. The latter use the isolated flags of A.1, local Section 8, without splitting any pair. Omitting an unbounded
 degree vertex with many already matched neighbors would not
 justify the final greedy step. The extra separator incidence is
 $o(m)$ by the neighborhood bound. Initially any such neighbor
@@ -302,7 +303,7 @@ replacing $\zeta$ later. One trial changes the pin by $O(1/S)$
 using the pair bound, and any covered-count objective by $O(1)$.
 Only $O(S)$ trials matter. The simultaneous failure probability
 is $O(S\exp(-cS))$ at fixed tolerances by bounded differences.
-On success apply the deterministic rounding of Section~\ref{round}
+On success apply the deterministic threshold following Lemma~\ref{roundboth}
 with an objective for each intersecting deficit interval.
 All constants for early tests are independent of $L$, including
 the degree of trial dependence, since only repair, sink and

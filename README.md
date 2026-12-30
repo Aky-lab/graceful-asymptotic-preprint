@@ -6,6 +6,12 @@ Akram Younso, project director and contact person. AI agents developed the argum
 
 The preprint argues that only finitely many tree orders could contain a nongraceful tree. It gives no effective cutoff and leaves the finite exceptions open.
 
+## Correction in v1.7
+
+Edinah K. Gnang [identified and corrected the second connector in Appendix P.4](https://arxiv.org/pdf/2202.03178v4#page=24). Use even 39G < Q < 40G. Earlier versions repeat the length V. The theorem statement is unchanged.
+
+[Gnang's proof](https://arxiv.org/abs/2202.03178v4) and [Elkersh's Lean development](https://github.com/walidelkersh/large-trees-graceful/tree/18dc6105a5c1fb7e5d5fe36c1d2f9e465f74d422) report formal proofs of the theorem. We have not independently rebuilt them. Their proofs differ in places from this text. The three Lean files here check only the local claims described below.
+
 ## Reading the proof
 
 Start with Proposition 1 to identify the four cases. For bounded skeletons go to Appendix F. For positive leaf density use Appendices G–P. In the remaining cases read the starting construction in Section 2 alongside Appendix B. Section 4 controls simultaneous rounding and Section 5 accounts for the inventories at the join. Appendix A.1 gives the common construction and A.2 explains the changes for uniformly integrable skeleton degrees. No companion paper or research notes are required.

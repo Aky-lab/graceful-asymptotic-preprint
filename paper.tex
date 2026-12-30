@@ -22,7 +22,7 @@
 Akram Younso\\
 {\small Project director and contact person\\
 \href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}\\[4pt]
-Preprint $\cdot$ 14 December 2026}
+Preprint v1.7 $\cdot$ 31 December 2026}
 \end{center}
 \begin{abstract}
 We prove that every sufficiently large tree is graceful.
@@ -204,8 +204,7 @@ candidate depths within $U+20$ of $j$ before the spacing selection,
 increasing the initial branch count by a fixed factor if necessary.
 In a backward or star start with repeated spikes, increase the
 last lower extension by a multiple of $D$ before cutting, so the tip
-deficit exceeds all old deficits by $(2U+50)D$ or more. Take the added width greater than the current order plus $(2U+50)D$. This increases $N$ accordingly while leaving old deficits unchanged. Old deficits
-do not change. This increases only the fixed tail bound, which is
+deficit exceeds all old deficits by $(2U+50)D$ or more. Take the added width greater than the current order plus $(2U+50)D$. This increases $N$ accordingly while leaving old deficits unchanged. This increases only the fixed tail bound, which is
 chosen before the grid in these cases. Where the grid precedes $U$
 in the forward construction, the exceptional spike alone need only
 have depth at least ten, supplied by the initial index margins.
@@ -340,7 +339,10 @@ We welcome research support from AI laboratories through model
 access and computing time for testing, proof development and
 formal verification.
 
-\paragraph{Source and verification.} The \href{https://github.com/Aky-lab/graceful-asymptotic-preprint/releases/tag/v1.6}{versioned release} contains the TeX source, PDF and local checks with reproduction instructions. These checks cover only the stated parts of the argument.
+\paragraph{Correction and independent formalizations.}
+We thank Edinah K.~Gnang for identifying and correcting the second connector in Appendix P.4 \cite[Section 9.1]{gnang}. The previous interval repeated the exit length. Gnang \cite{gnang} and the separate Lean project \cite{elkersh} report formal proofs of the asymptotic theorem. They develop their own arguments at some steps. Neither is a line-by-line check of this manuscript.
+
+\paragraph{Source and verification.} The \href{https://github.com/Aky-lab/graceful-asymptotic-preprint/releases/tag/v1.7}{versioned release} includes the source and reproduction instructions for our three local checks. Their scope is unchanged.
 
 \begin{thebibliography}{9}
 \bibitem{rosa} A.~Rosa, \emph{On certain valuations of the vertices of a graph},
@@ -364,5 +366,7 @@ J. London Math. Soc. \textbf{36} (1961), 221--230.
 \bibitem{dumas} J. Dumas, \emph{Almost all trees are graceful},
 \href{https://aixiv.online/pdf/2612.03218}{aiXiv 2612.03218}.
 See Section 7 for rounding and the reserve construction.
+\bibitem{gnang} E.~K.~Gnang, \emph{A formally verified asymptotic proof of the Kotzig--Ringel--Rosa conjecture}, \href{https://arxiv.org/abs/2202.03178v4}{arXiv:2202.03178v4}.
+\bibitem{elkersh} W.~Elkersh, \emph{Every sufficiently large tree is graceful}, \href{https://github.com/walidelkersh/large-trees-graceful/tree/18dc6105a5c1fb7e5d5fe36c1d2f9e465f74d422}{Lean 4 project}, revision \texttt{18dc610}, especially \texttt{docs/paper\_mapping.md}.
 \end{thebibliography}
 \end{document}

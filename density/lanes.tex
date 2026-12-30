@@ -1,5 +1,6 @@
 \subsection{Residues and compression}
-Divide the selected sites into four portions of mass at least $cN/8$ each. In a portion, sorting by weight and batching consecutive $d$ sites for fixed $d$ gives a linear sum of minima. Indeed every group after the first is bounded above by $d$ times the preceding minimum. We may first split into any fixed finite number of linear portions since no site has linear weight. Use negative multiples of $4H$ for the first portion, retaining at least $\theta N$ demand for fixed $\theta>0$. Use mirror triples for the second. Reserve the third and fourth for the patterns below.
+\paragraph{Choice order.} Fix the positive supply fractions first, then $B$ and $d$. These fix the period $L$ for steering. Let $e$ and $w$ grow slowly enough for the scale inequalities below, choose $G$, then round to $M$. In particular the steering period does not grow with $M$.
+Divide the selected sites into four portions of mass at least $cN/8$ each. In a portion, sorting by weight and batching consecutive $j$ sites for any fixed batch size $j$ gives a linear sum of minima. Indeed every group after the first is bounded above by $d$ times the preceding minimum. We may first split into any fixed finite number of linear portions since no site has linear weight. Use negative multiples of $4H$ for the first portion, retaining at least $\theta N$ demand for fixed $\theta>0$. Use mirror triples for the second. Reserve the third and fourth for the patterns below.
 
 Choose $B=2^{b_0}-1>2000$ so large that the fraction occupied by zero and the orbit of $1$ under doubling and negation modulo $B$, denoted by $Z$, is below $\min(\theta,\eta)/100$. Choose $d$ large and coprime to $b_0$, then $e\to\infty$ sufficiently slowly and coprime to $b_0d$. Put
 \[
@@ -31,7 +32,7 @@ P-A'&x-A'&P-x
 \]
 All ranks are positive since $d$ exceeds both offsets. The two extra positions use only reserved classes.
 
-For a section from $p$ to $c'$ use the signed triples of Section~\ref{shared} with even $4G<E<5G$, $9G<Q<10G$. Their magnitudes are $E,|(p\pm E)/2|$ and $Q,|(-Q\pm c')/2|$. Require the signed forms in $\mathcal D$ and reserve shifts as above. The endpoints are nonzero and even. There are $\Omega(G)$ trials at each step against $O(S+r)$ exclusions. The connection supplies $P-Q$ both as rank and length. For representative $0<z<M/2$ use $j=1$ for odd $z$, $4$ otherwise. The indexed order between
+For a section from $p$ to $c'$ use the signed triples of Section~\ref{shared} with even $4G<E<5G$, $39G<Q<40G$. Their magnitudes are $E,|(p\pm E)/2|$ and $Q,|(-Q\pm c')/2|$. Require the signed forms in $\mathcal D$ and reserve shifts as above. The endpoints are nonzero and even. There are $\Omega(G)$ trials at each step against $O(S+r)$ exclusions. For representative $0<z<M/2$ use $j=1$ for odd $z$, $4$ otherwise. The indexed order between
 \[
  U=(w+2j)M+2z,\qquad V=(w+j)M+z
 \]
@@ -41,7 +42,15 @@ Join $P-E$ to $U$ and $V$ to $P-Q$ by the six-edge connections. For endpoints $I
 \[
  Y,\ I-Y,\ I-2Y,\ F-Y,\ J'+F-Y
 \]
-in $\mathcal D$ with $F/3<Y<2F/3$. The gaps exceed $G$. No two forms agree identically and the same exclusion count suffices. They supply their appended ranks as lengths. All small positions lie over zero modulo $K_0$, ordinary ones over excluded fibers, and the indexed classes and caps avoid both.
+in $\mathcal D$ with $F/3<Y<2F/3$. The successive lengths, including the step to $J'$, are
+\[
+ I-Y,\quad I-2Y,\quad Y,\quad J'+F-Y,\quad J',\quad F-Y.
+\]
+Thus only the smaller endpoint is supplied as a length, even if the path is reversed. The indexed path already supplies $V$, so we must have $P-Q<V$. We use the correction of E.~K.~Gnang (\href{https://arxiv.org/abs/2202.03178v4}{arXiv:2202.03178v4}, \S9.1). Since $N-P=o(G)$ and $M=o(G)$, both $P-U$ and $P-V$ equal $30G+o(G)$. Hence eventually
+\[
+ P-E-U>24G,\qquad V-(P-Q)>8G.
+\]
+The connections therefore supply $U$ and $P-Q$, respectively. The former interval $9G<Q<10G$ would repeat $V$. Although $P-Q<wM$, its residue is $-Q\bmod L$ in $\mathcal D$ because $L\mid P$. The excluded orbits modulo $K_0$ thus keep it off all indexed lists. The new interval still has width $G$. In $Q/2$ the three signed forms have slopes of absolute value $2,1,1$, and in $Y$ the five interior forms have slopes of absolute value $1$ or $2$. These are units modulo the fixed odd $L$, so each allowed input residue still gives $\Omega(G)$ trials. No two forms agree identically and the same exclusion count suffices. All small positions lie over zero modulo $K_0$, ordinary ones over excluded fibers, and the indexed classes and caps avoid both.
 
 Undo the anchor and tag reduction of Section~\ref{ports}, leaving an unused tag complement free if both inventories already agree. At a spill $P+d$, $0<d<t$, from $P+t$, place a leaf of rank $P+d$ at $v$ supplying length $d$. No spill collides with $P+t$. Correct every mismatched small class by a leaf at $P$ in its vacant member. There are only small numbers of these corrections and $b=N^{1-o(1)}$. Pay the ordinary classes by the table. At $v$ and each mirror site with odd remaining demand use the midpoint of its label. These distinct multiples of $H$ near $P/2$ avoid signed positions and section lists. Exclude the possible midpoints in advance from the steering choices. All residual demands off $u$ are now even.
 
@@ -57,7 +66,7 @@ If $x$ is free, the labels $x,y,z$ at $H_1,H_2,A$ supply $y,z,x$. If occupied, $
 Assign consecutive runs in each residue to triples, with total uses per triple at most a quarter of its minimum weight rounded down. Each type has linear budget independent of $d$ since the number of types depends only on $B$. Taking $d$ large makes $|\mathcal D|N/L+O(L)$ fit even one such budget. The partner residues $-s_r,s_r$ are disjoint across $r$. On each run the maps differ from reflection about $P/2$ and translation by zero by small shifts. Trim both ends by the largest shift plus one period. Images stay within their respective original or reflected runs, missing only a small number of positions per break. Omit entries meeting earlier occupancies, which on partner residues come only from the small construction. Drop one further active entry per triple if needed for parity. The number of runs, breaks and losses is small. Set the unfilled positions of these classes aside for zero.
 
 \subsection{The upper surplus and the final count}
-Use coordinates $0<x<P/2$ for the two ranks $x,P-x$. A residue modulo $4H$ is regular if it avoids $\mathcal D$, the partner residues and the selected section residues. This set is symmetric. Both copies are free except for small losses. Selected residues are occupied on the lower side but may be free above $wM$. Partition $0<x<P-wM$ at the four cap band endpoints, setting isolated boundary points aside. Within each interval availability depends only on the residue modulo $4H$. Indeed testing $U$ uses the parity and residue of the representative after division by two, and testing $V$ needs no division.
+Use coordinates $0<x<P/2$ for the two ranks $x,P-x$. A residue modulo $4H$ is regular if it avoids $\mathcal D$, the partner residues and the selected section residues. This set is symmetric. Both copies are free except for small losses. Selected residues are occupied on the lower side but may be free above $wM$. Partition $0<x<P-wM$ at the endpoints of the four cap bands, setting isolated boundary points aside. Within each interval availability depends only on the residue modulo $4H$. Indeed testing $U$ uses the parity and residue of the representative after division by two, and testing $V$ needs no division.
 
 In each fiber over $4K$ with surplus list the available upper coordinates between two distinct regular residues,
 \[

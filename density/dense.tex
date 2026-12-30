@@ -10,7 +10,7 @@ probability, and maximum pair weight $o(1)$. Allow polynomially many nonnegative
 \[
  c(e)\le B\le n^{1-a},\qquad \sum_e w(e)c(e)=O(n)
 \]
-for fixed $a>0$. For every fixed $\varepsilon>0$ a matching of available edges simultaneously approximates every original weighted total within absolute error $\varepsilon n$ with probability tending to one.
+for fixed $a>0$, with a common implied constant for all objectives and all orders. For every fixed $\varepsilon>0$ a matching of available edges simultaneously approximates every original weighted total within absolute error $\varepsilon n$ with probability tending to one.
 \end{lemma}
 \begin{proof}
 A martingale with increments bounded by $O(B)$ and total conditional variance $O(nB)$ has tails $2\exp(-\Omega(n/B))$ at any fixed positive multiple of $n$. Apply $e^x\le1+x+x^2$ to the scaled centered increments with parameter $\pm c_0/B$, for small fixed $c_0$, and iterate. This works also after stopping. For independent bits of probabilities $p_i$ with change bounds $d_i=O(B)$ and $\sum p_i d_i=O(n)$, the variance sum is at most $\sum p_i d_i^2$. The same estimate applies to nonnegative adaptive charges bounded by $O(B)$ with predictable total $O(n)$. We may take simultaneous errors $o(n)$ by decreasing fixed error tolerances slowly.
@@ -48,3 +48,5 @@ including the possible loss of future isolated edges. Stop after the running sum
 \]
 Choose $t$ small then $R$ large. This also applies conditionally to objectives frozen before the independent counts are drawn.
 \end{proof}
+\paragraph{Uniform deterministic threshold.}\label{fixedround}
+Fix $r,M,B,C_0,C_1,C_2$ and $\varepsilon>0$. With deterministic availability, at most $C_2 S$ tokens, nonempty edges of size at most $r$, loads at most one, pair weights at most $C_1/S$ and at most $M$ nonnegative objectives bounded by $B$ with weighted totals at most $C_0 S$, a matching with all errors at most $\varepsilon S$ exists for every $S\ge S_0$ depending only on these constants. Otherwise take a sequence of failing instances with $S\to\infty$ and apply Lemma~\ref{roundboth} with $n=S$ and $a=1/2$. The pair weights tend to zero and the fixed bound $B$ is eventually at most $\sqrt S$, a contradiction. This is a uniform existence threshold, not a numerical estimate. Once the trials are frozen, choose a matching separately on each disjoint scale. Only the preceding random availability estimates need summable failure bounds.
